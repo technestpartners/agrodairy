@@ -47,7 +47,7 @@ export const DEFAULT_SETTINGS = {
   hero_cta_secondary_link: '/products',
   hero_show_trust_bar: '1',
   hero_show_stats: '1',
-  hero_stat1_value: '45+',
+  hero_stat1_value: '22+',
   hero_stat1_label: 'Destination Countries',
   hero_stat2_value: '99.5%+',
   hero_stat2_label: 'Buhler Sortex Purity',
@@ -55,6 +55,13 @@ export const DEFAULT_SETTINGS = {
   hero_stat3_label: 'Direct Port Clearance',
   hero_stat4_value: 'FSSAI & APEDA',
   hero_stat4_label: 'Govt Registered Exporter',
+  hero_stat_2_val: '22',
+  hero_stat_2_lbl: 'Countries Served',
+  hero_stat_4_val: '10000',
+  hero_stat_4_lbl: 'Metric Tonnes Shipped',
+  annual_export_volume: '10,000+',
+  annual_export_unit: 'MT',
+  annual_export_subtitle: 'Exported Annually to 22+ Nations',
 
   // Company Profile & Legal Credentials
   company_name: 'Agro Dairy Export LLP',

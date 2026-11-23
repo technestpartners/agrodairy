@@ -94,7 +94,7 @@ export function getProductFallback(product) {
 
 export function getProductImage(product) {
   const isJuvar = (product?.slug || '').includes('sorghum') || (product?.slug || '').includes('jowar') || (product?.slug || '').includes('juvar') || (product?.name || '').toLowerCase().includes('sorghum') || (product?.name || '').toLowerCase().includes('jowar') || (product?.name || '').toLowerCase().includes('juvar');
-  if (isJuvar && (!product?.main_image || product.main_image.includes('real-grains') || product.main_image.includes('wheat'))) {
+  if (isJuvar) {
     return '/images/products/sorghum-jowar.jpg';
   }
 

@@ -2653,7 +2653,7 @@ export default function AdminDashboard() {
                         <span className="text-[11px] font-bold text-brand-primary uppercase">Stat 02 (Countries)</span>
                         <input
                           type="text"
-                          placeholder="Number: 40"
+                          placeholder="Number: 22"
                           value={settingsForm.hero_stat_2_val || ''}
                           onChange={(e) => handleSettingChange('hero_stat_2_val', e.target.value)}
                           className="w-full bg-white border border-[#D4ECE9] rounded-lg px-3 py-1.5 text-xs font-mono font-bold"
@@ -2691,7 +2691,7 @@ export default function AdminDashboard() {
                         <span className="text-[11px] font-bold text-brand-primary uppercase">Stat 04 (Tonnage)</span>
                         <input
                           type="text"
-                          placeholder="Number: 50000"
+                          placeholder="Number: 10000"
                           value={settingsForm.hero_stat_4_val || ''}
                           onChange={(e) => handleSettingChange('hero_stat_4_val', e.target.value)}
                           className="w-full bg-white border border-[#D4ECE9] rounded-lg px-3 py-1.5 text-xs font-mono font-bold"

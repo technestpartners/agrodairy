@@ -203,7 +203,7 @@ const STATS = [
     borderHover: 'hover:border-cyan-400/40',
   },
   {
-    value: 50000,
+    value: 10000,
     suffix: '+',
     label: 'Metric Tonnes Shipped',
     sub: 'Peanuts, Grains, Pulses & Ghee',
@@ -666,8 +666,8 @@ export default function Home() {
                   <TrendingUp className="w-6 h-6 text-brand-gold" />
                 </div>
                 <div>
-                  <div className="font-display font-black text-2xl sm:text-3xl leading-none text-white tracking-tight">10,000+ <span className="text-sm font-ui font-semibold text-brand-gold">MT</span></div>
-                  <div className="text-xs font-ui text-emerald-200/90 mt-1">Exported Annually to 22+ Nations</div>
+                  <div className="font-display font-black text-2xl sm:text-3xl leading-none text-white tracking-tight">{settings.annual_export_volume || '10,000+'} <span className="text-sm font-ui font-semibold text-brand-gold">{settings.annual_export_unit || 'MT'}</span></div>
+                  <div className="text-xs font-ui text-emerald-200/90 mt-1">{settings.annual_export_subtitle || 'Exported Annually to 22+ Nations'}</div>
                 </div>
               </div>
             </div>
