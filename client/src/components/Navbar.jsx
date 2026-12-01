@@ -87,7 +87,7 @@ export default function Navbar() {
         className={`w-full bg-[#002B26] text-white transition-[max-height,opacity,padding,border-color] duration-300 ease-in-out border-b ${
           scrolled 
             ? 'max-h-0 opacity-0 overflow-hidden py-0 border-transparent pointer-events-none' 
-            : 'max-h-14 opacity-100 py-2 px-4 border-[#00A79D]/20'
+            : 'max-h-36 md:max-h-14 opacity-100 py-2 px-3 sm:px-4 border-[#00A79D]/20'
         }`}
       >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
@@ -303,33 +303,6 @@ export default function Navbar() {
                         <div className="flex items-center gap-2 shrink-0">
                           <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/60">
                             Peanuts
-                          </span>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover/item:text-brand-primary group-hover/item:translate-x-0.5 transition-all" />
-                        </div>
-                      </Link>
-
-                      {/* 2. Sesame Seeds */}
-                      <Link
-                        to="/products?category=sesame-seeds"
-                        onClick={() => setProductsOpen(false)}
-                        className="group/item flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-[#E6F7F5] hover:text-[#003732] transition-colors duration-150 border border-transparent hover:border-[#BBE5E1]"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-teal-50 text-brand-primary border border-teal-200/60 flex items-center justify-center shrink-0 group-hover/item:scale-105 transition-transform">
-                            <Sparkles className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="font-bold text-[13px] text-[#0C2422] group-hover/item:text-brand-primary transition-colors">
-                              Natural White &amp; Hulled Sesame
-                            </div>
-                            <div className="text-[11px] text-[#4D6765] font-sans">
-                              Gujarat harvest, 99.9% Sortex purity, auto-color sorted
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200/60">
-                            Oilseeds
                           </span>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover/item:text-brand-primary group-hover/item:translate-x-0.5 transition-all" />
                         </div>

@@ -32,8 +32,8 @@ class ElysiumCommoditiesSeeder extends Seeder
             'whatsapp_default_message' => ['value' => 'Hello J.P. Vora / Agro Dairy Export team, I am interested in sourcing agricultural commodities from India. Please share quotation details.', 'group' => 'whatsapp', 'label' => 'Default WhatsApp Message'],
             'loading_ports' => ['value' => 'Mundra Port (INMUN), Kandla Port (INIXY), Pipavav Port (INPAV) & Hazira Port (INHAZ), Gujarat, India', 'group' => 'general', 'label' => 'Gateway Exit Ports'],
             'business_hours' => ['value' => 'Monday - Saturday: 09:00 AM - 07:00 PM IST (Export Desk available 24/7 via WhatsApp)', 'group' => 'contact', 'label' => 'Business Hours'],
-            'annual_export_volume' => ['value' => '50,000+ Metric Tons', 'group' => 'stats', 'label' => 'Annual Export Volume'],
-            'countries_exported' => ['value' => '50+ Countries Worldwide', 'group' => 'stats', 'label' => 'Export Destinations'],
+            'annual_export_volume' => ['value' => '10,000+ Metric Tons', 'group' => 'stats', 'label' => 'Annual Export Volume'],
+            'countries_exported' => ['value' => '22+ Countries Worldwide', 'group' => 'stats', 'label' => 'Export Destinations'],
             'farmer_network_count' => ['value' => '15,000+ Contracted Farmers', 'group' => 'stats', 'label' => 'Direct Farmer Network'],
             'warehousing_capacity' => ['value' => '30,000 MT Modern Cold & Dry Storage', 'group' => 'stats', 'label' => 'Warehousing Capacity'],
         ];
@@ -748,7 +748,7 @@ class ElysiumCommoditiesSeeder extends Seeder
             // CHICKPEAS (GARBANZO BEANS)
             [
                 'category' => 'chickpeas',
-                'name' => 'Kabuli Chickpeas (Large Caliber)',
+                'name' => 'Kabuli Chickpeas',
                 'slug' => 'kabuli-chickpeas',
                 'sku' => 'ADE-CK-KAB',
                 'short_description' => 'Jumbo caliber (40/42, 42/44, 44/46 count) Kabuli Chickpeas with bright cream skins.',
@@ -774,7 +774,7 @@ class ElysiumCommoditiesSeeder extends Seeder
             ],
             [
                 'category' => 'chickpeas',
-                'name' => 'Desi Chickpeas (Brown Bengal Gram)',
+                'name' => 'Desi Chickpeas',
                 'slug' => 'desi-chickpeas',
                 'sku' => 'ADE-CK-DES',
                 'short_description' => 'Dark brown, angular Desi chickpeas packed with protein and dietary fiber.',

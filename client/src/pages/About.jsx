@@ -18,10 +18,10 @@ import {
   RealProductSectionFlanks
 } from '../components/ProductBackgroundDecorations';
 
-// Verified Executive Leadership
+// Verified Executive Leadership (Managing Partners)
 const VERIFIED_TEAM = [
   {
-    id: 5,
+    id: 1,
     name: 'J.P. Vora',
     position: 'Managing Partner',
     bio: '10+ years of agricultural commodities procurement, export development, and global trade across Asia, Middle East, and Europe.',
@@ -33,7 +33,7 @@ const VERIFIED_TEAM = [
     specialty: 'International Trade Contracts & Maritime Incoterms'
   },
   {
-    id: 1,
+    id: 2,
     name: 'Kalpesh Thummar',
     position: 'Managing Partner',
     bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, and port dispatch management.',
@@ -78,7 +78,7 @@ const PORT_ROUTES = [
     transit: '10 – 14 Days',
     frequency: '3 Sailings / Week',
     vesselLine: 'Evergreen, ONE, Wan Hai',
-    status: 'Major Peanut & Sesame Flow'
+    status: 'Major Peanut & Pulses Flow'
   },
   {
     port: 'Chittagong, Bangladesh',
@@ -240,27 +240,37 @@ export default function About() {
     companyService.getTeam()
       .then(res => {
         if (res.success && Array.isArray(res.data) && res.data.length > 0) {
-          const merged = res.data.map((item, idx) => {
-            const fallback =
-              VERIFIED_TEAM.find(
-                (t) => t.id === item.id || t.name.toLowerCase() === (item.name || '').toLowerCase()
-              ) || VERIFIED_TEAM[idx] || {};
-            const nameParts = (item.name || '').replace(/\./g, ' ').trim().split(/\s+/).filter(Boolean);
-            const computedInitials =
-              nameParts.length >= 2
-                ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`.toUpperCase()
-                : (item.name || 'AD').slice(0, 2).toUpperCase();
-            return {
-              ...item,
-              initials: computedInitials,
-              bio: (item.bio || fallback.bio || '').replace(/\b\d+\+\s*years\b/gi, '10+ years'),
-              roleCategory: fallback.roleCategory || 'Executive Leadership',
-              experience: '10+ Years Experience',
-              specialty: fallback.specialty || 'Global Commodity Trade & Procurement',
-              phone: item.phone || fallback.phone || '+91 90233 63680'
-            };
-          });
-          setTeam(merged);
+          const filtered = [];
+          const seen = new Set();
+          for (const item of res.data) {
+            const lower = (item.name || '').toLowerCase();
+            const isVora = lower.includes('vora');
+            const isKalpesh = lower.includes('kalpesh');
+            if (isVora || isKalpesh) {
+              const key = isVora ? 'vora' : 'kalpesh';
+              if (!seen.has(key)) {
+                seen.add(key);
+                const fallback = VERIFIED_TEAM.find(t => t.name.toLowerCase().includes(key)) || {};
+                const nameParts = (item.name || '').replace(/\./g, ' ').trim().split(/\s+/).filter(Boolean);
+                const computedInitials =
+                  nameParts.length >= 2
+                    ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`.toUpperCase()
+                    : (item.name || 'AD').slice(0, 2).toUpperCase();
+                filtered.push({
+                  ...fallback,
+                  ...item,
+                  position: 'Managing Partner',
+                  initials: fallback.initials || computedInitials,
+                  bio: (item.bio || fallback.bio || '').replace(/\b\d+\+\s*years\b/gi, '10+ years'),
+                  roleCategory: 'Managing Partner',
+                  experience: '10+ Years Experience',
+                  specialty: fallback.specialty || 'International Trade & Sourcing',
+                  phone: item.phone || fallback.phone || '+91 90233 63680'
+                });
+              }
+            }
+          }
+          setTeam(filtered.length > 0 ? filtered : VERIFIED_TEAM);
         }
       })
       .catch(e => console.warn('Using verified team fallback:', e));
@@ -313,7 +323,7 @@ export default function About() {
               {/* Mission Narrative */}
               <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-normal max-w-2xl font-sans">
                 Headquartered in Surat with direct procurement desks across Gujarat and Saurashtra farming belts, 
-                <strong className="text-[#0C2422] font-semibold"> {settings?.company_name || 'Agro Dairy Export LLP'}</strong> delivers international commodity buyers calibrated Bold Peanuts, high-purity Sesame Seeds, Whole Spices, Pulses, Grains, and pure Indian Dairy Ghee backed by rigorous optical Sortex grading and accredited laboratory analysis.
+                <strong className="text-[#0C2422] font-semibold"> {settings?.company_name || 'Agro Dairy Export LLP'}</strong> delivers international commodity buyers calibrated Bold Peanuts, Whole Spices, Pulses, Grains, and pure Indian Dairy Ghee backed by rigorous optical Sortex grading and accredited laboratory analysis.
               </p>
 
               {/* Action Buttons & Fast RFQ Desk */}
@@ -485,9 +495,9 @@ export default function About() {
               <div className="text-3xl sm:text-4xl font-black text-[#0C2422] font-mono tracking-tight">
                 500<span className="text-[#F5B800]">+</span> MT
               </div>
-              <div className="text-sm font-bold text-slate-900 mt-1">Bold Peanuts &amp; Sesame</div>
+              <div className="text-sm font-bold text-slate-900 mt-1">Bold Peanuts &amp; Groundnuts</div>
               <p className="text-xs text-[#4D6765] mt-2 leading-relaxed font-sans">
-                Calibrated groundnut kernels and natural white/hulled sesame seeds annually graded and exported.
+                Calibrated bold and java groundnut kernels annually Sortex-graded and exported.
               </p>
               <div className="mt-4 pt-3 border-t border-[#D4ECE9] text-[11px] font-mono text-brand-primary font-bold">
                 EU &amp; GCC Spec Compliant

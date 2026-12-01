@@ -103,8 +103,8 @@ class AgroExportSeeder extends Seeder
             'whatsapp_default_message' => ['value' => 'Hello Agro Dairy Export team, I am interested in sourcing agricultural commodities from India. Please share quotation details.', 'group' => 'whatsapp', 'label' => 'Default WhatsApp Message'],
             'loading_ports' => ['value' => 'Mundra Port (INMUN) & Kandla / Deendayal Port (INIXY), Gujarat, India', 'group' => 'general', 'label' => 'Primary Loading Ports'],
             'business_hours' => ['value' => 'Monday - Saturday: 09:00 AM - 07:00 PM IST (Export Desk available 24/7 via WhatsApp)', 'group' => 'contact', 'label' => 'Business Hours'],
-            'annual_export_volume' => ['value' => '45,000+ Metric Tons', 'group' => 'stats', 'label' => 'Annual Export Volume'],
-            'countries_exported' => ['value' => '42+ Countries Worldwide', 'group' => 'stats', 'label' => 'Export Destinations'],
+            'annual_export_volume' => ['value' => '10,000+ Metric Tons', 'group' => 'stats', 'label' => 'Annual Export Volume'],
+            'countries_exported' => ['value' => '22+ Countries Worldwide', 'group' => 'stats', 'label' => 'Export Destinations'],
             'farmer_network_count' => ['value' => '12,500+ Contracted Farmers', 'group' => 'stats', 'label' => 'Direct Farmer Network'],
             'warehousing_capacity' => ['value' => '25,000 MT Modern Cold & Dry Storage', 'group' => 'stats', 'label' => 'Warehousing Capacity'],
         ];

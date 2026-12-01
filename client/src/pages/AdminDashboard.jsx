@@ -806,7 +806,7 @@ export default function AdminDashboard() {
     { id: 'about', title: 'About & Story', category: 'CMS Content', icon: Building2, desc: 'Company mission, origin aggregation narrative, sourcing belts', action: () => { setActiveTab('about'); setCommandPaletteOpen(false); } },
     { id: 'company', title: 'Company & Certs', category: 'CMS Content', icon: ShieldCheck, desc: 'APEDA, FSSAI, IEC, ISO registrations & statutory compliance', action: () => { setActiveTab('company'); setCommandPaletteOpen(false); } },
     { id: 'footer', title: 'Footer & Legal Terms', category: 'CMS Content', icon: Compass, desc: 'Footer text, dispatch disclaimers, global export terms', action: () => { setActiveTab('footer'); setCommandPaletteOpen(false); } },
-    { id: 'commodities', title: 'Commodities Catalog', category: 'Commodities & Trade', icon: ShoppingBag, desc: 'Manage peanuts, sesame, pulses, grains and pure ghee', action: () => { setActiveTab('commodities'); setCommandPaletteOpen(false); } },
+    { id: 'commodities', title: 'Commodities Catalog', category: 'Commodities & Trade', icon: ShoppingBag, desc: 'Manage peanuts, pulses, grains and pure ghee', action: () => { setActiveTab('commodities'); setCommandPaletteOpen(false); } },
     { id: 'add-commodity', title: 'Add New Commodity', category: 'Quick Action', icon: Plus, desc: 'Create a new agricultural or dairy export listing', action: () => { setActiveTab('commodities'); handleOpenCommodityModal(); setCommandPaletteOpen(false); } },
     { id: 'traceability', title: 'Traceability Lots & Batches', category: 'Commodities & Trade', icon: Scale, desc: 'Inspect lot numbers, container stuffing and COA test reports', action: () => { setActiveTab('traceability'); setCommandPaletteOpen(false); } },
     { id: 'ports', title: 'Gateway Ports & Routes', category: 'Commodities & Trade', icon: Anchor, desc: 'Mundra, Kandla and Hazira seaport berths and liner corridors', action: () => { setActiveTab('ports'); setCommandPaletteOpen(false); } },
@@ -2656,7 +2656,7 @@ export default function AdminDashboard() {
                         <span className="text-[11px] font-bold text-brand-primary uppercase">Stat 02 (Countries)</span>
                         <input
                           type="text"
-                          placeholder="Number: 40"
+                          placeholder="Number: 22"
                           value={settingsForm.hero_stat_2_val || ''}
                           onChange={(e) => handleSettingChange('hero_stat_2_val', e.target.value)}
                           className="w-full bg-white border border-[#D4ECE9] rounded-lg px-3 py-1.5 text-xs font-mono font-bold"
@@ -2694,7 +2694,7 @@ export default function AdminDashboard() {
                         <span className="text-[11px] font-bold text-brand-primary uppercase">Stat 04 (Tonnage)</span>
                         <input
                           type="text"
-                          placeholder="Number: 50000"
+                          placeholder="Number: 10000"
                           value={settingsForm.hero_stat_4_val || ''}
                           onChange={(e) => handleSettingChange('hero_stat_4_val', e.target.value)}
                           className="w-full bg-white border border-[#D4ECE9] rounded-lg px-3 py-1.5 text-xs font-mono font-bold"
@@ -4010,7 +4010,7 @@ export default function AdminDashboard() {
                   <option value="Grains">Grains</option>
                   <option value="Pulses">Pulses</option>
                   <option value="Dairy Ghee">Dairy Ghee</option>
-                  <option value="Oilseeds">Oilseeds &amp; Sesame</option>
+                  <option value="Spices">Whole Spices</option>
                 </select>
               </div>
 

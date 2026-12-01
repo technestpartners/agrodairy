@@ -37,8 +37,8 @@ export const DEFAULT_SETTINGS = {
   hero_badge: 'DIRECT AGRO & DAIRY EXPORTER FROM GUJARAT, INDIA',
   hero_show_badge: '1',
   hero_title_line1: "Exporting India's Finest",
-  hero_title_highlight: 'Oilseeds, Grains & Pure Dairy Ghee',
-  hero_description: 'Agro Dairy Export LLP is an Indian agricultural and dairy export house based in Surat, Gujarat. Operating directly from Mundra and Hazira seaports, we supply Sortex-cleaned peanuts, sesame seeds, grains, pulses, and pure Indian cow & buffalo ghee to commercial buyers worldwide.',
+  hero_title_highlight: 'Bold Peanuts, Grains & Pure Dairy Ghee',
+  hero_description: 'Agro Dairy Export LLP is an Indian agricultural and dairy export house based in Surat, Gujarat. Operating directly from Mundra and Hazira seaports, we supply Sortex-cleaned bold peanuts, grains, pulses, and pure Indian cow & buffalo ghee to commercial buyers worldwide.',
   hero_show_primary_btn: '1',
   hero_cta_primary_text: 'Request Proforma Quote',
   hero_cta_primary_link: '/rfq',
@@ -47,7 +47,7 @@ export const DEFAULT_SETTINGS = {
   hero_cta_secondary_link: '/products',
   hero_show_trust_bar: '1',
   hero_show_stats: '1',
-  hero_stat1_value: '45+',
+  hero_stat1_value: '22+',
   hero_stat1_label: 'Destination Countries',
   hero_stat2_value: '99.5%+',
   hero_stat2_label: 'Buhler Sortex Purity',
@@ -55,6 +55,13 @@ export const DEFAULT_SETTINGS = {
   hero_stat3_label: 'Direct Port Clearance',
   hero_stat4_value: 'FSSAI & APEDA',
   hero_stat4_label: 'Govt Registered Exporter',
+  hero_stat_2_val: '22',
+  hero_stat_2_lbl: 'Countries Served',
+  hero_stat_4_val: '10000',
+  hero_stat_4_lbl: 'Metric Tonnes Shipped',
+  annual_export_volume: '10,000+',
+  annual_export_unit: 'MT',
+  annual_export_subtitle: 'Exported Annually to 22+ Nations',
 
   // Company Profile & Legal Credentials
   company_name: 'Agro Dairy Export LLP',
@@ -103,7 +110,7 @@ export const STATIC_PRODUCTS = [
   { id: 'chickpeas', name: 'Desi Chickpeas', category_name: 'Pulses', category_slug: 'pulses', slug: 'desi-chickpeas', short_description: 'Brown Desi Chickpeas, 5–7 mm / 6–8 mm. Purity 98–99%, moisture 12% max. 25 kg/50 kg PP or Jute bags.', origin: 'Gujarat, India', moq: 25, moq_unit: 'MT', grade_variety: 'Sortex Clean', is_featured: 0, main_image: '/images/products/desi-chickpeas.jpg' },
   { id: 'millet', name: 'Green Pearl Millet', category_name: 'Grains', category_slug: 'grains', slug: 'pearl-millet', short_description: 'Pearl Millet (Bajra) / Foxtail Millet. Machine & Sortex 99% purity, 11% moisture max. 24–25 MT in 20ft FCL.', origin: 'Saurashtra, Gujarat', moq: 24, moq_unit: 'MT', grade_variety: '99% Sortex', is_featured: 0, main_image: '/images/bg/pearl-millet.jpg' },
   { id: 'kabuli', name: 'Kabuli Chickpeas', category_name: 'Pulses', category_slug: 'pulses', slug: 'kabuli-chickpeas', short_description: 'Cream Kabuli Chickpeas, count 38/40 to 75/80. 99% Sortex clean, moisture 12% max. Premium export grade.', origin: 'Rajasthan / MP', moq: 25, moq_unit: 'MT', grade_variety: '99% Sortex', is_featured: 0, main_image: '/images/products/kabuli-chickpeas.jpg' },
-  { id: 'sorghum', name: 'Sorghum (White Jowar)', category_name: 'Grains', category_slug: 'grains', slug: 'sorghum-jowar', short_description: 'White Sorghum. Machine 98–99%, Sortex 99% purity. Moisture 11% max. 25 kg/50 kg PP or Jute bags.', origin: 'Saurashtra, Gujarat', moq: 24, moq_unit: 'MT', grade_variety: '99% Sortex', is_featured: 0, main_image: '/images/bg/real-grains.jpg' },
+  { id: 'sorghum', name: 'Sorghum (White Jowar)', category_name: 'Grains', category_slug: 'grains', slug: 'sorghum-jowar', short_description: 'White Sorghum. Machine 98–99%, Sortex 99% purity. Moisture 11% max. 25 kg/50 kg PP or Jute bags.', origin: 'Saurashtra, Gujarat', moq: 24, moq_unit: 'MT', grade_variety: '99% Sortex', is_featured: 0, main_image: '/images/products/sorghum-jowar.jpg' },
   { id: 'maize', name: 'Yellow Maize (Corn)', category_name: 'Grains', category_slug: 'grains', slug: 'yellow-maize', short_description: 'Yellow & White Maize. Machine 98–99%, Sortex 99% purity. Moisture 11% max. 24 MT in 20ft FCL.', origin: 'Gujarat, India', moq: 24, moq_unit: 'MT', grade_variety: 'Export Grade', is_featured: 0, main_image: '/images/bg/yellow-corn.jpg' },
 ];
 
