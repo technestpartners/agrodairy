@@ -10,7 +10,12 @@ const dbConfig = {
   database: process.env.DB_NAME || 'agrodairy',
   waitForConnections: true,
   connectionLimit: 10,
+  maxIdle: 10,
+  idleTimeout: 60000,
   queueLimit: 0,
+  connectTimeout: 30000,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 10000,
   decimalNumbers: true
 };
 
@@ -24,5 +29,36 @@ if (process.env.DB_SSL === 'true' || isRemoteHost) {
 }
 
 const pool = mysql.createPool(dbConfig);
+
+const TRANSIENT_DB_ERRORS = new Set([
+  'ETIMEDOUT',
+  'ECONNRESET',
+  'PROTOCOL_CONNECTION_LOST',
+  'EPIPE',
+  'ECONNREFUSED',
+  'ENOTFOUND'
+]);
+
+function wrapWithRetry(fn) {
+  return async function (...args) {
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        return await fn.apply(pool, args);
+      } catch (err) {
+        lastError = err;
+        const isTransient = TRANSIENT_DB_ERRORS.has(err.code) || err.syscall === 'connect';
+        if (!isTransient || attempt === 2) {
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+      }
+    }
+    throw lastError;
+  };
+}
+
+pool.query = wrapWithRetry(pool.query);
+pool.execute = wrapWithRetry(pool.execute);
 
 module.exports = pool;

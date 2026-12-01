@@ -2,6 +2,7 @@ import axios from 'axios';
 
 const api = axios.create({
   baseURL: '/api',
+  timeout: 30000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -14,6 +15,27 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const message = error.response?.data?.message || '';
+    const requestUrl = error.config?.url || '';
+    const isAuthFailure =
+      !requestUrl.includes('/admin/login') &&
+      (status === 401 || (status === 403 && message.toLowerCase().includes('token')));
+
+    if (isAuthFailure) {
+      localStorage.removeItem('agro_admin_token');
+      localStorage.removeItem('agro_admin_user');
+      if (window.location.pathname.startsWith('/admin') && window.location.pathname !== '/admin/login') {
+        window.location.replace('/admin/login');
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export const productsService = {
   getAll: (params) => api.get('/products', { params }).then((res) => res.data),

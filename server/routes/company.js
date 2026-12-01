@@ -47,10 +47,17 @@ router.get('/faqs', async (req, res) => {
       params.push(category);
     }
 
-    query += ' ORDER BY sort_order ASC';
+    query += ' ORDER BY sort_order ASC, id ASC';
 
     const [rows] = await pool.query(query, params);
-    res.json({ success: true, data: rows });
+    const seen = new Set();
+    const uniqueRows = rows.filter((row) => {
+      const key = (row.question || '').trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    res.json({ success: true, data: uniqueRows });
   } catch (error) {
     console.error('Error fetching FAQs:', error);
     res.status(500).json({ success: false, message: 'Server error' });

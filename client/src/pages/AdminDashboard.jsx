@@ -221,7 +221,10 @@ export default function AdminDashboard() {
       }
     } catch (err) {
       console.error('Failed to save settings:', err);
-      alert('Failed to save settings. Please verify backend connection.');
+      const status = err.response?.status;
+      if (status !== 401 && !(status === 403 && (err.response?.data?.message || '').toLowerCase().includes('token'))) {
+        alert(err.response?.data?.message || 'Failed to save settings. Please verify backend connection.');
+      }
     } finally {
       setSaveLoading(false);
     }

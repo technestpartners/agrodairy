@@ -167,7 +167,7 @@ const STATS = [
     borderHover: 'hover:border-amber-400/40',
   },
   {
-    value: 40,
+    value: 22,
     suffix: '+',
     label: 'Countries Served',
     sub: 'GCC, SEA, Europe & Africa',
@@ -203,7 +203,7 @@ const STATS = [
     borderHover: 'hover:border-cyan-400/40',
   },
   {
-    value: 50000,
+    value: 10000,
     suffix: '+',
     label: 'Metric Tonnes Shipped',
     sub: 'Peanuts, Grains, Pulses & Ghee',
@@ -528,7 +528,11 @@ export default function Home() {
   // Live datasets with static fallback guarantees
   const categories = liveCategories?.length ? liveCategories : CATEGORIES_STATIC;
   const products = liveProducts?.length ? liveProducts : PRODUCTS_STATIC;
-  const faqs = liveFaqs?.length ? liveFaqs : FAQS;
+  const rawFaqs = liveFaqs?.length ? liveFaqs : FAQS;
+  const faqs = rawFaqs.filter((item, idx, arr) => {
+    const q = (item.question || item.q || '').trim().toLowerCase();
+    return q && arr.findIndex((other) => (other.question || other.q || '').trim().toLowerCase() === q) === idx;
+  });
 
   // Intersection refs
   const [statsRef, statsVisible] = useIntersection(0.2);
@@ -753,7 +757,7 @@ export default function Home() {
               {/* Floating Top Port Gateway Tag */}
               <div className="absolute top-5 left-5 bg-white/95 backdrop-blur-md text-[#0C2422] rounded-full px-4 py-1.5 shadow-md border border-[#D4ECE9] flex items-center gap-2 text-xs font-mono font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>MUNDRA &amp; KANDLA GATEWAY</span>
+                <span>ALL INDIA PORT GATEWAYS</span>
               </div>
 
               {/* Floating Annual Volume Badge in Corner */}
@@ -762,8 +766,8 @@ export default function Home() {
                   <TrendingUp className="w-6 h-6 text-brand-gold" />
                 </div>
                 <div>
-                  <div className="font-display font-black text-2xl sm:text-3xl leading-none text-white tracking-tight">50,000+ <span className="text-sm font-ui font-semibold text-brand-gold">MT</span></div>
-                  <div className="text-xs font-ui text-emerald-200/90 mt-1">Exported Annually to 40+ Nations</div>
+                  <div className="font-display font-black text-2xl sm:text-3xl leading-none text-white tracking-tight">10,000+ <span className="text-sm font-ui font-semibold text-brand-gold">MT</span></div>
+                  <div className="text-xs font-ui text-emerald-200/90 mt-1">Exported Annually to 22+ Nations</div>
                 </div>
               </div>
             </div>
@@ -781,7 +785,7 @@ export default function Home() {
               </div>
 
               <p className="text-[#4D6765] text-sm sm:text-base leading-relaxed font-sans">
-                {settings.about_paragraph1 || 'Agro Dairy Export LLP is an origin-direct exporter of Sortex-cleaned Peanuts, Grains, Pulses, and Pure Dairy Ghee from Gujarat, India. By uniting farmer aggregations across fertile crop belts with direct ocean gateway access at Mundra and Hazira ports, we provide global importers with guaranteed specifications, verified phytosanitary clearance, and uninterrupted supply.'}
+                {settings.about_paragraph1 || 'Agro Dairy Export LLP is an origin-direct exporter of Sortex-cleaned Peanuts, Grains, Pulses, and Pure Dairy Ghee from Gujarat, India. By uniting farmer aggregations across fertile crop belts with direct ocean gateway access across All India ports, we provide global importers with guaranteed specifications, verified phytosanitary clearance, and uninterrupted supply.'}
               </p>
 
               {/* 4 Feature Cards Matrix */}
@@ -800,7 +804,7 @@ export default function Home() {
                   { 
                     Icon: Ship, 
                     title: 'Multi-Port Logistics', 
-                    desc: 'Dedicated container slots at Mundra, Kandla & Hazira.' 
+                    desc: 'Dedicated container slots across All India export ports.' 
                   },
                   { 
                     Icon: FileCheck2, 
@@ -1437,35 +1441,57 @@ export default function Home() {
         <FaqBgDecorations />
 
         <div className="section-container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            {/* Left Decorative Image & Direct Advisory Hub (4 cols) */}
-            <div className="lg:col-span-4 space-y-4">
-              <div className="rounded-3xl overflow-hidden shadow-lg border border-[#D4ECE9] bg-white group">
-                <img
-                  src="/images/hero-commodities.jpg"
-                  alt="Pure Indian export commodities"
-                  className="w-full h-[280px] lg:h-[320px] object-cover group-hover:scale-105 transition-transform duration-700"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/images/about-commodities.jpg';
-                  }}
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Column: Section Intro + Sticky Direct Trade Desk (5 cols) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  <span>TRANSPARENT EXPORT ANSWERS</span>
+                </div>
+                <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight leading-tight">
+                  Frequently Asked Questions (FAQ)
+                </h2>
+                <p className="text-sm text-[#4D6765] mt-2.5 font-sans leading-relaxed">
+                  Clear answers to key questions about our origin aggregation, minimum orders, Incoterms, and dispatch workflows.
+                </p>
               </div>
 
               {/* Direct Partner Advisory Box */}
-              <div className="p-6 rounded-3xl bg-[#0C2422] text-white shadow-xl border border-white/10 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>DIRECT TRADE DESK</span>
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#0C2422] text-white shadow-xl border border-white/10 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>DIRECT TRADE DESK</span>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-brand-gold border border-white/10">
+                    6h Quote SLA
+                  </span>
                 </div>
-                <h4 className="font-display font-bold text-lg text-white leading-snug">
+
+                <h4 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
                   Have a Custom Commodity Spec or Mixed Container Requirement?
                 </h4>
-                <p className="text-white/70 text-xs leading-relaxed font-sans">
-                  Speak directly with Managing Partner J.P. Vora for customized grain count formulas, FOB port slots, and private labeling.
+                <p className="text-white/75 text-xs sm:text-[13px] leading-relaxed font-sans">
+                  Speak directly with Managing Partner J.P. Vora for customized grain count formulas, FOB/CIF port slots, and private labeling.
                 </p>
-                <div className="pt-2">
+
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">20ft / 40ft</div>
+                    <div className="text-[10px] text-emerald-200/70">FCL Loads</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">FOB • CIF</div>
+                    <div className="text-[10px] text-emerald-200/70">Incoterms</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">OEM</div>
+                    <div className="text-[10px] text-emerald-200/70">Private Label</div>
+                  </div>
+                </div>
+
+                <div className="pt-1 space-y-2.5">
                   <a
                     href="https://wa.me/919023363680?text=Hello%20Agro%20Dairy%20Export%2C%20I%20have%20an%20export%20commodity%20inquiry."
                     target="_blank"
@@ -1475,29 +1501,23 @@ export default function Home() {
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp Export Partner (+91 90233 63680)</span>
                   </a>
+                  <Link
+                    to="/rfq"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-ui font-semibold text-xs border border-white/15 transition-colors"
+                  >
+                    <span>Request Formal Proforma Quote</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
+                  </Link>
                 </div>
               </div>
             </div>
 
-            {/* Right FAQ Accordion (8 cols) */}
-            <div className="lg:col-span-8">
-              <div className="mb-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-                  <span>TRANSPARENT EXPORT ANSWERS</span>
-                </div>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight">
-                  Frequently Asked Questions (FAQ)
-                </h2>
-                <p className="text-sm text-[#4D6765] mt-2 font-sans">
-                  Clear answers to key questions about our origin aggregation, minimum orders, Incoterms, and dispatch workflows.
-                </p>
-              </div>
-
-              <div className="space-y-3" role="list">
+            {/* Right FAQ Accordion (7 cols) */}
+            <div className="lg:col-span-7">
+              <div className="space-y-3.5" role="list">
                 {faqs.map((faq, i) => (
                   <FaqItem
-                    key={i}
+                    key={faq.id || i}
                     faq={faq}
                     isOpen={openFaq === i}
                     onToggle={() => setOpenFaq(openFaq === i ? null : i)}
@@ -1541,9 +1561,9 @@ export default function Home() {
               {/* 4 Trade Highlights Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {[
-                  { title: '50,000+ MT Export Capacity', desc: 'Annual multi-commodity volume' },
+                  { title: '10,000+ MT Export Capacity', desc: 'Annual multi-commodity volume' },
                   { title: 'APEDA & FSSAI Certified', desc: 'Accredited lab quality testing' },
-                  { title: 'Mundra & Hazira Direct Loading', desc: 'Fast customs & port dispatch' },
+                  { title: 'All India Port Direct Loading', desc: 'Fast customs & port dispatch' },
                   { title: 'Mixed Containers Supported', desc: 'Peanuts, ghee & grains in 1 FCL' },
                 ].map(({ title, desc }, i) => (
                   <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-white border border-[#D4ECE9] shadow-sm">

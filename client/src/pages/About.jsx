@@ -12,7 +12,6 @@ import { companyService } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
 import { 
   AboutHeroDecorations, 
-  AboutStoryDecorations, 
   AboutTeamDecorations, 
   AboutExpertiseDecorations, 
   AboutReachDecorations,
@@ -24,86 +23,26 @@ const VERIFIED_TEAM = [
   {
     id: 5,
     name: 'J.P. Vora',
-    position: 'Managing Partner & Director of Global Trade',
-    bio: 'Oversees global export trade desks, buyer contract negotiations across GCC, EU, and Southeast Asia, farmer mandi procurement networks in Saurashtra, and multimodal export execution.',
+    position: 'Managing Partner',
+    bio: '10+ years of agricultural commodities procurement, export development, and global trade across Asia, Middle East, and Europe.',
     initials: 'JV',
     email: 'agrodairyexportllp@gmail.com',
     phone: '+91 90233 63680',
     roleCategory: 'Global Trade & Desk',
-    experience: '18+ Years Experience',
+    experience: '10+ Years Experience',
     specialty: 'International Trade Contracts & Maritime Incoterms'
   },
   {
     id: 1,
-    name: 'Dharmesh Patel',
-    position: 'Co-Founder & Managing Director',
-    bio: 'Directs strategic agricultural expansion, commodity procurement alliances with Gujarat APMC mandis, and enterprise export financing.',
-    initials: 'DP',
-    email: 'dharmesh@agrodairy.com',
-    roleCategory: 'Strategy & Origination',
-    experience: '25+ Years Experience',
-    specialty: 'Mandi Procurement & Farmer Cooperatives'
-  },
-  {
-    id: 2,
-    name: 'Bhavesh Thummar',
-    position: 'Director — Supply Chain & Processing Operations',
-    bio: 'Manages advanced optical Sortex grading facilities in Gondal, contract farming programs, precision packing lines, and port staging logistics.',
-    initials: 'BT',
-    email: 'bhavesh@agrodairy.com',
-    roleCategory: 'Processing & Sortex Plant',
-    experience: '20+ Years Experience',
-    specialty: 'Buhler Sortex Calibration & Container Loading'
-  },
-  {
-    id: 3,
-    name: 'Rajesh Patel',
-    position: 'Head of International Trade & RFQ Relations',
-    bio: 'Specializes in ocean freight container booking, buyer specification audits, phytosanitary fumigation tracking, and proforma documentation.',
-    initials: 'RP',
-    email: 'sales@agrodairy.com',
-    roleCategory: 'Commercial & Freight',
-    experience: '14+ Years Experience',
-    specialty: 'Ocean Freight & Tamper-Evident Stenciling'
-  },
-  {
-    id: 4,
-    name: 'Dr. Hiren Mehta',
-    position: 'Chief Quality Officer & Food Technologist',
-    bio: 'Ph.D. in Food Safety. Directs accredited HPLC chromatography testing, EU aflatoxin compliance (<4 ppb), pesticide residue screens, and ISO 22000 protocols.',
-    initials: 'HM',
-    email: 'quality@agrodairy.com',
-    roleCategory: 'Quality & Lab Compliance',
-    experience: '19+ Years Experience',
-    specialty: 'Aflatoxin Analysis & Pre-Shipment COA'
-  }
-];
-
-// Gujarat Agricultural Production Belts
-const SOURCING_BELTS = [
-  {
-    region: 'Saurashtra Groundnut Corridor',
-    hubs: 'Gondal, Rajkot, Junagadh, Jamnagar',
-    crops: 'Bold Peanuts (38/42–70/80), Java, In-Shell, Blanched Peanuts',
-    purity: '99.0%–99.5% Sortex Clean',
-    aflatoxin: '<4 ppb EU Certified',
-    description: 'Renowned as India’s highest yielding peanut basin. Calibrated counts with uniform reddish-brown kernel pigmentation and low moisture (7–8%).'
-  },
-  {
-    region: 'Unjha Spice & Seed Belt',
-    hubs: 'Unjha, Mehsana, Banaskantha, Patan',
-    crops: 'Natural White Sesame, Hulled Sesame (99.95%), Cumin (Jeera), Fennel (Variyali)',
-    purity: '99.5%–99.95% Purity',
-    aflatoxin: 'Pesticide Tested',
-    description: 'The global trading epicenter for high-essential-oil cumin seeds and snow-white mechanically hulled sesame seeds ready for bakery and tahini applications.'
-  },
-  {
-    region: 'Bhal & Central Gujarat Agro Basin',
-    hubs: 'Anand, Kheda, Ahmedabad, Vadodara',
-    crops: 'Pure Cow & Buffalo Ghee, Green Moong Beans, Desi Chickpeas, Kabuli Chickpeas',
-    purity: '99.8% Milk Fat / 99% Sortex',
-    aflatoxin: 'Zero Microbial Contamination',
-    description: 'Fertile alluvial soil corridor delivering high-protein whole legumes and traditional bilona-grade aromatic granular dairy ghee.'
+    name: 'Kalpesh Thummar',
+    position: 'Managing Partner',
+    bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, and port dispatch management.',
+    initials: 'KT',
+    email: 'kalpesh@agrodairy.com',
+    phone: '+91 90233 63680',
+    roleCategory: 'Supply Chain & Operations',
+    experience: '10+ Years Experience',
+    specialty: 'Buhler Sortex Processing & Port Dispatch'
   }
 ];
 
@@ -205,9 +144,9 @@ const EXPORT_PIPELINE = [
     phase: 'Port Transit & Vessel Staging',
     timeline: 'Days 9 – 11',
     icon: Ship,
-    headline: 'Mundra & Hazira Customs Gate-In',
+    headline: 'All India Port Customs Gate-In',
     points: [
-      'Direct highway corridor transit to Mundra, Kandla, or Hazira port terminals.',
+      'Direct highway & rail corridor transit to major All India port terminals.',
       'Customs inspection, container bolt sealing, and clean on-board Bill of Lading.',
       'Complete digitized export documentation dispatch via courier and EDI portal.'
     ],
@@ -302,14 +241,23 @@ export default function About() {
       .then(res => {
         if (res.success && Array.isArray(res.data) && res.data.length > 0) {
           const merged = res.data.map((item, idx) => {
-            const fallback = VERIFIED_TEAM.find(t => t.id === item.id) || VERIFIED_TEAM[idx] || {};
+            const fallback =
+              VERIFIED_TEAM.find(
+                (t) => t.id === item.id || t.name.toLowerCase() === (item.name || '').toLowerCase()
+              ) || VERIFIED_TEAM[idx] || {};
+            const nameParts = (item.name || '').replace(/\./g, ' ').trim().split(/\s+/).filter(Boolean);
+            const computedInitials =
+              nameParts.length >= 2
+                ? `${nameParts[0][0]}${nameParts[nameParts.length - 1][0]}`.toUpperCase()
+                : (item.name || 'AD').slice(0, 2).toUpperCase();
             return {
               ...item,
-              initials: fallback.initials || item.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase(),
+              initials: computedInitials,
+              bio: (item.bio || fallback.bio || '').replace(/\b\d+\+\s*years\b/gi, '10+ years'),
               roleCategory: fallback.roleCategory || 'Executive Leadership',
-              experience: fallback.experience || '15+ Years Industry Experience',
+              experience: '10+ Years Experience',
               specialty: fallback.specialty || 'Global Commodity Trade & Procurement',
-              phone: fallback.phone || '+91 90233 63680'
+              phone: item.phone || fallback.phone || '+91 90233 63680'
             };
           });
           setTeam(merged);
@@ -461,7 +409,7 @@ export default function About() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                     <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#D4ECE9] text-[#0C2422] text-xs font-bold font-mono shadow-xs">
                       <Anchor className="w-3.5 h-3.5 text-brand-primary" />
-                      <span>MUNDRA &amp; HAZIRA PORTS</span>
+                      <span>ALL INDIA PORTS</span>
                     </div>
                     <div className="absolute top-4 right-4 inline-flex items-center px-2.5 py-1 rounded-full bg-[#0C2422]/85 backdrop-blur-md text-[#5EEAD4] text-[11px] font-bold font-mono">
                       FOB · CFR · CIF
@@ -509,110 +457,6 @@ export default function About() {
       </section>
 
       {/* =========================================================================
-          2. HERITAGE & GUJARAT SOURCING HUBS (Bento Grid Architecture)
-          ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#D4ECE9] relative overflow-hidden">
-        <AboutStoryDecorations />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>DIRECT PRODUCER ORIGINATION</span>
-            </div>
-            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight">
-              From Gujarat’s Agricultural Core to Global Gateways
-            </h2>
-            <p className="text-base text-[#4D6765] mt-4 leading-relaxed font-sans">
-              Gujarat represents India’s most technologically advanced agricultural corridor. We procure directly from primary farmer collectives and verified APMC mandi centers across Saurashtra and Western India.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            
-            {/* Left Column: Farm Sourcing High-Res Photograph & Facts */}
-            <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
-              <div className="relative rounded-3xl overflow-hidden shadow-md border border-[#D4ECE9] bg-[#F4F9F8] group">
-                <img
-                  src="/images/farm-sourcing.jpg"
-                  alt="Gujarat Agricultural Harvesting & Procurement"
-                  className="w-full h-80 sm:h-96 object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/images/infrastructure.jpg';
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#021814]/85 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                  <span className="text-xs font-mono font-bold text-[#F5B800] uppercase tracking-wider mb-1">
-                    APMC Groundnut &amp; Spice Mandis
-                  </span>
-                  <h4 className="text-lg font-bold font-display">Farmer Alliances in Saurashtra</h4>
-                  <p className="text-xs text-white/80 mt-1 font-sans">Direct farmgate sampling ensures high oil content, controlled moisture, and zero aflatoxin contamination.</p>
-                </div>
-              </div>
-
-              {/* Fast Facts Card */}
-              <div className="bg-[#FAFCFB] rounded-3xl p-6 border border-[#D4ECE9] shadow-sm space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0C2422] uppercase tracking-wider font-mono">
-                  <Building2 className="w-4 h-4 text-brand-primary" />
-                  <span>Head Office &amp; Operations Center</span>
-                </div>
-                <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
-                  Office no. -701, THE FUTURE CORNER, Sarthana, Surat-395013, Gujarat, India.
-                </p>
-                <div className="pt-2 flex items-center justify-between text-xs text-brand-primary font-semibold border-t border-[#D4ECE9]">
-                  <span>Proximity to Hazira Port: 45 Mins</span>
-                  <span>Mundra Port: 380 Kms Express</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Regional Belts Showcase */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
-              {SOURCING_BELTS.map((belt, index) => (
-                <div
-                  key={index}
-                  className="bg-[#FAFCFB] rounded-3xl p-6 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center font-bold text-xs border border-[#BBE5E1]">
-                        0{index + 1}
-                      </div>
-                      <h3 className="font-display font-bold text-lg text-[#0C2422] group-hover:text-brand-primary transition-colors">
-                        {belt.region}
-                      </h3>
-                    </div>
-                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1] self-start sm:self-auto">
-                      {belt.purity}
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-[#4D6765] leading-relaxed mb-4 font-sans">
-                    {belt.description}
-                  </p>
-
-                  <div className="pt-4 border-t border-[#D4ECE9] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#4D6765] block tracking-wider font-mono">Key Mandi Centers</span>
-                      <span className="font-semibold text-slate-800">{belt.hubs}</span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#4D6765] block tracking-wider font-mono">Commodities Procured</span>
-                      <span className="font-semibold text-slate-800">{belt.crops}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
           3. OPERATIONAL SCALE & INFRASTRUCTURE (Clean High-Throughput Bento)
           ========================================================================= */}
       <section className="py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden">
@@ -632,14 +476,14 @@ export default function About() {
           </div>
 
           {/* 4 Clean KPI Bento Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             <div className="bg-white rounded-3xl p-7 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
               <div className="w-12 h-12 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-5 border border-[#BBE5E1]">
                 <Warehouse className="w-6 h-6" />
               </div>
               <div className="text-3xl sm:text-4xl font-black text-[#0C2422] font-mono tracking-tight">
-                15,000<span className="text-[#F5B800]">+</span> MT
+                500<span className="text-[#F5B800]">+</span> MT
               </div>
               <div className="text-sm font-bold text-slate-900 mt-1">Bold Peanuts &amp; Sesame</div>
               <p className="text-xs text-[#4D6765] mt-2 leading-relaxed font-sans">
@@ -655,7 +499,7 @@ export default function About() {
                 <Scale className="w-6 h-6" />
               </div>
               <div className="text-3xl sm:text-4xl font-black text-[#0C2422] font-mono tracking-tight">
-                60,000<span className="text-[#F5B800]">+</span> MT
+                1,000<span className="text-[#F5B800]">+</span> MT
               </div>
               <div className="text-sm font-bold text-slate-900 mt-1">Grains &amp; Millets Capacity</div>
               <p className="text-xs text-[#4D6765] mt-2 leading-relaxed font-sans">
@@ -671,7 +515,7 @@ export default function About() {
                 <FlaskConical className="w-6 h-6" />
               </div>
               <div className="text-3xl sm:text-4xl font-black text-[#0C2422] font-mono tracking-tight">
-                20,000<span className="text-[#F5B800]">+</span> MT
+                500<span className="text-[#F5B800]">+</span> MT
               </div>
               <div className="text-sm font-bold text-slate-900 mt-1">Pulses &amp; Chickpeas</div>
               <p className="text-xs text-[#4D6765] mt-2 leading-relaxed font-sans">
@@ -694,39 +538,10 @@ export default function About() {
                 Active commercial trade connections across GCC countries, Southeast Asia, Europe, and Africa.
               </p>
               <div className="mt-4 pt-3 border-t border-[#D4ECE9] text-[11px] font-mono text-brand-primary font-bold">
-                Mundra &amp; Hazira Gateways
+                All India Port Gateways
               </div>
             </div>
 
-          </div>
-
-          {/* Infrastructure Staging Banner */}
-          <div className="rounded-3xl bg-white p-8 sm:p-10 border border-[#D4ECE9] shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-[#008C84] text-xs font-mono font-bold">
-                PROCESSING FACILITY OVERVIEW
-              </div>
-              <h3 className="text-xl sm:text-2xl font-display font-bold text-[#0C2422]">
-                Buhler Sortex Optical Cleaning &amp; Controlled Storage Infrastructure
-              </h3>
-              <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
-                Equipped with multi-stage gravity separators, de-stoners, and automated multi-color cameras detecting discoloration, split seeds, and microscopic foreign matter down to 0.1 mm. Continuous moisture surveillance maintains kernel freshness in transit.
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-              <Link
-                to="/quality/certifications"
-                className="w-full text-center px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-[#008C84] text-white font-ui font-bold text-xs tracking-wider uppercase transition shadow-sm"
-              >
-                Inspect Quality Protocols
-              </Link>
-              <Link
-                to="/tools/container-calculator"
-                className="w-full text-center px-6 py-3.5 rounded-xl bg-[#FAFCFB] hover:bg-[#F4F9F8] text-[#0C2422] border border-[#D4ECE9] font-ui font-bold text-xs tracking-wider uppercase transition"
-              >
-                Container Load Calculator
-              </Link>
-            </div>
           </div>
 
         </div>
@@ -755,58 +570,70 @@ export default function About() {
             </p>
           </div>
 
-          {/* Clean, Uniform Executive Leadership Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+          {/* Clean, Balanced Executive Leadership Cards */}
+          <div className={`grid gap-6 ${
+            team.length === 1
+              ? 'grid-cols-1 max-w-2xl mx-auto'
+              : team.length === 2
+              ? 'grid-cols-1 lg:grid-cols-2 gap-8'
+              : team.length === 3
+              ? 'grid-cols-1 md:grid-cols-3'
+              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+          }`}>
             {team.map((member) => (
               <div
                 key={member.id}
-                className="bg-[#FAFCFB] rounded-3xl p-6 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                className="bg-[#FAFCFB] rounded-3xl p-7 sm:p-8 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  {/* Avatar & Role Badge */}
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200">
-                      <span>{member.initials || member.name.charAt(0)}</span>
+                  {/* Top Header: Avatar, Identity & Badges */}
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
+                        <span>{member.initials || member.name.charAt(0)}</span>
+                      </div>
+                      <div>
+                        <h3 className="font-display font-bold text-xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-brand-primary font-bold mt-0.5 leading-snug font-sans">
+                          {member.position}
+                        </p>
+                      </div>
                     </div>
-                    <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
-                      Executive
-                    </span>
-                  </div>
 
-                  {/* Name & Designation */}
-                  <h3 className="font-display font-bold text-lg text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs text-brand-primary font-bold mt-1 mb-2 leading-snug font-sans">
-                    {member.position}
-                  </p>
-                  
-                  <div className="text-[11px] font-mono text-[#4D6765] mb-3 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#F5B800]" />
-                    <span>{member.experience || '15+ Years Experience'}</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-white text-[#0C2422] border border-[#D4ECE9] flex items-center gap-1.5 shadow-2xs">
+                        <Clock className="w-3.5 h-3.5 text-[#F5B800]" />
+                        <span>{member.experience || '10+ Years Experience'}</span>
+                      </span>
+                      <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
+                        Executive
+                      </span>
+                    </div>
                   </div>
 
                   {/* Verified Biography */}
-                  <p className="text-xs text-[#4D6765] leading-relaxed line-clamp-4 font-sans">
+                  <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
                     {member.bio}
                   </p>
                 </div>
 
                 {/* Footer Official Communication */}
-                <div className="pt-4 mt-5 border-t border-[#D4ECE9] space-y-2">
+                <div className="pt-5 mt-6 border-t border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   {member.email && (
                     <a
                       href={`mailto:${member.email}`}
-                      className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors truncate font-mono"
+                      className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono"
                     >
                       <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                      <span className="truncate">{member.email}</span>
+                      <span className="break-all">{member.email}</span>
                     </a>
                   )}
                   {member.phone && (
                     <a
                       href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
-                      className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono font-bold"
+                      className="flex items-center gap-2 text-xs text-[#0C2422] hover:text-brand-primary transition-colors font-mono font-bold shrink-0"
                     >
                       <Phone className="w-3.5 h-3.5 text-[#F5B800] shrink-0" />
                       <span>{member.phone}</span>
@@ -909,14 +736,14 @@ export default function About() {
                 Bridging Indian Agricultural Harvests to Global Discharge Ports
               </h2>
               <p className="text-base text-[#4D6765] leading-relaxed font-sans">
-                Direct road and rail connectivity to Western India’s premier container terminals: <strong className="text-[#0C2422]">Mundra Port (INMUN)</strong>, <strong className="text-[#0C2422]">Kandla / Deendayal Port (INIXY)</strong>, and <strong className="text-[#0C2422]">Hazira Port (INHZR)</strong>.
+                Direct road and rail connectivity across major <strong className="text-[#0C2422]">All India Container Terminals &amp; Sea Gateways</strong>.
               </p>
             </div>
             
             <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
               <div className="p-4 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9] text-xs shadow-xs">
                 <span className="text-[#4D6765] font-mono block">Loading Gateways</span>
-                <span className="font-extrabold text-[#0C2422] text-sm">Mundra • Kandla • Hazira • Pipavav</span>
+                <span className="font-extrabold text-[#0C2422] text-sm">All India Major Sea Ports</span>
               </div>
               <div className="p-4 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9] text-xs shadow-xs">
                 <span className="text-[#4D6765] font-mono block">Container Standards</span>
@@ -930,7 +757,7 @@ export default function About() {
             <div className="px-6 py-4 bg-[#F4F9F8] border-b border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Ship className="w-5 h-5 text-brand-primary" />
-                <span className="font-display font-bold text-sm text-[#0C2422]">Indicative Ocean Freight Transit Times from Mundra / Hazira</span>
+                <span className="font-display font-bold text-sm text-[#0C2422]">Indicative Ocean Freight Transit Times from All India Ports</span>
               </div>
               <span className="text-xs font-mono text-[#008C84] font-bold">Standard Containerized Liner Services</span>
             </div>
