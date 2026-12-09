@@ -1,13 +1,74 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  ChevronRight, MapPin, Package, ShieldCheck, Scale, FileText, 
+import {
+  ChevronRight, MapPin, Package, ShieldCheck, Scale, FileText,
   ArrowRight, CheckCircle2, AlertCircle, Share2, Printer,
   Sparkles, Anchor, Award, Clock, Truck, MessageSquare
 } from 'lucide-react';
 import { productsService } from '../services/api';
 import CommodityCard, { getProductFallback, getProductImage } from '../components/CommodityCard';
 import { RealProductSectionFlanks, PageHeroDecorations } from '../components/ProductBackgroundDecorations';
+
+const REDUNDANT_UNIT_LABELS = new Set([
+  'weight',
+  'appearance',
+  'visual',
+  'physical',
+  'region',
+  'variety',
+  'diameter',
+  'index',
+]);
+
+function formatSpecValue(value, unit) {
+  const valStr = String(value ?? '').trim();
+  const unitStr = String(unit ?? '').trim();
+  if (!unitStr) return valStr;
+
+  const unitLower = unitStr.toLowerCase();
+  if (REDUNDANT_UNIT_LABELS.has(unitLower)) return valStr;
+  if (unitLower === '%' && valStr.includes('%')) return valStr;
+  if (unitLower.startsWith('%') && valStr.includes('%')) {
+    const remainder = unitStr.slice(1).trim();
+    return remainder ? `${valStr} ${remainder}` : valStr;
+  }
+  if (valStr.toLowerCase().includes(unitLower)) return valStr;
+
+  return `${valStr} ${unitStr}`;
+}
+
+function formatMoqDisplay(product) {
+  const isGhee =
+    product.category_slug === 'dairy-products' ||
+    (product.name || '').toLowerCase().includes('ghee');
+  if (isGhee) {
+    return `${product.moq} ${product.moq_unit || 'MT'}`;
+  }
+
+  const logisticsSpecs =
+    Object.entries(product.groupedSpecifications || {}).find(
+      ([group]) => group.toLowerCase() === 'logistics'
+    )?.[1] || [];
+
+  const cleanMt = (raw) =>
+    String(raw || '')
+      .replace(/^about\s+/i, '')
+      .replace(/\s*-\s*/g, '–')
+      .trim();
+
+  const spec20 = logisticsSpecs.find((s) => /20\s*ft/i.test(s.parameter || ''));
+  const spec40 = logisticsSpecs.find((s) => /40\s*ft/i.test(s.parameter || ''));
+  const mt20 = spec20 ? cleanMt(spec20.value) : null;
+  const mt40 = spec40 ? cleanMt(spec40.value) : null;
+
+  if (mt20 && mt40) {
+    return `${mt20} (20ft) / ${mt40} (40ft HC)`;
+  }
+
+  const moqUnit = product.moq_unit || 'MT';
+  const hasFclInUnit = /fcl|container/i.test(moqUnit);
+  return `${product.moq} ${moqUnit}${hasFclInUnit ? '' : ' (1x20ft FCL)'}`;
+}
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -63,8 +124,8 @@ export default function ProductDetail() {
           HERO BANNER: COMMODITY DOSSIER (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType={product.slug || 'shelled-peanuts'} 
+        <PageHeroDecorations
+          topRightType={product.slug || 'shelled-peanuts'}
           bottomLeftType="yellow-corn"
           ticker={`TECHNICAL EXPORT DOSSIER • ${product.name?.toUpperCase()} • ORIGIN: ${product.origin?.toUpperCase() || 'GUJARAT, INDIA'} • APEDA & FSSAI COMPLIANT`}
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
@@ -143,7 +204,7 @@ export default function ProductDetail() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          
+
           {/* Left Column: Image Showcase & Assurance */}
           <div className="lg:col-span-5 space-y-6">
             <div className="aspect-4/3 rounded-3xl bg-white overflow-hidden border border-[#D4ECE9] shadow-xl relative group">
@@ -168,9 +229,8 @@ export default function ProductDetail() {
                   <button
                     key={img.id}
                     onClick={() => setActiveImage(img.image_path)}
-                    className={`w-20 h-20 rounded-2xl overflow-hidden border-2 shrink-0 transition ${
-                      activeImage === img.image_path ? 'border-brand-primary shadow-sm ring-2 ring-brand-primary/20' : 'border-[#D4ECE9] opacity-70 hover:opacity-100'
-                    }`}
+                    className={`w-20 h-20 rounded-2xl overflow-hidden border-2 shrink-0 transition ${activeImage === img.image_path ? 'border-brand-primary shadow-sm ring-2 ring-brand-primary/20' : 'border-[#D4ECE9] opacity-70 hover:opacity-100'
+                      }`}
                   >
                     <img src={img.image_path.startsWith('http') ? img.image_path : `/images/${img.image_path}`} alt="thumb" className="w-full h-full object-cover" />
                   </button>
@@ -196,7 +256,7 @@ export default function ProductDetail() {
 
           {/* Right Column: Parameters & Description */}
           <div className="lg:col-span-7 space-y-6">
-            
+
             {/* 6 Key Trade Parameters Bento */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-white rounded-3xl p-6 border border-[#D4ECE9] shadow-xl text-[#0C2422]">
               <div className="p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#D4ECE9]">
@@ -205,7 +265,9 @@ export default function ProductDetail() {
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#D4ECE9]">
                 <span className="text-[10px] text-slate-400 block font-mono uppercase font-bold">Min Order (MOQ)</span>
-                <span className="font-bold text-[#0C2422] text-sm">{product.moq} {product.moq_unit || 'MT'} (1x20ft FCL)</span>
+                <span className="font-bold text-[#0C2422] text-sm">
+                  {formatMoqDisplay(product)}
+                </span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAF9] border border-[#D4ECE9]">
                 <span className="text-[10px] text-slate-400 block font-mono uppercase font-bold">Shelf Life</span>
@@ -276,13 +338,15 @@ export default function ProductDetail() {
                 <div key={group} className="border border-[#D4ECE9] rounded-2xl overflow-hidden">
                   <div className="bg-[#F4F9F8] text-[#0C2422] border-b border-[#D4ECE9] px-5 py-3.5 font-display font-bold text-xs uppercase tracking-wider flex items-center justify-between">
                     <span>{group}</span>
-                    <span className="text-[10px] font-mono text-brand-primary font-bold">AOAC / ISO Standards</span>
+                    <span className="text-[10px] font-mono text-brand-primary font-bold">
+                      {group.toLowerCase() === 'logistics' ? 'Container Payload Standards' : 'AOAC / ISO Standards'}
+                    </span>
                   </div>
                   <div className="divide-y divide-slate-100">
                     {specs.map((item, idx) => (
                       <div key={idx} className="grid grid-cols-1 sm:grid-cols-3 px-5 py-3.5 text-xs hover:bg-[#F8FAF9] transition-colors">
                         <div className="font-semibold text-[#0C2422]">{item.parameter}</div>
-                        <div className="font-mono text-brand-primary font-bold">{item.value} {item.unit || ''}</div>
+                        <div className="font-mono text-brand-primary font-bold">{formatSpecValue(item.value, item.unit)}</div>
                         <div className="text-slate-400 sm:text-right font-mono text-[11px]">{item.test_method || 'Standard Lab Analysis'}</div>
                       </div>
                     ))}

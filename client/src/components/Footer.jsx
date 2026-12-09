@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, Phone, Mail, MapPin, Send, ArrowRight, 
+import {
+  ShieldCheck, Phone, Mail, MapPin, Send, ArrowRight,
   CheckCircle2, MessageCircle, ChevronRight, Globe2, Ship,
   Clock, Award, ExternalLink
 } from 'lucide-react';
@@ -49,19 +49,19 @@ export default function Footer() {
       <div className="section-container relative z-20 -mb-24 sm:-mb-28 lg:-mb-32 px-4 sm:px-6">
         <div className="relative rounded-3xl sm:rounded-[3.5rem] overflow-hidden bg-gradient-to-br from-[#062B24] via-[#0B3A32] to-[#041D18] p-5 sm:p-10 lg:p-16 text-white shadow-[0_24px_64px_rgba(0,35,30,0.35)] border border-[#00A79D]/35">
           {/* Subtle geometric dot grid pattern */}
-          <div 
-            className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" 
-            aria-hidden="true" 
+          <div
+            className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"
+            aria-hidden="true"
           />
 
           {/* Ambient luminous radial glow orbs */}
-          <div 
-            className="absolute -top-20 -right-20 w-80 h-80 bg-[#00A79D]/25 rounded-full blur-3xl pointer-events-none" 
-            aria-hidden="true" 
+          <div
+            className="absolute -top-20 -right-20 w-80 h-80 bg-[#00A79D]/25 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"
           />
-          <div 
-            className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#F5B800]/15 rounded-full blur-3xl pointer-events-none" 
-            aria-hidden="true" 
+          <div
+            className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#F5B800]/15 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-3xl mx-auto text-center">
@@ -136,7 +136,7 @@ export default function Footer() {
           ═══════════════════════════════════════ */}
       <div className="relative bg-gradient-to-b from-[#021814] via-[#041F1A] to-[#010D0B] text-slate-300 pt-36 sm:pt-42 lg:pt-48 pb-12 overflow-hidden rounded-t-[3.5rem] sm:rounded-t-[5rem] lg:rounded-t-[6.5rem] border-t border-[#00A79D]/30 shadow-[0_-25px_60px_rgba(0,0,0,0.35)]">
         {/* Giant Architectural Watermark Typography */}
-        <div 
+        <div
           className="absolute bottom-16 left-1/2 -translate-x-1/2 font-display font-black text-[5rem] sm:text-[9rem] lg:text-[13rem] text-white/[0.025] tracking-tighter whitespace-nowrap select-none pointer-events-none"
           aria-hidden="true"
         >
@@ -195,216 +195,168 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 4 Sculpted Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 pb-12 border-b border-white/10">
-            {/* Card 1: Export Commodity Catalog */}
-            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
-                  <span>Export Commodities</span>
-                  <span className="text-[10px] font-mono text-brand-primary">CATALOG</span>
-                </h4>
-                <ul className="space-y-2.5 text-xs font-sans text-slate-300">
-                  <li>
-                    <Link to="/products?category=peanuts" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Bold Peanuts (38/42 to 70/80)</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/products?category=dairy-products" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Pure Cow &amp; Buffalo Ghee</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/products?category=grains-millets" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Green Pearl Millet &amp; Sorghum</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/products?category=pulses-beans" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Desi &amp; Kabuli Chickpeas</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/products?category=grains-millets" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Yellow Maize &amp; Pulses</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-4 mt-3 border-t border-white/5">
-                <Link to="/products" onClick={scrollToTop} className="text-brand-gold hover:text-amber-300 text-xs font-semibold transition-colors flex items-center gap-1 group">
-                  <span>Mixed Container Loads</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Card 2: Buyer & Trade Tools */}
-            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
-                  <span>Buyer &amp; Trade Tools</span>
-                  <span className="text-[10px] font-mono text-brand-primary">PORTAL</span>
-                </h4>
-                <ul className="space-y-2.5 text-xs font-sans text-slate-300">
-                  <li>
-                    <Link to="/tools/container-calculator" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Container Load Calculator</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/tools/landed-cost-calculator" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Landed Cost Calculator</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/tools/crop-calendar" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Crop Harvest Calendar</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/tools/hs-code-finder" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>HS Code &amp; Tariff Directory</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/quality/certifications" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Quality &amp; Lab Certifications</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-4 mt-3 border-t border-white/5">
-                <Link to="/rfq" onClick={scrollToTop} className="text-emerald-400 hover:text-emerald-300 text-xs font-semibold transition-colors flex items-center gap-1 group">
-                  <span>Request Formal RFQ</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Card 3: Global Discharge Ports & Regional Gateways */}
-            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
-                  <span>Markets &amp; Gateways</span>
-                  <span className="text-[10px] font-mono text-brand-primary">PORTS</span>
-                </h4>
-                <ul className="space-y-2.5 text-xs font-sans text-slate-300">
-                  <li>
-                    <Link to="/rfq?destination=Middle+East" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Middle East &amp; GCC</span>
-                      <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Jebel Ali / Dammam</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/rfq?destination=Southeast+Asia" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Southeast Asia &amp; ASEAN</span>
-                      <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Haiphong / Manila</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/rfq?destination=Europe" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>Europe &amp; UK</span>
-                      <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Rotterdam / Mersin</span>
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/rfq?destination=Africa" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                      <span>South Asia &amp; Africa</span>
-                      <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Chittagong / Mombasa</span>
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-4 mt-3 border-t border-white/5">
-                <Link to="/tools/crop-calendar" onClick={scrollToTop} className="group block">
-                  <div className="text-[10px] font-mono text-brand-gold uppercase tracking-wider font-bold mb-0.5 group-hover:text-amber-300 transition-colors">
-                    Direct Origin Sea Ports:
-                  </div>
-                  <div className="text-[11px] text-white/80 group-hover:text-white transition-colors flex items-center justify-between">
-                    <span>Mundra • Kandla • Hazira</span>
-                    <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all" />
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            {/* Card 4: Corporate Headquarters */}
-            <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
-                  <span>Export Headquarters</span>
-                  <span className="text-[10px] font-mono text-brand-primary">SURAT</span>
-                </h4>
-                <div className="space-y-2.5 text-xs font-sans">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
-                    <Link to="/contact" onClick={scrollToTop} className="text-slate-300 hover:text-white leading-snug transition-colors">
-                      {settings.company_address || 'Office no. -701, THE FUTURE CORNER, Sarthana, Surat-395013, Gujarat, India'}
-                    </Link>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-brand-primary shrink-0" />
-                    <a href={`tel:${settings.contact_phone || '+919023363680'}`} className="hover:text-emerald-300 text-white font-bold transition-colors">
-                      {settings.contact_phone || '+91 90233 63680'} {settings.contact_person ? `(${settings.contact_person})` : '(J.P. Vora)'}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-brand-primary shrink-0" />
-                    <a href={`mailto:${settings.contact_email || 'export@agrodairy.com'}`} className="hover:text-emerald-300 text-slate-300 transition-colors break-all">
-                      {settings.contact_email || 'export@agrodairy.com'}
-                    </a>
-                  </div>
+            {/* 3 Sculpted Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pb-12 border-b border-white/10">
+              {/* Card 1: Export Commodity Catalog */}
+              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
+                    <span>Export Commodities</span>
+                    <span className="text-[10px] font-mono text-brand-primary">CATALOG</span>
+                  </h4>
+                  <ul className="space-y-2.5 text-xs font-sans text-slate-300">
+                    <li>
+                      <Link to="/products?category=peanuts" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Bold Peanuts (38/42 to 70/80)</span>
+                        <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/products?category=dairy-products" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Pure Cow &amp; Buffalo Ghee</span>
+                        <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/products?category=grains-millets" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Green Pearl Millet &amp; Sorghum</span>
+                        <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/products?category=pulses-beans" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Desi &amp; Kabuli Chickpeas</span>
+                        <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/products?category=grains-millets" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Yellow Maize &amp; Pulses</span>
+                        <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+                <div className="pt-4 mt-3 border-t border-white/5">
+                  <Link to="/products" onClick={scrollToTop} className="text-brand-gold hover:text-amber-300 text-xs font-semibold transition-colors flex items-center gap-1 group">
+                    <span>Mixed Container Loads</span>
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
               </div>
-              <div className="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-slate-400 space-y-0.5">
-                <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
-                  IEC: <strong className="text-slate-200">{settings.company_iec || '0817029381'}</strong> (DGFT)
-                </Link>
-                <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
-                  GSTIN: <strong className="text-slate-200">{settings.company_gstin || '24AAHFA3928L1Z9'}</strong>
-                </Link>
-                <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
-                  FSSAI: <strong className="text-slate-200">{settings.company_fssai || '10722026000148'}</strong>
-                </Link>
+
+              {/* Card 2: Global Discharge Ports & Regional Gateways */}
+              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
+                    <span>Markets &amp; Gateways</span>
+                    <span className="text-[10px] font-mono text-brand-primary">PORTS</span>
+                  </h4>
+                  <ul className="space-y-2.5 text-xs font-sans text-slate-300">
+                    <li>
+                      <Link to="/rfq?destination=Middle+East" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Middle East &amp; GCC</span>
+                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Jebel Ali / Dammam</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/rfq?destination=Southeast+Asia" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Southeast Asia &amp; ASEAN</span>
+                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Haiphong / Manila</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/rfq?destination=Europe" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>Europe &amp; UK</span>
+                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Rotterdam / Mersin</span>
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/rfq?destination=Africa" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
+                        <span>South Asia &amp; Africa</span>
+                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Chittagong / Mombasa</span>
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+                <div className="pt-4 mt-3 border-t border-white/5">
+                  <Link to="/tools/crop-calendar" onClick={scrollToTop} className="group block">
+                    <div className="text-[10px] font-mono text-brand-gold uppercase tracking-wider font-bold mb-0.5 group-hover:text-amber-300 transition-colors">
+                      Direct Origin Sea Ports:
+                    </div>
+                    <div className="text-[11px] text-white/80 group-hover:text-white transition-colors flex items-center justify-between">
+                      <span>Mundra • Kandla • Hazira</span>
+                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all" />
+                    </div>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Card 4: Corporate Headquarters */}
+              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+                <div>
+                  <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
+                    <span>Export Headquarters</span>
+                    <span className="text-[10px] font-mono text-brand-primary">SURAT</span>
+                  </h4>
+                  <div className="space-y-2.5 text-xs font-sans">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
+                      <Link to="/contact" onClick={scrollToTop} className="text-slate-300 hover:text-white leading-snug transition-colors">
+                        {settings.company_address || 'Office no. -701, THE FUTURE CORNER, Sarthana, Surat-395013, Gujarat, India'}
+                      </Link>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-brand-primary shrink-0" />
+                      <a href={`tel:${settings.contact_phone || '+919023363680'}`} className="hover:text-emerald-300 text-white font-bold transition-colors">
+                        {settings.contact_phone || '+91 90233 63680'} {settings.contact_person ? `(${settings.contact_person})` : '(J.P. Vora)'}
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-brand-primary shrink-0" />
+                      <a href={`mailto:${settings.contact_email || 'export@agrodairy.com'}`} className="hover:text-emerald-300 text-slate-300 transition-colors break-all">
+                        {settings.contact_email || 'export@agrodairy.com'}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-slate-400 space-y-0.5">
+                  <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
+                    IEC: <strong className="text-slate-200">{settings.company_iec || '0817029381'}</strong> (DGFT)
+                  </Link>
+                  <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
+                    GSTIN: <strong className="text-slate-200">{settings.company_gstin || '24AAHFA3928L1Z9'}</strong>
+                  </Link>
+                  <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
+                    FSSAI: <strong className="text-slate-200">{settings.company_fssai || '10722026000148'}</strong>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Bottom Legal, Accreditation & Live Status Bar */}
-          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
-            <div className="flex flex-wrap items-center gap-2 text-center md:text-left">
-              <span>&copy; {new Date().getFullYear()} AGRO DAIRY EXPORT LLP. All rights reserved.</span>
-              <span className="hidden sm:inline text-white/20">•</span>
-              <span className="text-slate-400">Registered under Ministry of Commerce &amp; Industry, Govt. of India.</span>
-            </div>
+            {/* Bottom Legal, Accreditation & Live Status Bar */}
+            <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-sans">
+              <div className="flex flex-wrap items-center gap-2 text-center md:text-left">
+                <span>&copy; {new Date().getFullYear()} AGRO DAIRY EXPORT LLP. All rights reserved.</span>
+                <span className="hidden sm:inline text-white/20">•</span>
+                <span className="text-slate-400">Registered under Ministry of Commerce &amp; Industry, Govt. of India.</span>
+              </div>
 
-            <div className="flex items-center gap-5 font-mono text-[11px]">
-              <Link to="/tools/crop-calendar" onClick={scrollToTop} className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Port Dispatch: Active</span>
-              </Link>
-              <span className="text-white/20">•</span>
-              <Link to="/company/about" onClick={scrollToTop} className="hover:text-white transition-colors">About</Link>
-              <Link to="/products" onClick={scrollToTop} className="hover:text-white transition-colors">Products</Link>
-              <Link to="/quality/certifications" onClick={scrollToTop} className="hover:text-white transition-colors">Certifications</Link>
-              <Link to="/contact" onClick={scrollToTop} className="hover:text-white transition-colors">Contact</Link>
-              <Link to="/admin/login" onClick={scrollToTop} className="hover:text-brand-primary transition-colors">Staff</Link>
+              <div className="flex items-center gap-5 font-mono text-[11px]">
+                <Link to="/tools/crop-calendar" onClick={scrollToTop} className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Port Dispatch: Active</span>
+                </Link>
+                <span className="text-white/20">•</span>
+                <Link to="/company/about" onClick={scrollToTop} className="hover:text-white transition-colors">About</Link>
+                <Link to="/products" onClick={scrollToTop} className="hover:text-white transition-colors">Products</Link>
+                <Link to="/quality/certifications" onClick={scrollToTop} className="hover:text-white transition-colors">Certifications</Link>
+                <Link to="/contact" onClick={scrollToTop} className="hover:text-white transition-colors">Contact</Link>
+                <Link to="/admin/login" onClick={scrollToTop} className="hover:text-brand-primary transition-colors">Staff</Link>
+              </div>
             </div>
           </div>
         </div>
-      </div>
     </footer>
   );
 }

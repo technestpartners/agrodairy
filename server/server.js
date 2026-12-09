@@ -60,6 +60,94 @@ app.get('/api/health', async (req, res) => {
 
 const liveSyncService = require('./services/liveSync');
 
+// In-memory public GET response cache (prevents redundant remote TiDB queries & 30s Axios timeouts)
+const PUBLIC_CACHE_TTL_MS = 120 * 1000;
+const responseCache = new Map();
+const inFlightReads = new Map();
+const CACHEABLE_PREFIXES = ['/api/company', '/api/categories', '/api/products', '/api/quality', '/api/markets', '/api/blogs', '/api/tools'];
+
+function clearPublicCache() {
+  responseCache.clear();
+}
+
+// Clear cache whenever admin/CMS writes occur or liveSync broadcasts an update
+const originalBroadcast = liveSyncService.broadcastLiveEvent;
+liveSyncService.broadcastLiveEvent = function (eventType, payload) {
+  clearPublicCache();
+  return originalBroadcast.call(this, eventType, payload);
+};
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET') {
+    res.on('finish', () => {
+      if (res.statusCode < 400 && (req.path.startsWith('/api/admin') || req.path.startsWith('/api/products'))) {
+        clearPublicCache();
+      }
+    });
+    return next();
+  }
+
+  const isCacheable = CACHEABLE_PREFIXES.some((prefix) => req.path.startsWith(prefix));
+  if (!isCacheable) {
+    return next();
+  }
+
+  const key = req.originalUrl;
+  const cached = responseCache.get(key);
+  const now = Date.now();
+  if (cached && now - cached.timestamp < PUBLIC_CACHE_TTL_MS) {
+    return res.status(cached.status).json(cached.body);
+  }
+
+  // Coalesce concurrent identical requests so only 1 DB query runs
+  if (inFlightReads.has(key)) {
+    inFlightReads.get(key).then((result) => {
+      res.status(result.status).json(result.body);
+    }).catch(() => {
+      if (cached) {
+        return res.status(cached.status).json(cached.body);
+      }
+      next();
+    });
+    return;
+  }
+
+  let resolveInFlight;
+  let rejectInFlight;
+  const pending = new Promise((resolve, reject) => {
+    resolveInFlight = resolve;
+    rejectInFlight = reject;
+  });
+  inFlightReads.set(key, pending);
+
+  const originalJson = res.json.bind(res);
+  res.json = (body) => {
+    inFlightReads.delete(key);
+    if (res.statusCode >= 200 && res.statusCode < 300) {
+      responseCache.set(key, { status: res.statusCode, body, timestamp: Date.now() });
+      resolveInFlight({ status: res.statusCode, body });
+      return originalJson(body);
+    }
+    if (cached && res.statusCode >= 500) {
+      // Serve stale cached payload if TiDB transiently errors
+      resolveInFlight({ status: cached.status, body: cached.body });
+      res.status(cached.status);
+      return originalJson(cached.body);
+    }
+    rejectInFlight(new Error(`Status ${res.statusCode}`));
+    return originalJson(body);
+  };
+
+  res.on('close', () => {
+    if (inFlightReads.get(key) === pending) {
+      inFlightReads.delete(key);
+      rejectInFlight(new Error('Client closed connection'));
+    }
+  });
+
+  next();
+});
+
 // API Routes
 app.get('/api/live-sync', liveSyncService.handleSSEConnection);
 app.get('/api/live-sync/status', (req, res) => {

@@ -61,7 +61,7 @@ async function syncData() {
     // --- DAIRY ---
     {
       category_slug: 'dairy-products',
-      name: 'Pure Cow Ghee (Desi Cow Milk Fat)',
+      name: 'Pure Cow Ghee',
       slug: 'pure-cow-ghee',
       origin: 'Gujarat, India',
       grade_variety: 'Traditional Granular Desi Ghee',
@@ -219,7 +219,7 @@ async function syncData() {
       loading_summary: '20 ft container: about 25 MT · 40 ft HC: about 27 MT',
       main_image: 'products/green-moong.jpg',
       specs: [
-        { spec_group: 'Specification', parameter: 'Size Counts', value: '180-200, 200-220, 220-240, Under 250, 260-270', unit: 'Counts/100g', test_method: 'Weight Calibration' },
+        { spec_group: 'Specification', parameter: 'Size Counts', value: '180-200, 200-220, 220-240, Under 250, 260-270', unit: 'Counts/10g', test_method: 'Weight Calibration' },
         { spec_group: 'Specification', parameter: 'Purity', value: '98 - 99.9%', unit: '%', test_method: 'Sortex Clean' },
         { spec_group: 'Specification', parameter: 'Moisture', value: '12% Max', unit: '%', test_method: 'Moisture Meter' },
         { spec_group: 'Specification', parameter: 'Foreign Matter', value: '0.5% Max', unit: '%', test_method: 'Physical' },
@@ -245,7 +245,7 @@ async function syncData() {
       loading_summary: '20 ft container: about 25 MT · 40 ft HC: about 27 MT',
       main_image: 'products/moong-mogar.jpg',
       specs: [
-        { spec_group: 'Specification', parameter: 'Counts', value: '200-220, 220-240, Under 250, 260-270', unit: 'Counts/100g', test_method: 'Calibration' },
+        { spec_group: 'Specification', parameter: 'Counts', value: '200-220, 220-240, Under 250, 260-270', unit: 'Counts/5g', test_method: 'Calibration' },
         { spec_group: 'Specification', parameter: 'Purity', value: '98 - 98.99%', unit: '%', test_method: 'Sortex Clean' },
         { spec_group: 'Specification', parameter: 'Moisture', value: '12% Max', unit: '%', test_method: 'Moisture Meter' },
         { spec_group: 'Specification', parameter: 'Foreign Matter', value: '0.5% Max', unit: '%', test_method: 'Physical' },

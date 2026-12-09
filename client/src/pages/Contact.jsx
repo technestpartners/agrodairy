@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Phone, Mail, MapPin, Send, CheckCircle2, ChevronRight, 
-  Clock, ShieldCheck, MessageSquare, Anchor, Building2, 
-  Globe2, FileText, ArrowRight, Award, Truck, Check, 
+import {
+  Phone, Mail, MapPin, Send, CheckCircle2, ChevronRight,
+  Clock, ShieldCheck, MessageSquare, Anchor, Building2,
+  Globe2, FileText, ArrowRight, Award, Truck, Check,
   HelpCircle, ChevronDown, ExternalLink, Sparkles
 } from 'lucide-react';
 import { companyService } from '../services/api';
@@ -77,8 +77,8 @@ export default function Contact() {
   };
 
   const handleInquiryTypeSelect = (type) => {
-    setFormData(prev => ({ 
-      ...prev, 
+    setFormData(prev => ({
+      ...prev,
       inquiryType: type,
       subject: `${type} — ${prev.commodity || 'Agro Export'}`
     }));
@@ -124,8 +124,8 @@ export default function Contact() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
-        <PageHeroDecorations 
-          topRightType="real-grains" 
+        <PageHeroDecorations
+          topRightType="real-grains"
           bottomLeftType="shelled-peanuts"
           ticker="COMMERCIAL INQUIRIES ➔ DIRECT ORIGIN PROCUREMENT ➔ SEAPORT HAULAGE"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
@@ -186,116 +186,67 @@ export default function Contact() {
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════════
-          SECTION 1: 4 SPECIALIZED DEPARTMENT DESKS
+          SECTION 1: SPECIALIZED DEPARTMENT DESKS
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-12 sm:-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {/* Desk 1: Commercial Sales */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-4 border border-[#BBE5E1]">
-                <Building2 className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Desk 1: Commercial Sales */}
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-4 border border-[#BBE5E1]">
+                  <Building2 className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
+                  COMMERCIAL MERCHANDISING
+                </span>
+                <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+                  J.P. Vora (Managing Partner)
+                </h3>
+                <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+                  Container contracts, CIF/FOB pricing sheets, Incoterm negotiations, and annual supply agreements.
+                </p>
               </div>
-              <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
-                COMMERCIAL MERCHANDISING
-              </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                J.P. Vora (Managing Partner)
-              </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                Container contracts, CIF/FOB pricing sheets, Incoterm negotiations, and annual supply agreements.
-              </p>
+              <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
+                <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#0C2422] hover:text-brand-primary transition-colors font-bold">
+                  <Phone className="w-3.5 h-3.5 text-brand-primary" />
+                  <span>{settings?.contact_phone || '+91 90233 63680'}</span>
+                </a>
+                <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4D6765] hover:text-brand-primary transition-colors truncate">
+                  <Mail className="w-3.5 h-3.5 text-brand-primary" />
+                  <span className="truncate">{settings?.contact_email || 'agrodairyexportllp@gmail.com'}</span>
+                </a>
+              </div>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-              <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#0C2422] hover:text-brand-primary transition-colors font-bold">
-                <Phone className="w-3.5 h-3.5 text-brand-primary" />
-                <span>{settings?.contact_phone || '+91 90233 63680'}</span>
-              </a>
-              <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4D6765] hover:text-brand-primary transition-colors truncate">
-                <Mail className="w-3.5 h-3.5 text-brand-primary" />
-                <span className="truncate">{settings?.contact_email || 'agrodairyexportllp@gmail.com'}</span>
-              </a>
-            </div>
-          </div>
 
-          {/* Desk 2: Quality & Laboratory */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4 border border-amber-200">
-                <ShieldCheck className="w-5 h-5" />
+            {/* Desk 2: Ocean Logistics */}
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-teal-700 flex items-center justify-center mb-4 border border-[#BBE5E1]">
+                  <Anchor className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-teal-700 uppercase tracking-wider">
+                  OCEAN FREIGHT &amp; PORTS
+                </span>
+                <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+                  Port Operations &amp; BL Desk
+                </h3>
+                <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+                  Container stuffing, silica gel desiccant placement, draft BL issuance, and vessel tracking.
+                </p>
               </div>
-              <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-wider">
-                QA &amp; LAB CERTIFICATIONS
-              </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                Dr. Hiren Mehta (QA Head)
-              </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                HPLC Aflatoxin reports, moisture testing, Eurofins COA, and export phytosanitary documentation.
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-              <Link to="/quality/certifications" className="flex items-center gap-2 text-[#0C2422] hover:text-amber-700 transition-colors font-bold">
-                <Award className="w-3.5 h-3.5 text-amber-600" />
-                <span>APEDA • FSSAI • ISO 22000</span>
-              </Link>
-              <div className="flex items-center gap-2 text-[#4D6765]">
-                <Check className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Lot Certificate with Every FCL</span>
+              <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
+                <div className="text-[#0C2422] font-bold flex items-center gap-2">
+                  <Truck className="w-3.5 h-3.5 text-brand-primary" />
+                  <span>Hazira &amp; Mundra Gateways</span>
+                </div>
+                <div className="text-[#4D6765] flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-brand-primary" />
+                  <span>Daily Stuffing Reports Sent</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Desk 3: Ocean Logistics */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-teal-700 flex items-center justify-center mb-4 border border-[#BBE5E1]">
-                <Anchor className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-teal-700 uppercase tracking-wider">
-                OCEAN FREIGHT &amp; PORTS
-              </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                Port Operations &amp; BL Desk
-              </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                Container stuffing, silica gel desiccant placement, draft BL issuance, and vessel tracking.
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-              <div className="text-[#0C2422] font-bold flex items-center gap-2">
-                <Truck className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Hazira &amp; Mundra Gateways</span>
-              </div>
-              <div className="text-[#4D6765] flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-brand-primary" />
-                <span>Daily Stuffing Reports Sent</span>
-              </div>
-            </div>
           </div>
-
-          {/* Desk 4: Trade Finance */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4 border border-blue-200">
-                <FileText className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono font-bold text-blue-700 uppercase tracking-wider">
-                DOCUMENTATION &amp; BANKING
-              </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                Export Accounts &amp; LC Desk
-              </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                Letter of Credit (LC) scrutiny, CAD processing via prime banks, Certificate of Origin (COO), and invoices.
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1 text-[11px] font-mono text-[#4D6765]">
-              <div>IEC: <strong className="text-[#0C2422]">0817029381</strong></div>
-              <div>GSTIN: <strong className="text-[#0C2422]">24AAHFA3928L1Z9</strong></div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════════
@@ -303,7 +254,7 @@ export default function Contact() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+
           {/* =====================================================================
               LEFT COLUMN: ADVANCED COMMERCIAL INQUIRY & SAMPLE REQUEST FORM
               ===================================================================== */}
@@ -378,11 +329,10 @@ export default function Contact() {
                         type="button"
                         key={type}
                         onClick={() => handleInquiryTypeSelect(type)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 text-left ${
-                          formData.inquiryType === type
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 text-left ${formData.inquiryType === type
                             ? 'bg-[#021814] text-white shadow-md font-bold border border-brand-primary'
                             : 'bg-[#FAFCFB] hover:bg-slate-100 text-[#4D6765] border border-[#D4ECE9]'
-                        }`}
+                          }`}
                       >
                         {type}
                       </button>
@@ -532,7 +482,7 @@ export default function Contact() {
               RIGHT COLUMN: CORPORATE HEADQUARTERS, GOOGLE MAP & SEAPORT GATEWAYS
               ===================================================================== */}
           <div className="lg:col-span-5 space-y-6">
-            
+
             {/* Card A: Corporate Headquarters & Direct Lines */}
             <div className="bg-gradient-to-br from-[#021814] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl border border-[#00A79D]/30 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-[#00A79D]/15 rounded-full blur-2xl pointer-events-none" />
@@ -632,7 +582,7 @@ export default function Contact() {
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
-              
+
               <div className="w-full h-56 rounded-2xl overflow-hidden border border-[#D4ECE9]">
                 <iframe
                   title="Agro Dairy Export LLP Office Location - The Future Corner Surat"
@@ -796,7 +746,7 @@ export default function Contact() {
 
         <div className="space-y-3">
           {faqs.map((faq, idx) => (
-            <div 
+            <div
               key={idx}
               className="bg-white rounded-2xl border border-[#D4ECE9] overflow-hidden shadow-xs hover:border-brand-primary/40 transition-all duration-200"
             >

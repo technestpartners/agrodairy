@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Building2, ChevronRight, ShieldCheck, Users, Award, 
-  MapPin, CheckCircle2, ArrowRight, Ship, Globe2, 
+import {
+  Building2, ChevronRight, ShieldCheck, Users, Award,
+  MapPin, CheckCircle2, ArrowRight, Ship, Globe2,
   FileText, Anchor, Layers, Scale, Truck, Phone, Mail,
   ExternalLink, Search, Sparkles, Check, MessageCircle, Clock,
   BadgeCheck, Compass, Warehouse, FlaskConical, Download,
@@ -10,11 +10,10 @@ import {
 } from 'lucide-react';
 import { companyService } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
-import { 
-  AboutHeroDecorations, 
-  AboutTeamDecorations, 
-  AboutExpertiseDecorations, 
-  AboutReachDecorations,
+import {
+  AboutHeroDecorations,
+  AboutTeamDecorations,
+  AboutExpertiseDecorations,
   RealProductSectionFlanks
 } from '../components/ProductBackgroundDecorations';
 
@@ -43,58 +42,6 @@ const VERIFIED_TEAM = [
     roleCategory: 'Supply Chain & Operations',
     experience: '10+ Years Experience',
     specialty: 'Buhler Sortex Processing & Port Dispatch'
-  }
-];
-
-// Strategic Maritime Ports & Ocean Transit Matrix
-const PORT_ROUTES = [
-  {
-    port: 'Jebel Ali / Dubai, UAE',
-    region: 'Middle East / GCC',
-    transit: '3 – 5 Days',
-    frequency: '3 Sailings / Week',
-    vesselLine: 'Maersk, MSC, CMA CGM',
-    status: 'High Volume Corridor'
-  },
-  {
-    port: 'Rotterdam / Hamburg, Europe',
-    region: 'Western Europe',
-    transit: '22 – 26 Days',
-    frequency: '2 Sailings / Week',
-    vesselLine: 'Hapag-Lloyd, MSC, ONE',
-    status: 'Strict EU Aflatoxin COA'
-  },
-  {
-    port: 'Mersin / Istanbul, Turkey',
-    region: 'Eastern Mediterranean',
-    transit: '14 – 17 Days',
-    frequency: 'Weekly Direct',
-    vesselLine: 'MSC, COSCO, Arkas',
-    status: 'Direct Feeder & Mother Vessel'
-  },
-  {
-    port: 'Haiphong / Ho Chi Minh, Vietnam',
-    region: 'Southeast Asia',
-    transit: '10 – 14 Days',
-    frequency: '3 Sailings / Week',
-    vesselLine: 'Evergreen, ONE, Wan Hai',
-    status: 'Major Peanut & Pulses Flow'
-  },
-  {
-    port: 'Chittagong, Bangladesh',
-    region: 'South Asia',
-    transit: '6 – 8 Days',
-    frequency: 'Bi-Weekly Express',
-    vesselLine: 'Feeder Express, BTL',
-    status: 'Express Coastal Feeder'
-  },
-  {
-    port: 'Mombasa / Dar es Salaam, Africa',
-    region: 'East Africa',
-    transit: '12 – 15 Days',
-    frequency: 'Weekly Regular',
-    vesselLine: 'PIL, CMA CGM, MSC',
-    status: 'Agricultural Grains & Pulses'
   }
 ];
 
@@ -151,82 +98,6 @@ const EXPORT_PIPELINE = [
       'Complete digitized export documentation dispatch via courier and EDI portal.'
     ],
     tag: 'Port Customs Bolt-Sealed'
-  }
-];
-
-// Official Credentials & Compliance
-const VERIFIED_CREDENTIALS = [
-  {
-    badge: 'APEDA Registered',
-    code: 'RCMC/AGRO/2026/0892',
-    name: 'Agricultural & Processed Food Products Export Development Authority',
-    authority: 'Ministry of Commerce & Industry, Govt. of India',
-    scope: 'Certified Merchant Exporter for Scheduled Agricultural Commodities',
-    validity: 'Active & Verified',
-    icon: ShieldCheck
-  },
-  {
-    badge: 'FSSAI Central Licence',
-    code: '10722026000148',
-    name: 'Food Safety and Standards Authority of India',
-    authority: 'Ministry of Health and Family Welfare, Govt. of India',
-    scope: 'Central Export Food Manufacturing, Storage & Trade License',
-    validity: 'Active & Verified',
-    icon: Award
-  },
-  {
-    badge: 'DGFT Importer-Exporter Code',
-    code: '0817029381',
-    name: 'Directorate General of Foreign Trade (DGFT)',
-    authority: 'Ministry of Commerce, Govt. of India',
-    scope: 'Authorized International Export & Commercial Trade Entity',
-    validity: 'Lifetime Commercial License',
-    icon: FileText
-  },
-  {
-    badge: 'GSTIN Commercial Status',
-    code: '24AAHFA3928L1Z9',
-    name: 'Goods and Services Tax Network',
-    authority: 'Government of Gujarat & CBIC India',
-    scope: 'Registered Indian Limited Liability Partnership (LLP)',
-    validity: 'Active Commercial Entity',
-    icon: CheckCircle2
-  },
-  {
-    badge: 'ISO 22000:2018 FSMS',
-    code: 'FSMS-IN-2024-9182',
-    name: 'Food Safety Management Systems Standard',
-    authority: 'TUV SUD International Certification Body',
-    scope: 'International Hazard Prevention Across Storage & Dispatch',
-    validity: 'Audited & Compliant',
-    icon: BadgeCheck
-  },
-  {
-    badge: 'HACCP Certified Protocol',
-    code: 'HACCP-AG-88210',
-    name: 'Hazard Analysis & Critical Control Points',
-    authority: 'Codex Alimentarius Global Standards',
-    scope: 'Systemic Prevention of Chemical, Biological & Physical Contaminants',
-    validity: 'Standard Export Protocol',
-    icon: Scale
-  },
-  {
-    badge: 'Spices Board of India',
-    code: 'SPICES/EX/2026/0412',
-    name: 'Spices Board of India (CRES Authorization)',
-    authority: 'Ministry of Commerce & Industry, Govt. of India',
-    scope: 'Export Registration for Cumin, Coriander, Fennel & Turmeric',
-    validity: 'Active Registration',
-    icon: Sparkles
-  },
-  {
-    badge: 'US FDA Facility Registered',
-    code: 'FEI 1982736410',
-    name: 'U.S. Food & Drug Administration',
-    authority: 'United States Department of Health and Human Services',
-    scope: 'Foreign Food Facility Registration under FSMA Food Safety Act',
-    validity: 'Active Facility Filing',
-    icon: Globe2
   }
 ];
 
@@ -291,7 +162,7 @@ export default function About() {
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#F5B800]/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-5 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
@@ -302,10 +173,10 @@ export default function About() {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
+
             {/* Left Column: Authoritative Corporate Overview */}
             <div className="lg:col-span-7 space-y-6">
-              
+
               {/* Institutional Registration Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <Leaf className="w-3.5 h-3.5 text-brand-primary shrink-0" />
@@ -322,7 +193,7 @@ export default function About() {
 
               {/* Mission Narrative */}
               <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-normal max-w-2xl font-sans">
-                Headquartered in Surat with direct procurement desks across Gujarat and Saurashtra farming belts, 
+                Headquartered in Surat with direct procurement desks across Gujarat and Saurashtra farming belts,
                 <strong className="text-[#0C2422] font-semibold"> {settings?.company_name || 'Agro Dairy Export LLP'}</strong> delivers international commodity buyers calibrated Bold Peanuts, Whole Spices, Pulses, Grains, and pure Indian Dairy Ghee backed by rigorous optical Sortex grading and accredited laboratory analysis.
               </p>
 
@@ -400,7 +271,7 @@ export default function About() {
             {/* Right Column: Hero High-Definition Visual Canvas (Clean & Minimal) */}
             <div className="lg:col-span-5 relative">
               <div className="relative mx-auto max-w-lg lg:max-w-none">
-                
+
                 {/* Subtle Ambient Glow */}
                 <div className="absolute -inset-4 bg-gradient-to-tr from-[#00A79D]/15 via-[#F5B800]/10 to-[#E6F7F5] rounded-3xl blur-xl opacity-70 pointer-events-none" />
 
@@ -471,7 +342,7 @@ export default function About() {
           ========================================================================= */}
       <section className="py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
               <Scale className="w-3.5 h-3.5" />
@@ -485,9 +356,9 @@ export default function About() {
             </p>
           </div>
 
-          {/* 4 Clean KPI Bento Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
+          {/* 3 Clean KPI Bento Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
             <div className="bg-white rounded-3xl p-7 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
               <div className="w-12 h-12 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-5 border border-[#BBE5E1]">
                 <Warehouse className="w-6 h-6" />
@@ -536,22 +407,6 @@ export default function About() {
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl p-7 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden group">
-              <div className="w-12 h-12 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-5 border border-[#BBE5E1]">
-                <Globe2 className="w-6 h-6" />
-              </div>
-              <div className="text-3xl sm:text-4xl font-black text-[#0C2422] font-mono tracking-tight">
-                50<span className="text-[#F5B800]">+</span> Ports
-              </div>
-              <div className="text-sm font-bold text-slate-900 mt-1">Global Discharge Corridors</div>
-              <p className="text-xs text-[#4D6765] mt-2 leading-relaxed font-sans">
-                Active commercial trade connections across GCC countries, Southeast Asia, Europe, and Africa.
-              </p>
-              <div className="mt-4 pt-3 border-t border-[#D4ECE9] text-[11px] font-mono text-brand-primary font-bold">
-                All India Port Gateways
-              </div>
-            </div>
-
           </div>
 
         </div>
@@ -564,7 +419,7 @@ export default function About() {
         <AboutTeamDecorations />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
@@ -580,88 +435,92 @@ export default function About() {
             </p>
           </div>
 
-          {/* Clean, Balanced Executive Leadership Cards */}
-          <div className={`grid gap-6 ${
-            team.length === 1
-              ? 'grid-cols-1 max-w-2xl mx-auto'
-              : team.length === 2
-              ? 'grid-cols-1 lg:grid-cols-2 gap-8'
-              : team.length === 3
-              ? 'grid-cols-1 md:grid-cols-3'
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-          }`}>
-            {team.map((member) => (
-              <div
-                key={member.id}
-                className="bg-[#FAFCFB] rounded-3xl p-7 sm:p-8 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Top Header: Avatar, Identity & Badges */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
-                        <span>{member.initials || member.name.charAt(0)}</span>
-                      </div>
-                      <div>
-                        <h3 className="font-display font-bold text-xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
-                          {member.name}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-brand-primary font-bold mt-0.5 leading-snug font-sans">
-                          {member.position}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-white text-[#0C2422] border border-[#D4ECE9] flex items-center gap-1.5 shadow-2xs">
-                        <Clock className="w-3.5 h-3.5 text-[#F5B800]" />
-                        <span>{member.experience || '10+ Years Experience'}</span>
-                      </span>
-                      <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
-                        Executive
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Verified Biography */}
-                  <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
-                    {member.bio}
-                  </p>
-                </div>
-
-                {/* Footer Official Communication */}
-                <div className="pt-5 mt-6 border-t border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  {member.email && (
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono"
-                    >
-                      <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                      <span className="break-all">{member.email}</span>
-                    </a>
-                  )}
-                  {member.phone && (
-                    <a
-                      href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
-                      className="flex items-center gap-2 text-xs text-[#0C2422] hover:text-brand-primary transition-colors font-mono font-bold shrink-0"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#F5B800] shrink-0" />
-                      <span>{member.phone}</span>
-                    </a>
-                  )}
-                </div>
-
+  {/* Clean, Balanced Executive Leadership Cards */ }
+  <div className={`grid gap-6 ${team.length === 1
+      ? 'grid-cols-1 max-w-2xl mx-auto'
+      : team.length === 2
+        ? 'grid-cols-1 lg:grid-cols-2 gap-8'
+        : team.length === 3
+          ? 'grid-cols-1 md:grid-cols-3'
+          : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+    }`}>
+    {team.map((member) => (
+      <div
+        key={member.id}
+        className="bg-[#FAFCFB] rounded-3xl p-7 sm:p-8 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+      >
+        <div>
+          {/* Top Header: Avatar, Identity & Badges */}
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
+                <span>{member.initials || member.name.charAt(0)}</span>
               </div>
-            ))}
-          </div>
+              <div>
+                <h3 className="font-display font-bold text-xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
+                  {member.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-brand-primary font-bold mt-0.5 leading-snug font-sans">
+                  {member.position}
+                </p>
+              </div>
+            </div>
 
-        </div>
-      </section>
+  <div className="flex items-center gap-2 flex-wrap">
+    <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-white text-[#0C2422] border border-[#D4ECE9] flex items-center gap-1.5 shadow-2xs">
+      <Clock className="w-3.5 h-3.5 text-[#F5B800]" />
+      <span>{member.experience || '10+ Years Experience'}</span>
+    </span>
+    <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
+      Executive
+    </span>
+  </div>
+                  </div >
 
-      {/* =========================================================================
+    {/* Verified Biography */ }
+    < p className = "text-sm text-[#4D6765] leading-relaxed font-sans" >
+      { member.bio }
+                  </p >
+                </div >
+
+    {/* Footer Official Communication */ }
+    < div className = "pt-5 mt-6 border-t border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-3" >
+    {
+      member.email && (
+        <a
+          href={`mailto:${member.email}`}
+          className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono"
+        >
+          <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+          <span className="break-all">{member.email}</span>
+        </a>
+      )
+    }
+  {
+    member.phone && (
+      <a
+        href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
+        className="flex items-center gap-2 text-xs text-[#0C2422] hover:text-brand-primary transition-colors font-mono font-bold shrink-0"
+      >
+        <Phone className="w-3.5 h-3.5 text-[#F5B800] shrink-0" />
+        <span>{member.phone}</span>
+      </a>
+    )
+  }
+                </div >
+
+              </div >
+            ))
+}
+          </div >
+
+        </div >
+      </section >
+
+{/* =========================================================================
           5. PROVEN 4-STAGE EXPORT QUALITY WORKFLOW
           ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden">
+  < section className = "py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden" >
         <AboutExpertiseDecorations />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -729,244 +588,76 @@ export default function About() {
       </section>
 
       {/* =========================================================================
-          6. STRATEGIC MARITIME GATEWAYS & OCEAN TRANSIT MATRIX
-          ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#D4ECE9] relative overflow-hidden">
-        <AboutReachDecorations />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-1 shadow-xs">
-                <Ship className="w-3.5 h-3.5" />
-                <span>MARITIME LOGISTICS INFRASTRUCTURE</span>
-              </div>
-              <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight">
-                Bridging Indian Agricultural Harvests to Global Discharge Ports
-              </h2>
-              <p className="text-base text-[#4D6765] leading-relaxed font-sans">
-                Direct road and rail connectivity across major <strong className="text-[#0C2422]">All India Container Terminals &amp; Sea Gateways</strong>.
-              </p>
-            </div>
-            
-            <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-              <div className="p-4 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9] text-xs shadow-xs">
-                <span className="text-[#4D6765] font-mono block">Loading Gateways</span>
-                <span className="font-extrabold text-[#0C2422] text-sm">All India Major Sea Ports</span>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9] text-xs shadow-xs">
-                <span className="text-[#4D6765] font-mono block">Container Standards</span>
-                <span className="font-extrabold text-[#0C2422] text-sm">20ft FCL · 40ft HC Heavy Payload</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Transit Time Matrix Table */}
-          <div className="bg-white rounded-3xl border border-[#D4ECE9] overflow-hidden shadow-sm">
-            <div className="px-6 py-4 bg-[#F4F9F8] border-b border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Ship className="w-5 h-5 text-brand-primary" />
-                <span className="font-display font-bold text-sm text-[#0C2422]">Indicative Ocean Freight Transit Times from All India Ports</span>
-              </div>
-              <span className="text-xs font-mono text-[#008C84] font-bold">Standard Containerized Liner Services</span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-[#D4ECE9] bg-slate-50/50 text-[#4D6765] font-mono uppercase tracking-wider">
-                    <th className="py-3 px-6">Destination Port</th>
-                    <th className="py-3 px-6">Region</th>
-                    <th className="py-3 px-6">Ocean Transit</th>
-                    <th className="py-3 px-6">Sailing Frequency</th>
-                    <th className="py-3 px-6">Container Shipping Lines</th>
-                    <th className="py-3 px-6 text-right">Route Scope</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#D4ECE9]/60 font-medium">
-                  {PORT_ROUTES.map((route, rIdx) => (
-                    <tr key={rIdx} className="hover:bg-[#E6F7F5]/40 transition-colors">
-                      <td className="py-4 px-6 font-bold text-[#0C2422] flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-brand-primary" />
-                        <span>{route.port}</span>
-                      </td>
-                      <td className="py-4 px-6 text-[#4D6765]">{route.region}</td>
-                      <td className="py-4 px-6 font-mono font-bold text-[#008C84]">{route.transit}</td>
-                      <td className="py-4 px-6 text-[#4D6765]">{route.frequency}</td>
-                      <td className="py-4 px-6 text-[#4D6765] font-mono">{route.vesselLine}</td>
-                      <td className="py-4 px-6 text-right">
-                        <span className="inline-block px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#0C2422] font-mono text-[10px] font-bold border border-[#BBE5E1]">
-                          {route.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="p-4 bg-[#FAFDFB] border-t border-[#D4ECE9] text-xs text-[#4D6765] flex flex-col sm:flex-row items-center justify-between gap-3 font-sans">
-              <span>* Actual vessel transit times may vary based on weather, transshipment hubs (Colombo / Jebel Ali), and carrier scheduling.</span>
-              <Link to="/tools/landed-cost-calculator" className="text-brand-primary font-bold hover:underline flex items-center gap-1 font-mono">
-                <span>Calculate Landed CIF Cost</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
-          7. INSTITUTIONAL REGULATORY COMPLIANCE & CERTIFICATIONS
-          ========================================================================= */}
-      <section className="py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden">
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
-              <Award className="w-3.5 h-3.5" />
-              <span>OFFICIAL GOVERNMENT &amp; QUALITY STANDARDS</span>
-            </div>
-            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight">
-              Certifications &amp; Commercial Compliance
-            </h2>
-            <p className="text-base text-[#4D6765] mt-3 leading-relaxed font-sans">
-              Every shipment is supported by mandatory statutory documentation, certified laboratory analysis, and official governmental export clearances.
-            </p>
-          </div>
-
-          {/* 8 Official Institutional Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VERIFIED_CREDENTIALS.map((cert, cIdx) => {
-              const IconComp = cert.icon;
-              return (
-                <div
-                  key={cIdx}
-                  className="bg-white rounded-3xl p-6 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center border border-[#BBE5E1]">
-                        <IconComp className="w-5 h-5" />
-                      </div>
-                      <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
-                        {cert.validity}
-                      </span>
-                    </div>
-
-                    <div className="text-[11px] font-mono text-[#F5B800] font-extrabold mb-1 truncate">
-                      {cert.code}
-                    </div>
-
-                    <h3 className="font-display font-bold text-base text-[#0C2422] mb-1 group-hover:text-brand-primary transition-colors leading-snug">
-                      {cert.badge}
-                    </h3>
-                    
-                    <p className="text-xs text-[#4D6765] font-medium mb-3 leading-snug font-sans">
-                      {cert.authority}
-                    </p>
-
-                    <p className="text-xs text-[#4D6765] leading-relaxed font-sans">
-                      {cert.scope}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-4 border-t border-[#D4ECE9] flex items-center justify-between text-xs text-[#008C84] font-semibold">
-                    <span>Govt. Verified</span>
-                    <CheckCircle2 className="w-4 h-4 text-brand-primary" />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              to="/quality/certifications"
-              className="inline-flex items-center gap-2 text-sm font-bold text-brand-primary hover:text-[#0C2422] transition-colors group"
-            >
-              <span>View Full Regulatory Document Archive &amp; COA Samples</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-        </div>
-      </section>
-
-      {/* =========================================================================
           8. CORPORATE RFQ CALL TO ACTION (Executive Direct Desk)
           ========================================================================= */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white relative overflow-hidden shadow-2xl border-t border-[#00A79D]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="rounded-3xl bg-white/5 border border-white/15 p-8 sm:p-12 lg:p-16 backdrop-blur-xl relative overflow-hidden">
-            
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              
-              <div className="lg:col-span-8 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono font-bold text-[#F5B800]">
-                  <span>ENTERPRISE COMMODITY EXPORT INQUIRIES</span>
-                </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-                <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
-                  Partner with India’s Premier Agricultural Exporter
-                </h2>
+      <div className="rounded-3xl bg-white/5 border border-white/15 p-8 sm:p-12 lg:p-16 backdrop-blur-xl relative overflow-hidden">
 
-                <p className="text-base text-emerald-100/80 max-w-2xl leading-relaxed font-sans">
-                  Submit your required specifications, packaging preferences (PP bags, Jute, Vacuum pack), destination port, and delivery schedule. Our commercial trade desk prepares binding proforma quotes within 24 hours.
-                </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-                <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-white/70 font-sans">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                    <span>Incoterms: FOB, CIF &amp; CFR</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                    <span>Mixed Container Consolidation</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                    <span>Tamper-Proof Proforma PDF</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 flex flex-col gap-4">
-                <Link
-                  to="/rfq"
-                  className="w-full py-4 px-8 rounded-2xl bg-brand-gold hover:bg-amber-400 text-[#021814] font-ui font-black text-center text-sm shadow-xl transition-all duration-200 active:scale-95"
-                >
-                  Create Request for Quotation (RFQ)
-                </Link>
-
-                <a
-                  href="tel:+919023363680"
-                  className="w-full py-4 px-8 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-ui font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-4 h-4 text-[#5EEAD4]" />
-                  <span>Call J.P. Vora: +91 90233 63680</span>
-                </a>
-
-                <a
-                  href="mailto:agrodairyexportllp@gmail.com"
-                  className="w-full py-3.5 px-6 rounded-2xl bg-[#00A79D]/20 hover:bg-[#00A79D]/30 text-[#5EEAD4] border border-[#00A79D]/30 font-mono text-center text-xs transition-all duration-200 truncate"
-                >
-                  agrodairyexportllp@gmail.com
-                </a>
-              </div>
-
+          <div className="lg:col-span-8 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono font-bold text-[#F5B800]">
+              <span>ENTERPRISE COMMODITY EXPORT INQUIRIES</span>
             </div>
 
+            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+              Partner with India’s Premier Agricultural Exporter
+            </h2>
+
+            <p className="text-base text-emerald-100/80 max-w-2xl leading-relaxed font-sans">
+              Submit your required specifications, packaging preferences (PP bags, Jute, Vacuum pack), destination port, and delivery schedule. Our commercial trade desk prepares binding proforma quotes within 24 hours.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-white/70 font-sans">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                <span>Incoterms: FOB, CIF &amp; CFR</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                <span>Mixed Container Consolidation</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                <span>Tamper-Proof Proforma PDF</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            <Link
+              to="/rfq"
+              className="w-full py-4 px-8 rounded-2xl bg-brand-gold hover:bg-amber-400 text-[#021814] font-ui font-black text-center text-sm shadow-xl transition-all duration-200 active:scale-95"
+            >
+              Create Request for Quotation (RFQ)
+            </Link>
+
+            <a
+              href="tel:+919023363680"
+              className="w-full py-4 px-8 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-ui font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <Phone className="w-4 h-4 text-[#5EEAD4]" />
+              <span>Call J.P. Vora: +91 90233 63680</span>
+            </a>
+
+            <a
+              href="mailto:agrodairyexportllp@gmail.com"
+              className="w-full py-3.5 px-6 rounded-2xl bg-[#00A79D]/20 hover:bg-[#00A79D]/30 text-[#5EEAD4] border border-[#00A79D]/30 font-mono text-center text-xs transition-all duration-200 truncate"
+            >
+              agrodairyexportllp@gmail.com
+            </a>
           </div>
 
         </div>
-      </section>
+
+      </div>
 
     </div>
+      </section >
+
+    </div >
   );
 }
 
