@@ -1,38 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { MessageSquare, ArrowUp, FileText, CheckCircle2, Phone } from 'lucide-react';
+import React from 'react';
+import { MessageSquare, Phone } from 'lucide-react';
 
 export default function FloatingActions() {
-  const [showTop, setShowTop] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowTop(window.scrollY > 300);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
-      {/* Scroll to Top */}
-      {showTop && (
-        <button
-          onClick={scrollToTop}
-          className="group pointer-events-auto relative w-12 h-12 rounded-full bg-brand-primary hover:bg-brand-secondary text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
-          aria-label="Back to top"
-        >
-          <ArrowUp className="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" />
-          <span className="absolute right-14 whitespace-nowrap bg-brand-deep text-white text-xs font-ui font-semibold px-2.5 py-1 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity shadow-md">
-            Back to Top
-          </span>
-        </button>
-      )}
-
       {/* Direct Phone Call Button */}
       <a
         href="tel:+919023363680"

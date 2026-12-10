@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { 
-  Search, ShieldCheck, CheckCircle2, AlertCircle, ChevronRight, 
+import {
+  Search, ShieldCheck, CheckCircle2, AlertCircle, ChevronRight,
   MapPin, Calendar, Clock, Anchor, FileCheck, Truck, Box,
   QrCode, ArrowRight, Award, Compass, Sparkles, Download, Check
 } from 'lucide-react';
@@ -69,15 +69,15 @@ export default function Traceability() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="pearl-millet" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="cumin-seeds" rightType="real-grains" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: LOT TRACEABILITY (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="shelled-peanuts" 
-          bottomLeftType="pearl-millet"
+        <PageHeroDecorations
+          topRightType="blanched-peanuts"
+          bottomLeftType="desi-chickpeas"
           ticker="100% FARM GEOTAGGED • HPLC & GC-MS DUAL LAB CLEARANCE • SGS/GEO-CHEM WITNESSED • SOLAS VGM CERTIFIED"
           coordinates={{ lat: 'N 21.52° JUNAGADH', lng: 'E 70.45°' }}
         />
@@ -248,7 +248,7 @@ export default function Traceability() {
             ══════════════════════════════════════════════════════════════════════════ */}
         {batch && (
           <div className="bg-white rounded-3xl border border-[#D4ECE9] shadow-xl overflow-hidden space-y-8 p-6 sm:p-10 animate-fadeIn">
-            
+
             {/* Dossier Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
               <div>

@@ -85,8 +85,8 @@ export default function Navbar() {
           ========================================================================= */}
       <div
         className={`w-full bg-[#002B26] text-white transition-[max-height,opacity,padding,border-color] duration-300 ease-in-out border-b ${scrolled
-            ? 'max-h-0 opacity-0 overflow-hidden py-0 border-transparent pointer-events-none'
-            : 'max-h-36 md:max-h-14 opacity-100 py-2 px-3 sm:px-4 border-[#00A79D]/20'
+          ? 'max-h-0 opacity-0 overflow-hidden py-0 border-transparent pointer-events-none'
+          : 'max-h-36 md:max-h-14 opacity-100 py-2 px-3 sm:px-4 border-[#00A79D]/20'
           }`}
       >
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
@@ -191,8 +191,8 @@ export default function Navbar() {
                 <Link
                   to="/"
                   className={`px-3.5 py-2 rounded-xl transition-colors duration-150 ${location.pathname === '/'
-                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                    ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                    : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                     }`}
                 >
                   {settings.nav_label_home || 'Home'}
@@ -204,8 +204,8 @@ export default function Navbar() {
                 <Link
                   to="/company/about"
                   className={`px-3.5 py-2 rounded-xl transition-colors duration-150 ${location.pathname.startsWith('/company/about') || location.pathname === '/about'
-                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                    ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                    : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                     }`}
                 >
                   {settings.nav_label_about || 'About'}
@@ -225,8 +225,8 @@ export default function Navbar() {
                     to="/products"
                     onClick={() => setProductsOpen(false)}
                     className={`px-3.5 py-2 rounded-xl flex items-center gap-1 transition-colors duration-150 ${location.pathname.startsWith('/products') || location.pathname.startsWith('/categories')
-                        ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                        : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                       }`}
                   >
                     <span>{settings.nav_label_products || 'Products'}</span>
@@ -236,8 +236,8 @@ export default function Navbar() {
                   {/* Proper Sculpted Dropdown Card with stable position & invisible bridge */}
                   <div
                     className={`absolute left-0 -translate-x-12 top-full pt-2 w-[500px] z-50 transition-all duration-200 ease-out origin-top ${productsOpen
-                        ? 'opacity-100 scale-100 pointer-events-auto visible'
-                        : 'opacity-0 scale-95 pointer-events-none invisible'
+                      ? 'opacity-100 scale-100 pointer-events-auto visible'
+                      : 'opacity-0 scale-95 pointer-events-none invisible'
                       }`}
                   >
                     {/* Invisible Hit Bridge: eliminates dead zone between button and card */}
@@ -409,8 +409,8 @@ export default function Navbar() {
                 <Link
                   to="/gallery"
                   className={`px-3.5 py-2 rounded-xl transition-all duration-200 ${location.pathname === '/gallery'
-                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                    ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                    : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                     }`}
                 >
                   {settings.nav_label_gallery || 'Gallery'}
@@ -422,8 +422,8 @@ export default function Navbar() {
                 <Link
                   to="/quality/certifications"
                   className={`px-3.5 py-2 rounded-xl transition-all duration-200 ${location.pathname.startsWith('/quality') || location.pathname.startsWith('/certifications') || location.pathname === '/certificates'
-                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                    ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                    : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                     }`}
                 >
                   {settings.nav_label_certifications || 'Certificates'}
@@ -435,8 +435,8 @@ export default function Navbar() {
                 <Link
                   to="/contact"
                   className={`px-3.5 py-2 rounded-xl transition-all duration-200 ${location.pathname === '/contact'
-                      ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
-                      : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
+                    ? 'text-[#003732] bg-[#E6F7F5] font-extrabold border border-[#00A79D]/30'
+                    : 'text-slate-700 hover:text-[#00A79D] hover:bg-[#E6F7F5]/50'
                     }`}
                 >
                   {settings.nav_label_contact || 'Contact Us'}

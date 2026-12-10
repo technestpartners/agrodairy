@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  Calendar, ChevronRight, User, Eye, ArrowLeft, ArrowRight, 
+import {
+  Calendar, ChevronRight, User, Eye, ArrowLeft, ArrowRight,
   Share2, Bookmark, Check, ShieldCheck, Sparkles, Building2, Anchor
 } from 'lucide-react';
 import { blogsService } from '../services/api';
@@ -45,8 +45,8 @@ export default function BlogDetail() {
         <div className="max-w-md mx-auto px-4 space-y-4">
           <h2 className="text-2xl font-extrabold font-display text-[#0C2422]">Article not found</h2>
           <p className="text-xs text-[#4D6765]">The requested trade analysis may have been archived or moved.</p>
-          <Link 
-            to="/blogs" 
+          <Link
+            to="/blogs"
             className="inline-flex items-center gap-2 bg-brand-primary text-white font-ui font-bold text-xs px-6 py-3 rounded-full shadow-sm transition"
           >
             <ArrowLeft className="w-4 h-4" /> Return to Market Insights
@@ -61,15 +61,15 @@ export default function BlogDetail() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="chickpeas" rightType="shelled-peanuts" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="black-sesame" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO HEADER: ARTICLE OVERVIEW (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 lg:pb-20 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="chickpeas" 
-          bottomLeftType="shelled-peanuts"
+        <PageHeroDecorations
+          topRightType="fennel-seeds"
+          bottomLeftType="kabuli-chickpeas"
           ticker={`TRADE ANALYSIS • ${blog.category_name?.toUpperCase() || 'EDITORIAL'} • GUJARAT AGRI DESK • APEDA & FSSAI GUIDELINES`}
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />

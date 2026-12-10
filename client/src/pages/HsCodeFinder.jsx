@@ -30,15 +30,15 @@ export default function HsCodeFinder() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="buffalo-ghee" rightType="green-moong" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: HS CODE FINDER (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="shelled-peanuts" 
-          bottomLeftType="yellow-corn"
+        <PageHeroDecorations
+          topRightType="black-sesame"
+          bottomLeftType="garlic-flakes"
           ticker="ITC-HS 6 & 8 DIGIT CLASSIFICATIONS • RoDTEP & DUTY DRAWBACK • CUSTOMS TARIFF REGISTRY • EXPORT DECLARATIONS"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -96,7 +96,7 @@ export default function HsCodeFinder() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D4ECE9] space-y-6 text-[#0C2422]">
-          
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-2 shadow-xs">

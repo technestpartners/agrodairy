@@ -116,17 +116,36 @@ export default function ProductDetail() {
     ? (activeImage.startsWith('http') || activeImage.startsWith('/') ? activeImage : `/${activeImage}`)
     : getProductFallback(product);
 
+  const PRODUCT_BG_THEMES = {
+    'pure-cow-ghee': { topRight: 'cow-ghee', bottomLeft: 'buffalo-ghee', flankLeft: 'pearl-millet', flankRight: 'real-ghee' },
+    'pure-buffalo-ghee': { topRight: 'buffalo-ghee', bottomLeft: 'cow-ghee', flankLeft: 'sorghum-jowar', flankRight: 'buffalo-ghee' },
+    'green-millet-pearl-foxtail': { topRight: 'pearl-millet', bottomLeft: 'sorghum-jowar', flankLeft: 'real-grains', flankRight: 'pearl-millet' },
+    'sorghum-jowar': { topRight: 'sorghum-jowar', bottomLeft: 'pearl-millet', flankLeft: 'fennel-seeds', flankRight: 'sorghum-white' },
+    'maize-yellow-white': { topRight: 'yellow-corn', bottomLeft: 'real-grains', flankLeft: 'soybean-meal', flankRight: 'yellow-corn' },
+    'bold-peanut-kernels': { topRight: 'bold-peanuts', bottomLeft: 'java-peanuts', flankLeft: 'blanched-peanuts', flankRight: 'shelled-peanuts' },
+    'green-moong-beans-whole': { topRight: 'green-moong-beans', bottomLeft: 'moong-mogar', flankLeft: 'real-pulses', flankRight: 'green-moong' },
+    'moong-mogar-split-mung': { topRight: 'moong-mogar', bottomLeft: 'green-moong-beans', flankLeft: 'coriander-seeds', flankRight: 'moong-mogar' },
+    'desi-chickpeas': { topRight: 'desi-chickpeas', bottomLeft: 'kabuli-chickpeas', flankLeft: 'cumin-seeds', flankRight: 'desi-chickpeas' },
+    'kabuli-chickpeas': { topRight: 'kabuli-chickpeas', bottomLeft: 'desi-chickpeas', flankLeft: 'turmeric-fingers', flankRight: 'kabuli-chickpeas' },
+  };
+  const bgTheme = PRODUCT_BG_THEMES[product.slug] || {
+    topRight: mainImageUrl,
+    bottomLeft: product.category_slug === 'dairy-products' ? 'cow-ghee' : product.category_slug === 'pulses-beans' ? 'real-pulses' : product.category_slug === 'grains-millets' ? 'real-grains' : 'bold-peanuts',
+    flankLeft: product.category_slug === 'dairy-products' ? 'buffalo-ghee' : product.category_slug === 'pulses-beans' ? 'kabuli-chickpeas' : product.category_slug === 'grains-millets' ? 'sorghum-jowar' : 'java-peanuts',
+    flankRight: mainImageUrl,
+  };
+
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType={bgTheme.flankLeft} rightType={bgTheme.flankRight} opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: COMMODITY DOSSIER (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
         <PageHeroDecorations
-          topRightType={product.slug || 'shelled-peanuts'}
-          bottomLeftType="yellow-corn"
+          topRightType={bgTheme.topRight}
+          bottomLeftType={bgTheme.bottomLeft}
           ticker={`TECHNICAL EXPORT DOSSIER • ${product.name?.toUpperCase()} • ORIGIN: ${product.origin?.toUpperCase() || 'GUJARAT, INDIA'} • APEDA & FSSAI COMPLIANT`}
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -218,7 +237,9 @@ export default function ProductDetail() {
                 }}
               />
               <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#0C2422] font-mono font-bold text-[11px] px-3 py-1 rounded-full border border-[#D4ECE9] shadow-sm">
-                Sortex 99.5%+ Machine Cleaned
+                {(product.category_slug === 'dairy-products' || (product.name || '').toLowerCase().includes('ghee'))
+                  ? '99.7%+ Pure Milk Fat • FSSAI'
+                  : 'Sortex 99.5%+ Machine Cleaned'}
               </div>
             </div>
 

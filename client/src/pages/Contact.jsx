@@ -117,7 +117,7 @@ export default function Contact() {
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
       {/* Real commodity photographic background flanks */}
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="pearl-millet" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="white-sesame" rightType="desi-chickpeas" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: EXECUTIVE TRADE DESK COORDINATION (Clean & Minimal Home Standard)
@@ -125,8 +125,8 @@ export default function Contact() {
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
         <PageHeroDecorations
-          topRightType="real-grains"
-          bottomLeftType="shelled-peanuts"
+          topRightType="cumin-seeds"
+          bottomLeftType="turmeric-fingers"
           ticker="COMMERCIAL INQUIRIES ➔ DIRECT ORIGIN PROCUREMENT ➔ SEAPORT HAULAGE"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -189,64 +189,64 @@ export default function Contact() {
           SECTION 1: SPECIALIZED DEPARTMENT DESKS
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-12 sm:-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Desk 1: Commercial Sales */}
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-4 border border-[#BBE5E1]">
-                  <Building2 className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
-                  COMMERCIAL MERCHANDISING
-                </span>
-                <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                  J.P. Vora (Managing Partner)
-                </h3>
-                <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                  Container contracts, CIF/FOB pricing sheets, Incoterm negotiations, and annual supply agreements.
-                </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Desk 1: Commercial Sales */}
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-4 border border-[#BBE5E1]">
+                <Building2 className="w-5 h-5" />
               </div>
-              <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-                <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#0C2422] hover:text-brand-primary transition-colors font-bold">
-                  <Phone className="w-3.5 h-3.5 text-brand-primary" />
-                  <span>{settings?.contact_phone || '+91 90233 63680'}</span>
-                </a>
-                <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4D6765] hover:text-brand-primary transition-colors truncate">
-                  <Mail className="w-3.5 h-3.5 text-brand-primary" />
-                  <span className="truncate">{settings?.contact_email || 'agrodairyexportllp@gmail.com'}</span>
-                </a>
-              </div>
+              <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
+                COMMERCIAL MERCHANDISING
+              </span>
+              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+                J.P. Vora (Managing Partner)
+              </h3>
+              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+                Container contracts, CIF/FOB pricing sheets, Incoterm negotiations, and annual supply agreements.
+              </p>
             </div>
-
-            {/* Desk 2: Ocean Logistics */}
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-teal-700 flex items-center justify-center mb-4 border border-[#BBE5E1]">
-                  <Anchor className="w-5 h-5" />
-                </div>
-                <span className="text-[10px] font-mono font-bold text-teal-700 uppercase tracking-wider">
-                  OCEAN FREIGHT &amp; PORTS
-                </span>
-                <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
-                  Port Operations &amp; BL Desk
-                </h3>
-                <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
-                  Container stuffing, silica gel desiccant placement, draft BL issuance, and vessel tracking.
-                </p>
-              </div>
-              <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-                <div className="text-[#0C2422] font-bold flex items-center gap-2">
-                  <Truck className="w-3.5 h-3.5 text-brand-primary" />
-                  <span>Hazira &amp; Mundra Gateways</span>
-                </div>
-                <div className="text-[#4D6765] flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-brand-primary" />
-                  <span>Daily Stuffing Reports Sent</span>
-                </div>
-              </div>
+            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
+              <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#0C2422] hover:text-brand-primary transition-colors font-bold">
+                <Phone className="w-3.5 h-3.5 text-brand-primary" />
+                <span>{settings?.contact_phone || '+91 90233 63680'}</span>
+              </a>
+              <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4D6765] hover:text-brand-primary transition-colors truncate">
+                <Mail className="w-3.5 h-3.5 text-brand-primary" />
+                <span className="truncate">{settings?.contact_email || 'agrodairyexportllp@gmail.com'}</span>
+              </a>
             </div>
-
           </div>
+
+          {/* Desk 2: Ocean Logistics */}
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-teal-700 flex items-center justify-center mb-4 border border-[#BBE5E1]">
+                <Anchor className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] font-mono font-bold text-teal-700 uppercase tracking-wider">
+                OCEAN FREIGHT &amp; PORTS
+              </span>
+              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+                Port Operations &amp; BL Desk
+              </h3>
+              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+                Container stuffing, silica gel desiccant placement, draft BL issuance, and vessel tracking.
+              </p>
+            </div>
+            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
+              <div className="text-[#0C2422] font-bold flex items-center gap-2">
+                <Truck className="w-3.5 h-3.5 text-brand-primary" />
+                <span>Hazira &amp; Mundra Gateways</span>
+              </div>
+              <div className="text-[#4D6765] flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-brand-primary" />
+                <span>Daily Stuffing Reports Sent</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </section>
 
       {/* ══════════════════════════════════════════════════════════════════════════
@@ -330,8 +330,8 @@ export default function Contact() {
                         key={type}
                         onClick={() => handleInquiryTypeSelect(type)}
                         className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 text-left ${formData.inquiryType === type
-                            ? 'bg-[#021814] text-white shadow-md font-bold border border-brand-primary'
-                            : 'bg-[#FAFCFB] hover:bg-slate-100 text-[#4D6765] border border-[#D4ECE9]'
+                          ? 'bg-[#021814] text-white shadow-md font-bold border border-brand-primary'
+                          : 'bg-[#FAFCFB] hover:bg-slate-100 text-[#4D6765] border border-[#D4ECE9]'
                           }`}
                       >
                         {type}

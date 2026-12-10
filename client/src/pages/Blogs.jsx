@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Calendar, ChevronRight, ArrowRight, User, BookOpen, 
+import {
+  Calendar, ChevronRight, ArrowRight, User, BookOpen,
   Search, Sparkles, TrendingUp, ShieldCheck, Clock
 } from 'lucide-react';
 import { blogsService } from '../services/api';
@@ -26,7 +26,7 @@ export default function Blogs() {
 
   const filteredBlogs = blogs.filter(blog => {
     const matchesCat = selectedCategory === 'ALL' || blog.category_name === selectedCategory;
-    const matchesSearch = !searchQuery.trim() || 
+    const matchesSearch = !searchQuery.trim() ||
       blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (blog.excerpt && blog.excerpt.toLowerCase().includes(searchQuery.toLowerCase())) ||
       (blog.category_name && blog.category_name.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -38,15 +38,15 @@ export default function Blogs() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="chickpeas" rightType="shelled-peanuts" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="moong-mogar" rightType="pearl-millet" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: TRADE INSIGHTS (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="chickpeas" 
-          bottomLeftType="shelled-peanuts"
+        <PageHeroDecorations
+          topRightType="soybean-meal"
+          bottomLeftType="coriander-seeds"
           ticker="WEEKLY MANDI UPDATES • KHARIF & RABI YIELD TRACKING • FOB/CIF FREIGHT GUIDANCE • DGFT POLICY REVISIONS"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -151,11 +151,10 @@ export default function Blogs() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-ui font-bold transition-all ${
-                  selectedCategory === cat
+                className={`px-4 py-2 rounded-xl text-xs font-ui font-bold transition-all ${selectedCategory === cat
                     ? 'bg-brand-primary text-white shadow-sm'
                     : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
-                }`}
+                  }`}
               >
                 {cat === 'ALL' ? 'All Market Articles' : cat}
               </button>
@@ -254,8 +253,8 @@ export default function Blogs() {
             {/* Standard Articles Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {(selectedCategory === 'ALL' && !searchQuery ? remainingBlogs : filteredBlogs).map(blog => (
-                <article 
-                  key={blog.id} 
+                <article
+                  key={blog.id}
                   className="bg-white rounded-3xl border border-[#D4ECE9] shadow-sm overflow-hidden hover:shadow-md hover:border-brand-primary/40 transition-all flex flex-col justify-between group"
                 >
                   <div>
@@ -330,8 +329,8 @@ export default function Blogs() {
             </div>
 
             <div className="w-full lg:w-auto">
-              <form 
-                onSubmit={(e) => { e.preventDefault(); alert('Thank you! You are now subscribed to Agro Dairy Market Bulletins.'); }} 
+              <form
+                onSubmit={(e) => { e.preventDefault(); alert('Thank you! You are now subscribed to Agro Dairy Market Bulletins.'); }}
                 className="flex flex-col sm:flex-row gap-3"
               >
                 <input

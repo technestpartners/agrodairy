@@ -11,14 +11,22 @@
     -moz-osx-font-smoothing: grayscale;
     font-family: 'Gabarito', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
+
   body {
     @apply bg-brand-ivory text-brand-text antialiased font-sans;
     font-family: 'Gabarito', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Gabarito', 'Plus Jakarta Sans', system-ui, sans-serif;
     @apply tracking-tight text-brand-text;
   }
+
   ::selection {
     background-color: #E6F7F5;
     color: #003732;
@@ -28,7 +36,7 @@
 /* ===== HERO MESH BACKGROUND ===== */
 .mesh-agro-pattern {
   background-color: #003732;
-  background-image: 
+  background-image:
     radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.35) 0px, transparent 55%),
     radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.2) 0px, transparent 55%),
     radial-gradient(at 50% 0%, rgba(0, 55, 50, 0.85) 0px, transparent 70%);
@@ -42,7 +50,7 @@
 
 .bg-agro-decor-light {
   background-color: #F4F9F8;
-  background-image: 
+  background-image:
     radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.08) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.07) 0px, transparent 50%),
     radial-gradient(at 50% 50%, rgba(0, 55, 50, 0.03) 0px, transparent 65%);
@@ -50,7 +58,7 @@
 
 .bg-agro-decor-deep {
   background-color: #003732;
-  background-image: 
+  background-image:
     radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.28) 0px, transparent 55%),
     radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.16) 0px, transparent 55%),
     radial-gradient(at 50% 100%, rgba(0, 38, 34, 0.8) 0px, transparent 60%);
@@ -83,13 +91,16 @@
   width: 5px;
   height: 5px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-track {
   background: #E6F7F5;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #00A79D;
   border-radius: 9999px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #003732;
 }
@@ -104,264 +115,513 @@
   animation: shimmer 4s linear infinite;
 }
 
-/* ===== HERO SECTION ANIMATIONS ===== */
+/* ===== HERO & PAGE TRANSITION ANIMATIONS ===== */
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-fade-in-up.delay-100 { animation-delay: 0.1s; }
-.animate-fade-in-up.delay-200 { animation-delay: 0.2s; }
-.animate-fade-in-up.delay-300 { animation-delay: 0.3s; }
+.animate-fade-in-up.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-fade-in-up.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-fade-in-up.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.page-enter {
+  animation: pageEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-orb {
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(28px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* ===== SECTION REVEAL (Intersection Observer powered) ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal.delay-1 { transition-delay: 0.1s; }
-.reveal.delay-2 { transition-delay: 0.2s; }
-.reveal.delay-3 { transition-delay: 0.3s; }
-.reveal.delay-4 { transition-delay: 0.4s; }
-
-/* ===== PRODUCT CARD PREMIUM HOVER ===== */
-.product-card {
-  @apply bg-white rounded-2xl border border-brand-border shadow-sm 
-         transition-all duration-300 ease-out overflow-hidden flex flex-col;
-}
-.product-card:hover {
-  @apply -translate-y-1.5 shadow-card-premium border-brand-primary/40;
-}
-
-/* ===== PREMIUM BUTTONS ===== */
-.btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 
-         bg-brand-primary hover:bg-brand-deep text-white font-ui font-bold 
-         text-sm rounded-full transition-all duration-200 shadow-sm 
-         hover:shadow-glow-teal active:scale-95;
-}
-.btn-gold {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 
-         bg-brand-gold hover:bg-yellow-500 text-brand-deep font-ui font-bold 
-         text-sm rounded-full transition-all duration-200 shadow-sm active:scale-95;
-}
-.btn-outline {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 
-         border-2 border-brand-primary text-brand-primary hover:bg-brand-accent 
-         font-ui font-bold text-sm rounded-full transition-all duration-200 active:scale-95;
-}
-
-/* ===== SECTION CONTAINERS ===== */
-.section-container {
-  @apply max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-/* ===== CATEGORY FILTER ACTIVE ===== */
-.cat-filter-active {
-  @apply bg-brand-primary text-white shadow-md;
-}
-.cat-filter-inactive {
-  @apply bg-white text-brand-muted hover:bg-brand-accent hover:text-brand-text border border-brand-border;
-}
-
-/* ===== STATISTICS COUNTER ===== */
-.stat-number {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ===== FAQ ACCORDION ===== */
-.faq-item {
-  @apply border border-brand-border rounded-2xl overflow-hidden bg-white;
-  transition: box-shadow 0.2s ease;
-}
-.faq-item:hover {
-  @apply shadow-sm;
-}
-.faq-open {
-  @apply border-brand-primary/50 shadow-sm;
-}
-
-/* ===== IMAGE OVERLAY GRADIENT ===== */
-.img-overlay-bottom {
-  background: linear-gradient(to top, rgba(0, 55, 50, 0.75) 0%, transparent 60%);
-}
-
-/* ===== REDUCED MOTION ===== */
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up,
-  .animate-float,
-  .animate-pulse-glow,
-  .animate-shimmer,
-  .reveal {
-    animation: none !important;
-    transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
   }
-}
 
-/* ===== PROCESS TIMELINE CONNECTOR ===== */
-.process-connector {
-  position: absolute;
-  top: 32px;
-  left: calc(50% + 40px);
-  right: calc(-50% + 40px);
-  height: 2px;
-  background: linear-gradient(90deg, #00A79D, #E6F7F5);
-}
-
-/* ===== HERO IMAGE FLOAT & AUTO FLOAT ===== */
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-6px) rotate(0.3deg); }
-  66% { transform: translateY(-3px) rotate(-0.3deg); }
-}
-.hero-float {
-  animation: heroFloat 6s ease-in-out infinite;
-}
-
-@keyframes autoFloatA {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-16px) rotate(1.5deg);
-  }
-}
-
-@keyframes autoFloatB {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(16px) rotate(-1.5deg);
-  }
-}
-
-@keyframes autoFloatSlow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(0.8deg);
-  }
-}
-
-/* ===== TRUST BADGE ===== */
-.trust-badge {
-  @apply inline-flex items-center gap-1.5 text-xs font-ui font-semibold 
-         bg-brand-accent text-brand-primary px-3 py-1.5 rounded-full border border-brand-border;
-}
-
-/* ===== GRADIENT TEXT ===== */
-.text-gradient-green {
-  background: linear-gradient(135deg, #00A79D 0%, #003732 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.text-gradient-gold {
-  background: linear-gradient(135deg, #F5B800 0%, #e07f0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ===== RESPONSIVE OVERFLOW FIX & BUTTERY SMOOTH RENDER ===== */
-html, body {
-  overflow-x: hidden;
-  max-width: 100vw;
-  width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-
-#root {
-  overflow-x: hidden;
-  max-width: 100vw;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Ensure images, svgs and embeds never cause horizontal scroll */
-img, video, iframe, embed, object {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Better typography wrapping on small mobile screens */
-p, h1, h2, h3, h4, h5, h6, li {
-  overflow-wrap: break-word;
-}
-
-/* Smooth mobile tap highlight */
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ===== ULTRA SMOOTH RENDERING & HARDWARE ACCELERATION ===== */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Smooth Interactive Elements */
-a, button, input, select, textarea {
-  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  transition-duration: 200ms;
-}
-
-/* GPU Hardware Layer Promotion for Lag-Free 60fps Animations */
-.smooth-gpu, .commodity-card, .group {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
-/* Smooth live update fade-in animation */
-@keyframes smoothLiveFade {
-  from {
-    opacity: 0.85;
-    transform: translateY(3px);
-  }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.animate-live-update {
-  animation: smoothLiveFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Slide up entrance for live toast */
-@keyframes slideUpFade {
-  from {
+@keyframes pageEnter {
+  0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.96);
+    transform: translateY(10px);
   }
-  to {
+
+  100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-.animate-slide-up {
-  animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
+@keyframes floatOrb {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(14px, -18px) scale(1.06);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ===== SECTION REVEAL & CREATIVE SCROLL MOTION ===== */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
+.reveal-clip {
+  opacity: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.22, 1.12, 0.36, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal {
+  transform: translate3d(0, 32px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-36px, 0, 0);
+  filter: blur(3px);
+}
+
+.reveal-right {
+  transform: translate3d(36px, 0, 0);
+  filter: blur(3px);
+}
+
+.reveal-scale {
+  transform: perspective(900px) translate3d(0, 28px, 0) scale(0.94) rotateX(4deg);
+  filter: blur(4px);
+}
+
+.reveal-clip {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible,
+.reveal-clip.visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  clip-path: inset(0 0 0% 0);
+  will-change: auto;
+}
+
+.delay-1 {
+  transition-delay: 0.07s;
+}
+
+.delay-2 {
+  transition-delay: 0.14s;
+}
+
+.delay-3 {
+  transition-delay: 0.21s;
+}
+
+.delay-4 {
+  transition-delay: 0.28s;
+}
+
+.delay-5 {
+  transition-delay: 0.35s;
+}
+
+.delay-6 {
+  transition-delay: 0.42s;
+}
+
+/* Scroll-linked Parallax Utilities (driven by --scroll-y) */
+.scroll-parallax-up {
+  transform: translate3d(0, calc(var(--scroll-y, 0) * -0.05px), 0);
+  will-change: transform;
+}
+
+.scroll-parallax-down {
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 0.04px), 0);
+  will-change: transform;
+}
+
+.scroll-compass-spin {
+  transform: rotate(calc(var(--scroll-y, 0) * 0.045deg));
+  will-change: transform;
+}
+
+.scroll-zoom-scrub {
+  transform: scale(calc(1.07 - (var(--p, 0) + 1) * 0.035)) translate3d(0, calc(var(--p, 0) * -10px), 0);
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+.scroll-watermark-drift {
+  transform: translate3d(calc(-50% + var(--p, 0) * 70px), 0, 0);
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-line.visible {
+  transform: scaleX(1);
+}
+
+    /* ===== PRODUCT CARD PREMIUM HOVER ===== */
+    .product-card {
+      @apply bg-white rounded-2xl border border-brand-border shadow-sm transition-all duration-300 ease-out overflow-hidden flex flex-col;
+    }
+
+    .product-card:hover {
+      @apply -translate-y-1.5 shadow-card-premium border-brand-primary/40;
+    }
+
+    /* ===== PREMIUM BUTTONS ===== */
+    .btn-primary {
+      @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-primary hover:bg-brand-deep text-white font-ui font-bold text-sm rounded-full transition-all duration-200 shadow-sm hover:shadow-glow-teal active:scale-95;
+    }
+
+    .btn-gold {
+      @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-brand-gold hover:bg-yellow-500 text-brand-deep font-ui font-bold text-sm rounded-full transition-all duration-200 shadow-sm active:scale-95;
+    }
+
+    .btn-outline {
+      @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 border-2 border-brand-primary text-brand-primary hover:bg-brand-accent font-ui font-bold text-sm rounded-full transition-all duration-200 active:scale-95;
+    }
+
+    /* ===== SECTION CONTAINERS ===== */
+    .section-container {
+      @apply max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* ===== CATEGORY FILTER ACTIVE ===== */
+    .cat-filter-active {
+      @apply bg-brand-primary text-white shadow-md;
+    }
+
+    .cat-filter-inactive {
+      @apply bg-white text-brand-muted hover:bg-brand-accent hover:text-brand-text border border-brand-border;
+    }
+
+    /* ===== STATISTICS COUNTER ===== */
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== FAQ ACCORDION ===== */
+    .faq-item {
+      @apply border border-brand-border rounded-2xl overflow-hidden bg-white;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .faq-item:hover {
+      @apply shadow-sm;
+    }
+
+    .faq-open {
+      @apply border-brand-primary/50 shadow-sm;
+    }
+
+    .faq-accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+
+    .faq-open .faq-accordion-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-accordion-inner {
+      overflow: hidden;
+    }
+
+    /* ===== IMAGE OVERLAY GRADIENT ===== */
+    .img-overlay-bottom {
+      background: linear-gradient(to top, rgba(0, 55, 50, 0.75) 0%, transparent 60%);
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in,
+      .animate-fade-in-up,
+      .animate-scale-in,
+      .animate-float-orb,
+      .page-enter,
+      .animate-float,
+      .animate-pulse-glow,
+      .animate-shimmer,
+      .reveal,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale,
+      .reveal-clip,
+      .scroll-parallax-up,
+      .scroll-parallax-down,
+      .scroll-compass-spin,
+      .scroll-zoom-scrub,
+      .scroll-watermark-drift,
+      .reveal-line {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+      }
+    }
+
+      /* ===== PROCESS TIMELINE CONNECTOR ===== */
+      .process-connector {
+        position: absolute;
+        top: 32px;
+        left: calc(50% + 40px);
+        right: calc(-50% + 40px);
+        height: 2px;
+        background: linear-gradient(90deg, #00A79D, #E6F7F5);
+      }
+
+      /* ===== HERO IMAGE FLOAT & AUTO FLOAT ===== */
+      @keyframes heroFloat {
+
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+
+        33% {
+          transform: translateY(-6px) rotate(0.3deg);
+        }
+
+        66% {
+          transform: translateY(-3px) rotate(-0.3deg);
+        }
+      }
+
+      .hero-float {
+        animation: heroFloat 6s ease-in-out infinite;
+      }
+
+      @keyframes autoFloatA {
+
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+          transform: translateY(-16px) rotate(1.5deg);
+        }
+      }
+
+      @keyframes autoFloatB {
+
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+          transform: translateY(16px) rotate(-1.5deg);
+        }
+      }
+
+      @keyframes autoFloatSlow {
+
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+          transform: translateY(-12px) rotate(0.8deg);
+        }
+      }
+
+      /* ===== TRUST BADGE ===== */
+      .trust-badge {
+        @apply inline-flex items-center gap-1.5 text-xs font-ui font-semibold bg-brand-accent text-brand-primary px-3 py-1.5 rounded-full border border-brand-border;
+      }
+
+      /* ===== GRADIENT TEXT ===== */
+      .text-gradient-green {
+        background: linear-gradient(135deg, #00A79D 0%, #003732 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .text-gradient-gold {
+        background: linear-gradient(135deg, #F5B800 0%, #e07f0b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ===== RESPONSIVE OVERFLOW FIX & BUTTERY SMOOTH RENDER ===== */
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100vw;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #root {
+        overflow-x: hidden;
+        max-width: 100vw;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Ensure images, svgs and embeds never cause horizontal scroll */
+      img,
+      video,
+      iframe,
+      embed,
+      object {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Better typography wrapping on small mobile screens */
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      li {
+        overflow-wrap: break-word;
+      }
+
+      /* Smooth mobile tap highlight */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* ===== ULTRA SMOOTH RENDERING & HARDWARE ACCELERATION ===== */
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Smooth Interactive Elements */
+      a,
+      button,
+      input,
+      select,
+      textarea {
+        transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        transition-duration: 200ms;
+      }
+
+      /* GPU Hardware Layer Promotion for Lag-Free 60fps Animations */
+      .smooth-gpu,
+      .commodity-card,
+      .group {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+      }
+
+      /* Smooth live update fade-in animation */
+      @keyframes smoothLiveFade {
+        from {
+          opacity: 0.85;
+          transform: translateY(3px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .animate-live-update {
+        animation: smoothLiveFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Slide up entrance for live toast */
+      @keyframes slideUpFade {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .animate-slide-up {
+        animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }

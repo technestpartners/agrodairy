@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Globe2, ChevronRight, Anchor, FileText, ArrowRight, 
+import {
+  Globe2, ChevronRight, Anchor, FileText, ArrowRight,
   Search, ShieldCheck, CheckCircle2, MapPin, Sparkles, SlidersHorizontal
 } from 'lucide-react';
 import { marketsService } from '../services/api';
@@ -33,7 +33,7 @@ export default function Markets() {
     }
 
     const q = searchQuery.toLowerCase();
-    const matchedCountries = (market.countries || []).filter(c => 
+    const matchedCountries = (market.countries || []).filter(c =>
       c.name.toLowerCase().includes(q) ||
       (c.code && c.code.toLowerCase().includes(q)) ||
       (c.primary_ports && c.primary_ports.toLowerCase().includes(q)) ||
@@ -54,15 +54,15 @@ export default function Markets() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="pearl-millet" rightType="green-moong" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="garlic-flakes" rightType="green-moong-beans" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: GLOBAL MARKETS (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="pearl-millet" 
-          bottomLeftType="green-moong"
+        <PageHeroDecorations
+          topRightType="white-sesame"
+          bottomLeftType="buffalo-ghee"
           ticker="40+ DESTINATIONS • GCC SFDA COMPLIANT • EU MRL LOW RESIDUE GUARANTEE • ASEAN & EAST AFRICA CORRIDORS"
           coordinates={{ lat: 'N 25.27° DUBAI', lng: 'E 55.29°' }}
         />
@@ -167,11 +167,10 @@ export default function Markets() {
                 key={region}
                 type="button"
                 onClick={() => setSelectedRegion(region)}
-                className={`px-4 py-2 rounded-xl text-xs font-ui font-bold transition-all ${
-                  selectedRegion === region
+                className={`px-4 py-2 rounded-xl text-xs font-ui font-bold transition-all ${selectedRegion === region
                     ? 'bg-brand-primary text-white shadow-sm'
                     : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
-                }`}
+                  }`}
               >
                 {region === 'ALL' ? 'All International Corridors' : region}
               </button>
@@ -230,8 +229,8 @@ export default function Markets() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {market.countries && market.countries.map(c => (
-                    <div 
-                      key={c.id} 
+                    <div
+                      key={c.id}
                       className="border border-[#D4ECE9] rounded-3xl p-6 hover:border-brand-primary/40 hover:shadow-md transition-all bg-[#F8FAF9] hover:bg-white flex flex-col justify-between group"
                     >
                       <div className="space-y-4">

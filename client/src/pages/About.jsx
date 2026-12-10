@@ -150,7 +150,7 @@ export default function About() {
   return (
     <div className="relative bg-[#FAFCFB] text-[#0C2422] min-h-screen selection:bg-[#00A79D]/15 selection:text-[#0C2422] font-sans">
       {/* Real commodity photographic background flanks */}
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="cumin-seeds" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="turmeric-fingers" rightType="cumin-seeds" opacity="opacity-20 lg:opacity-25" />
 
       {/* =========================================================================
           1. ENTERPRISE HERO SECTION: Clean & Minimal Trade Showcase (Home Standard)
@@ -435,96 +435,96 @@ export default function About() {
             </p>
           </div>
 
-  {/* Clean, Balanced Executive Leadership Cards */ }
-  <div className={`grid gap-6 ${team.length === 1
-      ? 'grid-cols-1 max-w-2xl mx-auto'
-      : team.length === 2
-        ? 'grid-cols-1 lg:grid-cols-2 gap-8'
-        : team.length === 3
-          ? 'grid-cols-1 md:grid-cols-3'
-          : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-    }`}>
-    {team.map((member) => (
-      <div
-        key={member.id}
-        className="bg-[#FAFCFB] rounded-3xl p-7 sm:p-8 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-      >
-        <div>
-          {/* Top Header: Avatar, Identity & Badges */}
-          <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <span>{member.initials || member.name.charAt(0)}</span>
-              </div>
-              <div>
-                <h3 className="font-display font-bold text-xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
-                  {member.name}
-                </h3>
-                <p className="text-xs sm:text-sm text-brand-primary font-bold mt-0.5 leading-snug font-sans">
-                  {member.position}
-                </p>
-              </div>
-            </div>
+          {/* Clean, Balanced Executive Leadership Cards */}
+          <div className={`grid gap-6 ${team.length === 1
+            ? 'grid-cols-1 max-w-2xl mx-auto'
+            : team.length === 2
+              ? 'grid-cols-1 lg:grid-cols-2 gap-8'
+              : team.length === 3
+                ? 'grid-cols-1 md:grid-cols-3'
+                : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+            }`}>
+            {team.map((member) => (
+              <div
+                key={member.id}
+                className="bg-[#FAFCFB] rounded-3xl p-7 sm:p-8 border border-[#D4ECE9] hover:border-brand-primary/50 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Top Header: Avatar, Identity & Badges */}
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#021814] to-[#00A79D] text-white flex items-center justify-center font-black text-xl shadow-sm group-hover:scale-105 transition-transform duration-200 shrink-0">
+                        <span>{member.initials || member.name.charAt(0)}</span>
+                      </div>
+                      <div>
+                        <h3 className="font-display font-bold text-xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-brand-primary font-bold mt-0.5 leading-snug font-sans">
+                          {member.position}
+                        </p>
+                      </div>
+                    </div>
 
-  <div className="flex items-center gap-2 flex-wrap">
-    <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-white text-[#0C2422] border border-[#D4ECE9] flex items-center gap-1.5 shadow-2xs">
-      <Clock className="w-3.5 h-3.5 text-[#F5B800]" />
-      <span>{member.experience || '10+ Years Experience'}</span>
-    </span>
-    <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
-      Executive
-    </span>
-  </div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-white text-[#0C2422] border border-[#D4ECE9] flex items-center gap-1.5 shadow-2xs">
+                        <Clock className="w-3.5 h-3.5 text-[#F5B800]" />
+                        <span>{member.experience || '10+ Years Experience'}</span>
+                      </span>
+                      <span className="text-[10px] font-bold font-mono uppercase px-2.5 py-1 rounded-full bg-[#E6F7F5] text-[#008C84] border border-[#BBE5E1]">
+                        Executive
+                      </span>
+                    </div>
                   </div >
 
-    {/* Verified Biography */ }
-    < p className = "text-sm text-[#4D6765] leading-relaxed font-sans" >
-      { member.bio }
+                  {/* Verified Biography */}
+                  < p className="text-sm text-[#4D6765] leading-relaxed font-sans" >
+                    {member.bio}
                   </p >
                 </div >
 
-    {/* Footer Official Communication */ }
-    < div className = "pt-5 mt-6 border-t border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-3" >
-    {
-      member.email && (
-        <a
-          href={`mailto:${member.email}`}
-          className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono"
-        >
-          <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-          <span className="break-all">{member.email}</span>
-        </a>
-      )
-    }
-  {
-    member.phone && (
-      <a
-        href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
-        className="flex items-center gap-2 text-xs text-[#0C2422] hover:text-brand-primary transition-colors font-mono font-bold shrink-0"
-      >
-        <Phone className="w-3.5 h-3.5 text-[#F5B800] shrink-0" />
-        <span>{member.phone}</span>
-      </a>
-    )
-  }
+                {/* Footer Official Communication */}
+                < div className="pt-5 mt-6 border-t border-[#D4ECE9] flex flex-col sm:flex-row sm:items-center justify-between gap-3" >
+                  {
+                    member.email && (
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="flex items-center gap-2 text-xs text-[#4D6765] hover:text-brand-primary transition-colors font-mono"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                        <span className="break-all">{member.email}</span>
+                      </a>
+                    )
+                  }
+                  {
+                    member.phone && (
+                      <a
+                        href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`}
+                        className="flex items-center gap-2 text-xs text-[#0C2422] hover:text-brand-primary transition-colors font-mono font-bold shrink-0"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#F5B800] shrink-0" />
+                        <span>{member.phone}</span>
+                      </a>
+                    )
+                  }
                 </div >
 
               </div >
             ))
-}
+            }
           </div >
 
         </div >
       </section >
 
-{/* =========================================================================
+      {/* =========================================================================
           5. PROVEN 4-STAGE EXPORT QUALITY WORKFLOW
           ========================================================================= */}
-  < section className = "py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden" >
+      < section className="py-20 lg:py-28 bg-[#F4F9F8] border-b border-[#D4ECE9] relative overflow-hidden" >
         <AboutExpertiseDecorations />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
+
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
               <FlaskConical className="w-3.5 h-3.5" />
@@ -591,70 +591,70 @@ export default function About() {
           8. CORPORATE RFQ CALL TO ACTION (Executive Direct Desk)
           ========================================================================= */}
       <section className="py-16 sm:py-20 bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white relative overflow-hidden shadow-2xl border-t border-[#00A79D]/30">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-      <div className="rounded-3xl bg-white/5 border border-white/15 p-8 sm:p-12 lg:p-16 backdrop-blur-xl relative overflow-hidden">
+          <div className="rounded-3xl bg-white/5 border border-white/15 p-8 sm:p-12 lg:p-16 backdrop-blur-xl relative overflow-hidden">
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          <div className="lg:col-span-8 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono font-bold text-[#F5B800]">
-              <span>ENTERPRISE COMMODITY EXPORT INQUIRIES</span>
+              <div className="lg:col-span-8 space-y-5">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-mono font-bold text-[#F5B800]">
+                  <span>ENTERPRISE COMMODITY EXPORT INQUIRIES</span>
+                </div>
+
+                <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
+                  Partner with India’s Premier Agricultural Exporter
+                </h2>
+
+                <p className="text-base text-emerald-100/80 max-w-2xl leading-relaxed font-sans">
+                  Submit your required specifications, packaging preferences (PP bags, Jute, Vacuum pack), destination port, and delivery schedule. Our commercial trade desk prepares binding proforma quotes within 24 hours.
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-white/70 font-sans">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                    <span>Incoterms: FOB, CIF &amp; CFR</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                    <span>Mixed Container Consolidation</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-[#00A79D]" />
+                    <span>Tamper-Proof Proforma PDF</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex flex-col gap-4">
+                <Link
+                  to="/rfq"
+                  className="w-full py-4 px-8 rounded-2xl bg-brand-gold hover:bg-amber-400 text-[#021814] font-ui font-black text-center text-sm shadow-xl transition-all duration-200 active:scale-95"
+                >
+                  Create Request for Quotation (RFQ)
+                </Link>
+
+                <a
+                  href="tel:+919023363680"
+                  className="w-full py-4 px-8 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-ui font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-4 h-4 text-[#5EEAD4]" />
+                  <span>Call J.P. Vora: +91 90233 63680</span>
+                </a>
+
+                <a
+                  href="mailto:agrodairyexportllp@gmail.com"
+                  className="w-full py-3.5 px-6 rounded-2xl bg-[#00A79D]/20 hover:bg-[#00A79D]/30 text-[#5EEAD4] border border-[#00A79D]/30 font-mono text-center text-xs transition-all duration-200 truncate"
+                >
+                  agrodairyexportllp@gmail.com
+                </a>
+              </div>
+
             </div>
 
-            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
-              Partner with India’s Premier Agricultural Exporter
-            </h2>
-
-            <p className="text-base text-emerald-100/80 max-w-2xl leading-relaxed font-sans">
-              Submit your required specifications, packaging preferences (PP bags, Jute, Vacuum pack), destination port, and delivery schedule. Our commercial trade desk prepares binding proforma quotes within 24 hours.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-white/70 font-sans">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                <span>Incoterms: FOB, CIF &amp; CFR</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                <span>Mixed Container Consolidation</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-[#00A79D]" />
-                <span>Tamper-Proof Proforma PDF</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            <Link
-              to="/rfq"
-              className="w-full py-4 px-8 rounded-2xl bg-brand-gold hover:bg-amber-400 text-[#021814] font-ui font-black text-center text-sm shadow-xl transition-all duration-200 active:scale-95"
-            >
-              Create Request for Quotation (RFQ)
-            </Link>
-
-            <a
-              href="tel:+919023363680"
-              className="w-full py-4 px-8 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-ui font-bold text-center text-sm transition-all duration-200 flex items-center justify-center gap-2"
-            >
-              <Phone className="w-4 h-4 text-[#5EEAD4]" />
-              <span>Call J.P. Vora: +91 90233 63680</span>
-            </a>
-
-            <a
-              href="mailto:agrodairyexportllp@gmail.com"
-              className="w-full py-3.5 px-6 rounded-2xl bg-[#00A79D]/20 hover:bg-[#00A79D]/30 text-[#5EEAD4] border border-[#00A79D]/30 font-mono text-center text-xs transition-all duration-200 truncate"
-            >
-              agrodairyexportllp@gmail.com
-            </a>
           </div>
 
         </div>
-
-      </div>
-
-    </div>
       </section >
 
     </div >

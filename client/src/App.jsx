@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import ScrollToTop from './components/ScrollToTop';
+import ScrollAnimations from './components/ScrollAnimations';
 
 // Pages
 import Home from './pages/Home';
@@ -31,6 +32,7 @@ import { SettingsProvider } from './context/SettingsContext';
 function Layout({ children }) {
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollAnimations />
       <Navbar />
       <main className="flex-1">
         {children}

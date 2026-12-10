@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { 
-  Send, ShieldCheck, CheckCircle2, ChevronRight, FileText, 
+import {
+  Send, ShieldCheck, CheckCircle2, ChevronRight, FileText,
   Building2, Globe2, Phone, Mail, Clock, Anchor, Package,
   ArrowRight, Sparkles, AlertCircle, MessageSquare, Truck
 } from 'lucide-react';
@@ -77,7 +77,7 @@ export default function Rfq() {
   if (submitted) {
     return (
       <div className="relative bg-[#FAFCFB] min-h-screen py-20 px-4 sm:px-6 lg:px-8">
-        <RealProductSectionFlanks leftType="shelled-peanuts" rightType="pearl-millet" opacity="opacity-20" />
+        <RealProductSectionFlanks leftType="natural-peanut-butter" rightType="turmeric-fingers" opacity="opacity-20" />
         <div className="max-w-2xl mx-auto text-center space-y-6 bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-[#D4ECE9] relative z-10">
           <div className="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
             <CheckCircle2 className="w-10 h-10" />
@@ -130,16 +130,16 @@ export default function Rfq() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="white-sesame" rightType="moong-mogar" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: RFQ DESK (Clean & Minimal Home Standard)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
-        <PageHeroDecorations 
-          topRightType="yellow-corn" 
-          bottomLeftType="shelled-peanuts"
+        <PageHeroDecorations
+          topRightType="yellow-corn"
+          bottomLeftType="onion-flakes"
           ticker="COMMERCIAL PROFORMA SERVICE ➔ FOB &amp; CIF SPOT CONTAINER RATES"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -198,7 +198,7 @@ export default function Rfq() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* =====================================================================
               LEFT COLUMN: 3-STAGE COMMERCIAL RFQ FORM
               ===================================================================== */}
@@ -530,7 +530,7 @@ export default function Rfq() {
               RIGHT COLUMN: LOGISTICS GUIDANCE & TRADE SAFEGUARDS
               ===================================================================== */}
           <div className="lg:col-span-4 space-y-6">
-            
+
             {/* Guidance Card: Container Stuffing Parameters */}
             <div className="bg-gradient-to-br from-[#021814] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 space-y-5 shadow-sm border border-[#00A79D]/30 relative overflow-hidden">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">

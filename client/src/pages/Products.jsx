@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { 
-  Search, SlidersHorizontal, ArrowRight, ShieldCheck, 
+import {
+  Search, SlidersHorizontal, ArrowRight, ShieldCheck,
   Package, ChevronRight, Layers, Sparkles, Filter
 } from 'lucide-react';
 import CommodityCard from '../components/CommodityCard';
@@ -69,15 +69,15 @@ export default function Products() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="pearl-millet" rightType="shelled-peanuts" opacity="opacity-20 lg:opacity-30" />
+      <RealProductSectionFlanks leftType="coriander-seeds" rightType="bold-peanuts" opacity="opacity-20 lg:opacity-30" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: COMMODITIES CATALOG (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="pearl-millet" 
-          bottomLeftType="shelled-peanuts"
+        <PageHeroDecorations
+          topRightType="kabuli-chickpeas"
+          bottomLeftType="fennel-seeds"
           ticker="SORTEX 99.5%+ OPTICAL CLEANED • APEDA & FSSAI CERTIFIED • DIRECT GUJARAT MANDI ORIGIN • FCL EXPORT PACKAGING"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -134,7 +134,7 @@ export default function Products() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D4ECE9] space-y-5 text-[#0C2422]">
-          
+
           {/* Top Bar: Search Input & Sort Selector */}
           <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
             {/* Search Input */}
@@ -182,11 +182,10 @@ export default function Products() {
               <button
                 type="button"
                 onClick={() => handleCategorySelect('all')}
-                className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${
-                  activeCategory === 'all'
+                className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${activeCategory === 'all'
                     ? 'bg-brand-primary text-white shadow-sm'
                     : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
-                }`}
+                  }`}
               >
                 <span>All Commodities</span>
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${activeCategory === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'}`}>
@@ -199,11 +198,10 @@ export default function Products() {
                   type="button"
                   key={cat.id}
                   onClick={() => handleCategorySelect(cat.slug)}
-                  className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${
-                    activeCategory === cat.slug
+                  className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${activeCategory === cat.slug
                       ? 'bg-brand-primary text-white shadow-sm'
                       : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
-                  }`}
+                    }`}
                 >
                   <span>{cat.name}</span>
                   {cat.products_count !== undefined && (

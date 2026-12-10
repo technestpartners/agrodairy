@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { 
-  Layers, ChevronRight, Calculator, Scale, AlertCircle, 
+import {
+  Layers, ChevronRight, Calculator, Scale, AlertCircle,
   CheckCircle2, ArrowRight, Anchor, Package, Sparkles, ShieldCheck
 } from 'lucide-react';
 import { toolsService } from '../services/api';
@@ -48,15 +48,15 @@ export default function ContainerCalculator() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="shelled-peanuts" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="fennel-seeds" rightType="kabuli-chickpeas" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: CONTAINER LOAD CALCULATOR (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="shelled-peanuts" 
-          bottomLeftType="yellow-corn"
+        <PageHeroDecorations
+          topRightType="java-peanuts"
+          bottomLeftType="soybean-meal"
           ticker="20FT & 40FT OCEAN STUFFING • SOLAS VGM CERTIFICATION • NET PAYLOAD TOLERANCES • MUNDRA & HAZIRA DISPATCH"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -114,7 +114,7 @@ export default function ContainerCalculator() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Form Parameters */}
           <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#D4ECE9] shadow-xl space-y-6 text-[#0C2422]">
             <div className="border-b border-slate-100 pb-3">

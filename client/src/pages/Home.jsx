@@ -264,7 +264,8 @@ function StatCard({ stat, running, index }) {
   const Icon = stat.icon;
   return (
     <div
-      className={`group relative overflow-hidden rounded-2xl bg-white/[0.06] hover:bg-white/[0.10] border border-white/10 ${stat.borderHover} p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] flex flex-col justify-between`}
+      style={{ transitionDelay: `${index * 90}ms` }}
+      className={`group relative overflow-hidden rounded-2xl bg-white/[0.06] hover:bg-white/[0.10] border border-white/10 ${stat.borderHover} p-5 sm:p-6 backdrop-blur-md transition-all duration-700 hover:-translate-y-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] flex flex-col justify-between ${running ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
     >
       {/* Top glowing accent gradient line */}
       <div className={`absolute top-0 inset-x-6 h-[2px] bg-gradient-to-r from-transparent via-current to-transparent ${stat.accentText} opacity-40 group-hover:opacity-100 transition-opacity duration-300`} />
@@ -316,21 +317,20 @@ function FaqItem({ faq, isOpen, onToggle }) {
         type="button"
         aria-expanded={isOpen}
         onClick={onToggle}
-        className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-display font-semibold text-sm text-brand-text hover:text-brand-primary transition-colors"
+        className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-display font-semibold text-sm text-brand-text hover:text-brand-primary transition-colors cursor-pointer"
       >
         <span>{faq.q}</span>
-        <span className="w-7 h-7 rounded-full bg-brand-accent border border-brand-border flex items-center justify-center shrink-0 text-brand-primary">
-          {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        <span className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${isOpen ? 'bg-brand-primary border-brand-primary text-white rotate-180' : 'bg-brand-accent border-brand-border text-brand-primary'}`}>
+          <ChevronDown className="w-3.5 h-3.5" />
         </span>
       </button>
-      {isOpen && (
-        <div
-          role="region"
-          className="px-6 pb-5 text-sm text-brand-muted leading-relaxed border-t border-brand-border font-sans"
-        >
-          {faq.a}
+      <div role="region" aria-hidden={!isOpen} className="faq-accordion-body">
+        <div className="faq-accordion-inner">
+          <div className="px-6 pb-5 pt-3 text-sm text-brand-muted leading-relaxed border-t border-brand-border font-sans">
+            {faq.a}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -535,11 +535,14 @@ export default function Home() {
   });
 
   // Intersection refs
-  const [statsRef, statsVisible] = useIntersection(0.2);
+  const [statsRef, statsVisible] = useIntersection(0.15);
   const [aboutRef, aboutVisible] = useIntersection(0.1);
+  const [productsRef, productsVisible] = useIntersection(0.08);
   const [whyRef, whyVisible] = useIntersection(0.1);
   const [processRef, processVisible] = useIntersection(0.1);
+  const [rfqRef, rfqVisible] = useIntersection(0.1);
   const [certsRef, certsVisible] = useIntersection(0.1);
+  const [ctaRef, ctaVisible] = useIntersection(0.1);
 
   const filteredProducts = activeCategory === 'all'
     ? products.slice(0, 8)
@@ -555,8 +558,8 @@ export default function Home() {
         <HeroBgDecorations />
 
         {/* Subtle decorative botanical blurs */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-accent/40 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+        <div className="animate-float-orb absolute top-0 right-0 w-[500px] h-[500px] bg-brand-accent/40 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+        <div className="animate-float-orb absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: '3s' }} aria-hidden="true" />
 
         <div className="section-container relative py-2 sm:py-4">
           <div className="max-w-4xl space-y-6">
@@ -686,904 +689,923 @@ export default function Home() {
                 {settings.about_paragraph1 || 'Agro Dairy Export LLP is an origin-direct exporter of Sortex-cleaned Peanuts, Grains, Pulses, and Pure Dairy Ghee from Gujarat, India. By uniting farmer aggregations across fertile crop belts with direct ocean gateway access across All India ports, we provide global importers with guaranteed specifications, verified phytosanitary clearance, and uninterrupted supply.'}
               </p>
 
-{/* 4 Feature Cards Matrix */ }
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-  {[
-    {
-      Icon: BadgeCheck,
-      title: 'Origin-Direct Procurement',
-      desc: 'Direct farm gate aggregations across Saurashtra crop belts.'
-    },
-    {
-      Icon: FlaskConical,
-      title: 'Sortex Optical Cleaning',
-      desc: 'Bichromatic optical sorting with 99.5% minimum purity.'
-    },
-    {
-      Icon: Ship,
-      title: 'Multi-Port Logistics',
-      desc: 'Dedicated container slots across All India export ports.'
-    },
-    {
-      Icon: FileCheck2,
-      title: 'Institutional Compliance',
-      desc: 'APEDA, FSSAI & third-party laboratory SGS/COA certificates.'
-    },
-  ].map(({ Icon, title, desc }, i) => (
-    <div key={i} className="p-4 rounded-2xl bg-white border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md transition-all group">
-      <div className="flex items-center gap-3 mb-1.5">
-        <div className="w-8 h-8 rounded-lg bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
-          <Icon className="w-4 h-4" />
-        </div>
-        <h3 className="font-ui font-bold text-sm text-[#0C2422] leading-snug">{title}</h3>
-      </div>
-      <p className="text-xs text-[#4D6765] leading-relaxed pl-11">{desc}</p>
-    </div>
-  ))}
-</div>
+              {/* 4 Feature Cards Matrix */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                {[
+                  {
+                    Icon: BadgeCheck,
+                    title: 'Origin-Direct Procurement',
+                    desc: 'Direct farm gate aggregations across Saurashtra crop belts.'
+                  },
+                  {
+                    Icon: FlaskConical,
+                    title: 'Sortex Optical Cleaning',
+                    desc: 'Bichromatic optical sorting with 99.5% minimum purity.'
+                  },
+                  {
+                    Icon: Ship,
+                    title: 'Multi-Port Logistics',
+                    desc: 'Dedicated container slots across All India export ports.'
+                  },
+                  {
+                    Icon: FileCheck2,
+                    title: 'Institutional Compliance',
+                    desc: 'APEDA, FSSAI & third-party laboratory SGS/COA certificates.'
+                  },
+                ].map(({ Icon, title, desc }, i) => (
+                  <div key={i} className="p-4 rounded-2xl bg-white border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md transition-all group">
+                    <div className="flex items-center gap-3 mb-1.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="font-ui font-bold text-sm text-[#0C2422] leading-snug">{title}</h3>
+                    </div>
+                    <p className="text-xs text-[#4D6765] leading-relaxed pl-11">{desc}</p>
+                  </div>
+                ))}
+              </div>
 
-{/* CTAs and Direct Link */ }
-<div className="pt-2 flex flex-wrap items-center gap-4">
-  <Link
-    to="/company/about"
-    id="about-know-more-btn"
-    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-sm shadow-md shadow-brand-primary/20 transition-all group"
-  >
-    <span>Know More About Us</span>
-    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-  </Link>
+              {/* CTAs and Direct Link */}
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/company/about"
+                  id="about-know-more-btn"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-sm shadow-md shadow-brand-primary/20 transition-all group"
+                >
+                  <span>Know More About Us</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
 
-  <a
-    href="#rfq-section"
-    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#E6F7F5] text-[#0C2422] font-ui font-bold text-sm border border-[#D4ECE9] shadow-sm transition-all"
-  >
-    <span>Inquire Container Load</span>
-  </a>
-</div>
+                <a
+                  href="#rfq-section"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#E6F7F5] text-[#0C2422] font-ui font-bold text-sm border border-[#D4ECE9] shadow-sm transition-all"
+                >
+                  <span>Inquire Container Load</span>
+                </a>
+              </div>
             </div >
           </div >
         </div >
       </section >
 
-{/* ═══════════════════════════════════════
+      {/* ═══════════════════════════════════════
           SECTION 3: EXPORT COMMODITIES CATALOG (Origin-Direct Specifications)
           ═══════════════════════════════════════ */}
-  < section id = "products" className = "relative py-20 lg:py-24 bg-white overflow-hidden" >
-    {/* Unique Catalog Background: Diagonal Yellow Corn & Kabuli Chickpeas with Quality Tags */ }
-    < CatalogBgDecorations />
+      < section id="products" ref={productsRef} className="relative py-20 lg:py-24 bg-white overflow-hidden" >
+        {/* Unique Catalog Background: Diagonal Yellow Corn & Kabuli Chickpeas with Quality Tags */}
+        < CatalogBgDecorations />
 
-    <div className="section-container relative z-10">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-            <span>EXPORT READY INVENTORY • FCL &amp; CONSOLIDATED SHIPMENTS</span>
-          </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight">
-            Export Commodities Catalog
-          </h2>
-          <p className="text-sm text-[#4D6765] mt-2 max-w-xl font-sans">
-            Premium Indian agricultural commodities directly aggregated from Gujarat farms, optical Sortex processed, and lab tested for international port dispatch.
-          </p>
-        </div>
-        <Link to="/products" id="catalog-view-all-btn" className="text-brand-primary hover:text-brand-deep font-display font-bold text-sm flex items-center gap-1.5 shrink-0 px-4 py-2 rounded-full border border-brand-primary/30 hover:bg-[#E6F7F5] transition-all">
-          <span>View All Specifications</span> <ChevronRight className="w-4 h-4" />
-        </Link>
-      </div>
-
-      {/* Category filter pills */}
-      <div className="flex items-center justify-between gap-4 mb-8">
-        <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-2" role="tablist" aria-label="Product categories">
-          <button
-            role="tab"
-            id="cat-all"
-            aria-selected={activeCategory === 'all'}
-            onClick={() => setActiveCategory('all')}
-            className={`px-6 py-2.5 rounded-full text-xs font-ui font-bold transition-all duration-200 shrink-0 ${activeCategory === 'all' ? 'bg-brand-primary text-white shadow-md' : 'bg-[#F4F9F8] text-[#4D6765] border border-brand-border hover:bg-brand-accent hover:text-brand-text'}`}
-          >
-            All Products
-          </button>
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              role="tab"
-              id={`cat-${cat.slug}`}
-              aria-selected={activeCategory === cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
-              className={`px-6 py-2.5 rounded-full text-xs font-ui font-bold transition-all duration-200 shrink-0 ${activeCategory === cat.slug ? 'bg-brand-primary text-white shadow-md' : 'bg-[#F4F9F8] text-[#4D6765] border border-brand-border hover:bg-brand-accent hover:text-brand-text'}`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Carousel navigation arrows */}
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => {
-              const container = document.getElementById('products-grid-container');
-              if (container) container.scrollBy({ left: -300, behavior: 'smooth' });
-            }}
-            className="w-9 h-9 rounded-full border border-brand-border flex items-center justify-center text-brand-text hover:bg-brand-accent transition"
-            aria-label="Previous products"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => {
-              const container = document.getElementById('products-grid-container');
-              if (container) container.scrollBy({ left: 300, behavior: 'smooth' });
-            }}
-            className="w-9 h-9 rounded-full bg-brand-primary text-white flex items-center justify-center hover:bg-brand-primary-dark transition shadow-sm"
-            aria-label="Next products"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Products grid */}
-      {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="bg-brand-cream rounded-2xl h-80 animate-pulse border border-brand-border" />
-          ))}
-        </div>
-      ) : filteredProducts.length === 0 ? (
-        <div className="text-center py-16 text-brand-muted">
-          <Package className="w-10 h-10 mx-auto mb-3 opacity-30" />
-          <p className="font-ui font-semibold">No products in this category yet.</p>
-          <button onClick={() => setActiveCategory('all')} className="mt-3 text-sm text-brand-primary hover:underline">Show all products</button>
-        </div>
-      ) : (
-        <div id="products-grid-container" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProducts.map(product => (
-            <CommodityCard key={product.id} product={product} />
-          ))}
-        </div>
-      )}
-    </div>
-      </section >
-
-{/* ═══════════════════════════════════════
-          SECTION 4: OUR EXPORT RECORD IN NUMBERS (Unique Global Trade Showcase)
-          ═══════════════════════════════════════ */}
-{
-  (settings.hero_show_stats !== '0' && settings.hero_show_stats !== 0 && settings.hero_show_stats !== false) && (
-    <section
-      ref={statsRef}
-      className="relative py-16 sm:py-20 lg:py-24 text-white overflow-hidden border-y border-[#00A79D]/30 bg-gradient-to-br from-[#021814] via-[#052b23] to-[#011410]"
-    >
-      {/* Subtle geometric dot grid pattern */}
-      <div
-        className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:28px_28px] opacity-15 pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Ambient atmospheric radial glow orbs */}
-      <div
-        className="absolute -top-32 -left-32 w-96 h-96 bg-[#00A79D]/20 rounded-full blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#F5B800]/12 rounded-full blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="section-container relative z-10">
-        {/* Section Header: Pill Badge + Gradient Heading + Subtitle */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-mono uppercase tracking-wider text-emerald-300 shadow-sm mb-3.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Certified Agro &amp; Dairy Exporter • Verified Performance</span>
-          </div>
-
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-[#5EEAD4] tracking-tight">
-            Our Export Record in Numbers
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-emerald-100/75 max-w-2xl mx-auto font-sans leading-relaxed">
-            A transparent decade of origin-direct farmgate sourcing, precision sortex processing, and prompt containerized shipping across the globe.
-          </p>
-        </div>
-
-        {/* 5 Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
-          {[
-            {
-              ...STATS[0],
-              value: settings.hero_stat_1_val ? parseInt(settings.hero_stat_1_val, 10) || STATS[0].value : STATS[0].value,
-              label: settings.hero_stat_1_lbl || STATS[0].label,
-            },
-            {
-              ...STATS[1],
-              value: settings.hero_stat_2_val ? parseInt(settings.hero_stat_2_val, 10) || STATS[1].value : STATS[1].value,
-              label: settings.hero_stat_2_lbl || STATS[1].label,
-            },
-            {
-              ...STATS[2],
-              value: 150,
-              label: 'Institutional Buyers',
-            },
-            {
-              ...STATS[3],
-              value: settings.hero_stat_3_val ? parseInt(settings.hero_stat_3_val, 10) || STATS[3].value : STATS[3].value,
-              label: settings.hero_stat_3_lbl || STATS[3].label,
-            },
-            {
-              ...STATS[4],
-              value: settings.hero_stat_4_val ? parseInt(settings.hero_stat_4_val, 10) || STATS[4].value : STATS[4].value,
-              label: settings.hero_stat_4_lbl || STATS[4].label,
-            },
-          ].map((stat, i) => (
-            <StatCard key={i} stat={stat} index={i} running={statsVisible} />
-          ))}
-        </div>
-
-        {/* Direct Port Logistics & Pre-Shipment Inspection Strip */}
-        <div className="mt-10 pt-7 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/70">
-          <div className="flex items-center gap-2.5">
-            <Ship className="w-4 h-4 text-brand-gold shrink-0" />
-            <span className="font-semibold text-white">Direct Sea Freight Gateways:</span>
-            <span className="text-emerald-100/80">Mundra Port (INMUN1) • Kandla Port (INIXY1) • Hazira Port (INHZA1)</span>
-          </div>
-          <div className="flex items-center gap-4 text-[11px] font-mono text-emerald-300">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> 100% Pre-Shipment Inspection
-            </span>
-            <span className="hidden sm:inline-block text-white/30">•</span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> APEDA &amp; FSSAI Licensed
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-{/* ═══════════════════════════════════════
-          SECTION 5: GLOBAL QUALITY. INDIAN ROOTS. (WHY CHOOSE US)
-          ═══════════════════════════════════════ */}
-<section id="why-us" ref={whyRef} className="relative py-20 lg:py-24 bg-[#F4F9F8] border-y border-[#D4ECE9] overflow-hidden">
-  {/* Unique Why Choose Us Background: Golden Cow Ghee Aura & Green Moong Cluster */}
-  <WhyUsBgDecorations />
-
-  <div className="section-container relative z-10">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      {/* Left 4 Cards (7 cols) */}
-      <div className={`lg:col-span-7 space-y-6 transition-all duration-700 ${whyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-            <span>PROVEN EXPORT FOUNDATION • INSTITUTIONAL RELIABILITY</span>
-          </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] text-[#0C2422] leading-tight tracking-tight">
-            Global Quality Standards.<br />
-            Deep Indian Agricultural Roots.
-          </h2>
-          <p className="text-sm sm:text-base text-[#4D6765] mt-2 max-w-xl font-sans">
-            We unite grassroots farmer aggregations with industrial-grade Sortex optical cleaning, accredited testing, and seamless ocean container dispatch.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          {[
-            {
-              icon: Leaf,
-              tag: '100% Origin Traceable',
-              title: 'Direct Farm Sourcing',
-              desc: 'Direct harvest procurement across verified Gujarat farm clusters with zero middlemen adulteration.',
-            },
-            {
-              icon: FlaskConical,
-              tag: '< 1% Aflatoxin Strict',
-              title: 'Dual Sortex Cleaning',
-              desc: 'Optical color sorting, double gravity separation, and accredited SGS pre-shipment COA.',
-            },
-            {
-              icon: Ship,
-              tag: '3 Western Gateways',
-              title: 'Ocean Freight Execution',
-              desc: 'Fast containerized dispatch via Mundra, Kandla, and Hazira ports with competitive transit times.',
-            },
-            {
-              icon: HeartHandshake,
-              tag: '< 2h Response SLA',
-              title: 'Dedicated Trade Desk',
-              desc: 'Direct WhatsApp and phone assistance with experienced export officers for transparent cargo milestones.',
-            },
-          ].map(({ icon: Icon, tag, title, desc }, i) => (
-            <div key={i} className="p-5 bg-white rounded-2xl border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md transition-all group">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="w-9 h-9 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
-                  <Icon className="w-4 h-4" />
-                </div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E6F7F5] text-brand-primary border border-[#BBE5E1]">
-                  {tag}
-                </span>
-              </div>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mb-1.5">{title}</h3>
-              <p className="text-xs text-[#4D6765] leading-relaxed font-sans">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Right Image with Verified Sourcing Badges (5 cols) */}
-      <div className={`lg:col-span-5 relative transition-all duration-700 delay-150 ${whyVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-        <div className="rounded-3xl overflow-hidden shadow-xl border border-brand-border bg-white group">
-          <img
-            src="/images/farm-sourcing.jpg"
-            alt="Indian farmer holding pure harvest grains"
-            className="w-full h-[420px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
-            loading="lazy"
-          />
-        </div>
-
-        {/* Floating Top Badge */}
-        <div className="absolute top-5 left-5 bg-white/95 backdrop-blur-md rounded-full px-4 py-1.5 shadow-md border border-[#D4ECE9] flex items-center gap-2 text-xs font-mono font-bold text-[#0C2422]">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>ORIGIN HARVEST GUARANTEE</span>
-        </div>
-
-        {/* Floating Bottom Trust Badge */}
-        <div className="absolute bottom-6 left-6 right-6 bg-[#0C2422]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-white/15 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-brand-primary/20 text-brand-gold flex items-center justify-center shrink-0 border border-brand-primary/30">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-white leading-tight">APEDA &amp; FSSAI Licensed Origin Supply</div>
-            <div className="text-[11px] text-white/70 mt-0.5">100% compliant export documentation &amp; phytosanitary release</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* ═══════════════════════════════════════
-          SECTION 6: OUR EXPORT PROCESS (Minimalist Editorial Architecture)
-          ═══════════════════════════════════════ */}
-<section id="process" ref={processRef} className="py-20 lg:py-28 bg-white border-y border-brand-border overflow-hidden">
-  <div className="section-container">
-    {/* Minimalist Editorial Header */}
-    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16 border-b border-[#D4ECE9]">
-      <div className="max-w-2xl">
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-primary block mb-3">
-          — EXPORT METHODOLOGY
-        </span>
-        <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight leading-[1.12]">
-          From Indian Soil to Your Destination Port
-        </h2>
-      </div>
-      <div className="max-w-md">
-        <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
-          A transparent, four-stage export framework engineered for optical purity, compliant phytosanitary documentation, and reliable ocean transit.
-        </p>
-        <div className="flex items-center gap-2 mt-3 text-xs font-mono text-brand-primary font-semibold">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Standardized 9-Day Dispatch Workflow</span>
-        </div>
-      </div>
-    </div>
-
-    {/* 4 Open Architectural Columns (No boxy cards) */}
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#D4ECE9] border-b border-[#D4ECE9]">
-      {PROCESS_STEPS.map((step, i) => {
-        const Icon = step.icon;
-        return (
-          <div
-            key={i}
-            className={`group relative py-10 lg:py-14 ${i === 0 ? 'lg:pl-0 lg:pr-8' : i === 3 ? 'lg:pl-8 lg:pr-0' : 'lg:px-8'} transition-all duration-300 flex flex-col justify-between hover:bg-[#F4F9F8]/40`}
-          >
+        <div className="section-container relative z-10">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              {/* Top Header: Ghost Number + Timeline SLA */}
-              <div className="flex items-baseline justify-between mb-6">
-                <span className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-brand-primary/20 group-hover:text-brand-primary transition-colors duration-500 tracking-tighter select-none leading-none">
-                  {step.num}
-                </span>
-                <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E6F7F5] text-brand-primary font-bold border border-[#BBE5E1]">
-                  {step.timeline}
-                </span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                <span>EXPORT READY INVENTORY • FCL &amp; CONSOLIDATED SHIPMENTS</span>
               </div>
-
-              {/* Interactive Animated Hover Line */}
-              <div className="w-full h-[2px] bg-slate-100 rounded-full mb-6 overflow-hidden">
-                <div className="w-0 group-hover:w-full h-full bg-brand-primary transition-all duration-500 rounded-full" />
-              </div>
-
-              {/* Stage Eyebrow & Title */}
-              <span className="text-[11px] font-mono uppercase tracking-widest text-brand-primary/80 font-bold block mb-1.5">
-                Stage {step.num} • {step.stage}
-              </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug mb-2.5">
-                {step.title}
-              </h3>
-
-              {/* Location / Hub */}
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0C2422]/70 mb-3.5">
-                <Icon className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-                <span>{step.location}</span>
-              </div>
-
-              {/* Clean Narrative */}
-              <p className="text-xs sm:text-sm text-[#4D6765] leading-relaxed font-sans">
-                {step.desc}
+              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight">
+                Export Commodities Catalog
+              </h2>
+              <p className="text-sm text-[#4D6765] mt-2 max-w-xl font-sans">
+                Premium Indian agricultural commodities directly aggregated from Gujarat farms, optical Sortex processed, and lab tested for international port dispatch.
               </p>
             </div>
-
-            {/* Bottom Minimal Tag */}
-            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-[#334E4C]">
-              <span className="text-brand-primary font-semibold">{step.tag}</span>
-              <span className="text-slate-300 group-hover:text-brand-primary group-hover:translate-x-1 transition-all">→</span>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-
-    {/* Minimalist Visual Logistics Stream Bar */}
-    <div className="mt-12 sm:mt-16">
-      <div className="bg-[#F4F9F8] rounded-2xl p-6 sm:p-8 border border-[#D4ECE9] flex flex-col lg:flex-row items-center justify-between gap-6">
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-[#0C2422]">
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            Origin: Gujarat &amp; Saurashtra Mandis
-          </span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand-primary" />
-            Processing: Optical Sortex Clean
-          </span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
-            Packaging: PP Bags, Jute &amp; Tins
-          </span>
-          <span className="text-slate-300 hidden sm:inline">•</span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-500" />
-            Gateways: Mundra, Kandla &amp; Hazira
-          </span>
-        </div>
-
-        <a
-          href="#rfq-section"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-xs shadow-md shadow-brand-primary/20 transition-all shrink-0 group"
-        >
-          <span>Request Shipment Schedule</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* ═══════════════════════════════════════
-          SECTION 7: SHIPPING & REQUEST A QUOTE (Side-by-side Port & RFQ)
-          ═══════════════════════════════════════ */}
-<section id="rfq-section" className="relative py-20 lg:py-24 bg-[#F4F9F8] overflow-hidden border-b border-[#D4ECE9]">
-  {/* Unique RFQ & Shipping Background: Ocean Route Trajectory & Kabuli Chickpeas */}
-  <RfqBgDecorations />
-
-  <div className="section-container relative z-10">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-      {/* Left: Shipping from Gujarat Ports (5 cols) */}
-      <div className="lg:col-span-5 relative rounded-3xl overflow-hidden shadow-xl min-h-[480px] flex flex-col justify-between p-7 sm:p-8 text-white group">
-        <img
-          src="/images/port-aerial.jpg"
-          alt="Gujarat port container terminal at sunset"
-          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0C2422]/95 via-[#0C2422]/50 to-transparent" />
-
-        {/* Floating Top Port Badge */}
-        <div className="relative z-10 self-start bg-white/95 backdrop-blur-md text-[#0C2422] rounded-full px-4 py-1.5 shadow-md border border-[#D4ECE9] flex items-center gap-2 text-xs font-mono font-bold">
-          <Anchor className="w-3.5 h-3.5 text-brand-primary" />
-          <span>DIRECT WEST COAST OCEAN GATEWAYS</span>
-        </div>
-
-        {/* Bottom Information Card */}
-        <div className="relative z-10 bg-[#0C2422]/95 backdrop-blur-md rounded-2xl p-6 border border-brand-primary/30 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Mundra • Kandla • Hazira</span>
-          </div>
-          <h3 className="font-display font-bold text-xl sm:text-2xl text-white leading-tight">
-            Shipping From Gujarat's Maritime Ports to Your Destination
-          </h3>
-          <p className="text-white/80 text-xs sm:text-sm leading-relaxed font-sans">
-            Fast containerized loading with weekly direct feeder lines connecting Mundra and Kandla to Jebel Ali, Rotterdam, Mersin, Haiphong, and beyond.
-          </p>
-          <div className="pt-1">
-            <Link
-              to="/logistics"
-              className="inline-flex items-center gap-2 text-xs font-ui font-bold text-brand-gold hover:text-white transition-colors"
-            >
-              <span>Explore Ocean Logistics Capabilities</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+            <Link to="/products" id="catalog-view-all-btn" className="text-brand-primary hover:text-brand-deep font-display font-bold text-sm flex items-center gap-1.5 shrink-0 px-4 py-2 rounded-full border border-brand-primary/30 hover:bg-[#E6F7F5] transition-all">
+              <span>View All Specifications</span> <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
-      </div>
 
-      {/* Right: Request a Quote / Export Inquiry Form (7 cols) */}
-      <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-[#D4ECE9] shadow-sm flex flex-col justify-between">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-            <span>RAPID EXPORT DESK • QUOTES WITHIN 2 HOURS</span>
-          </div>
-          <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0C2422] tracking-tight mb-2">
-            Talk to Our Export Desk Before You Order
-          </h3>
-          <p className="text-xs sm:text-sm text-[#4D6765] mb-5 font-sans">
-            Receive origin spot pricing, container load formulation, and current ocean freight estimates.
-          </p>
-
-          {/* 4 Checkmark Points */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 text-xs text-[#4D6765] font-sans">
-            {[
-              'Spot pricing & crop arrival availability',
-              'Customized multi-wall PP/Jute packaging',
-              'Full Phytosanitary & SGS COA support',
-              'FOB & CIF freight rate negotiation',
-            ].map((pt, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-brand-primary shrink-0" />
-                <span>{pt}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Quote Form */}
-        <QuoteForm />
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* ═══════════════════════════════════════
-          SECTION 8: VERIFY AGRO DAIRY EXPORT LLP (Verified Trust & Compliance Suite)
-          ═══════════════════════════════════════ */}
-<section ref={certsRef} className="py-16 sm:py-20 bg-white border-b border-[#D4ECE9] relative overflow-hidden">
-  {/* Unique Certifications Background: Government Security Guilloche Seal & Harvest Pulses */}
-  <CertificationsBgDecorations />
-
-  <div className="section-container relative z-10">
-    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-          <ShieldCheck className="w-3.5 h-3.5 text-brand-primary" />
-          <span>GOVERNMENT ACCREDITED EXPORTER • ZERO RISK COMPLIANCE</span>
-        </div>
-        <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight">
-          Verify Agro Dairy Export LLP
-        </h2>
-        <p className="text-xs sm:text-sm text-[#4D6765] mt-2 font-sans max-w-xl">
-          Independently verifiable statutory export licenses, registration certificates, and food safety accreditations issued by Government of India authorities.
-        </p>
-      </div>
-      <Link
-        to="/certifications"
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0C2422] hover:bg-brand-primary text-white font-ui font-bold text-xs shadow-md transition-all shrink-0 group"
-      >
-        <span>View All Inspection Certificates</span>
-        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-      </Link>
-    </div>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {[
-        {
-          title: 'IEC License',
-          authority: 'DGFT, Ministry of Commerce',
-          code: settings.company_iec || '0817029381',
-          badge: 'Verified Exporter',
-        },
-        {
-          title: 'APEDA Registration',
-          authority: 'Agri & Processed Food Authority',
-          code: settings.company_apeda || 'APEDA/RCMC/2026/0892',
-          badge: 'Active RCMC',
-        },
-        {
-          title: 'GSTIN Registered',
-          authority: 'CBIC, Govt. of India',
-          code: settings.company_gstin || '24AAHFA3928L1Z9',
-          badge: 'State Certified',
-        },
-        {
-          title: 'FSSAI Central License',
-          authority: 'Food Safety Authority of India',
-          code: settings.company_fssai || '10722026000148',
-          badge: 'Food Safety Grade',
-        },
-      ].map((cert, i) => (
-        <div
-          key={i}
-          className="bg-[#F4F9F8] rounded-2xl p-5 border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md hover:-translate-y-1 transition-all group flex flex-col justify-between"
-        >
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-xl bg-white text-brand-primary flex items-center justify-center border border-[#D4ECE9] shadow-xs group-hover:bg-brand-primary group-hover:text-white transition-colors">
-                <ShieldCheck className="w-5 h-5 text-brand-primary group-hover:text-white" />
-              </div>
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {cert.badge}
-              </span>
+          {/* Category filter pills */}
+          <div className="flex items-center justify-between gap-4 mb-8">
+            <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-2" role="tablist" aria-label="Product categories">
+              <button
+                role="tab"
+                id="cat-all"
+                aria-selected={activeCategory === 'all'}
+                onClick={() => setActiveCategory('all')}
+                className={`px-6 py-2.5 rounded-full text-xs font-ui font-bold transition-all duration-200 shrink-0 ${activeCategory === 'all' ? 'bg-brand-primary text-white shadow-md' : 'bg-[#F4F9F8] text-[#4D6765] border border-brand-border hover:bg-brand-accent hover:text-brand-text'}`}
+              >
+                All Products
+              </button>
+              {categories.map(cat => (
+                <button
+                  key={cat.id}
+                  role="tab"
+                  id={`cat-${cat.slug}`}
+                  aria-selected={activeCategory === cat.slug}
+                  onClick={() => setActiveCategory(cat.slug)}
+                  className={`px-6 py-2.5 rounded-full text-xs font-ui font-bold transition-all duration-200 shrink-0 ${activeCategory === cat.slug ? 'bg-brand-primary text-white shadow-md' : 'bg-[#F4F9F8] text-[#4D6765] border border-brand-border hover:bg-brand-accent hover:text-brand-text'}`}
+                >
+                  {cat.name}
+                </button>
+              ))}
             </div>
 
-            <h3 className="font-display font-bold text-base text-[#0C2422] mb-1">{cert.title}</h3>
-            <p className="text-[11px] text-[#4D6765] font-sans mb-3">{cert.authority}</p>
-          </div>
-
-          <div className="pt-2 border-t border-[#D4ECE9]/60">
-            <div className="text-[10px] uppercase font-mono text-[#4D6765] mb-0.5">Registration Code</div>
-            <div className="font-mono font-bold text-xs text-[#0C2422] tracking-wider select-all">{cert.code}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-{/* ═══════════════════════════════════════
-          SECTION 9: FREQUENTLY ASKED QUESTIONS (FAQ & Trade Advisory Hub)
-          ═══════════════════════════════════════ */}
-<section id="faq" className="py-20 lg:py-24 bg-[#F4F9F8] relative overflow-hidden">
-  {/* Unique FAQ Background: Amber Ghee & Shelled Peanuts Vignette */}
-  <FaqBgDecorations />
-
-  <div className="section-container relative z-10">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      {/* Left Column: Section Intro + Sticky Direct Trade Desk (5 cols) */}
-      <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
-            <span>TRANSPARENT EXPORT ANSWERS</span>
-          </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight leading-tight">
-            Frequently Asked Questions (FAQ)
-          </h2>
-          <p className="text-sm text-[#4D6765] mt-2.5 font-sans leading-relaxed">
-            Clear answers to key questions about our origin aggregation, minimum orders, Incoterms, and dispatch workflows.
-          </p>
-        </div>
-
-        {/* Direct Partner Advisory Box */}
-        <div className="p-6 sm:p-7 rounded-3xl bg-[#0C2422] text-white shadow-xl border border-white/10 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>DIRECT TRADE DESK</span>
-            </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-brand-gold border border-white/10">
-              6h Quote SLA
-            </span>
-          </div>
-
-          <h4 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
-            Have a Custom Commodity Spec or Mixed Container Requirement?
-          </h4>
-          <p className="text-white/75 text-xs sm:text-[13px] leading-relaxed font-sans">
-            Speak directly with Managing Partner J.P. Vora for customized grain count formulas, FOB/CIF port slots, and private labeling.
-          </p>
-
-          <div className="grid grid-cols-3 gap-2 pt-1">
-            <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
-              <div className="text-[11px] font-mono font-bold text-white">20ft / 40ft</div>
-              <div className="text-[10px] text-emerald-200/70">FCL Loads</div>
-            </div>
-            <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
-              <div className="text-[11px] font-mono font-bold text-white">FOB • CIF</div>
-              <div className="text-[10px] text-emerald-200/70">Incoterms</div>
-            </div>
-            <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
-              <div className="text-[11px] font-mono font-bold text-white">OEM</div>
-              <div className="text-[10px] text-emerald-200/70">Private Label</div>
+            {/* Carousel navigation arrows */}
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => {
+                  const container = document.getElementById('products-grid-container');
+                  if (container) container.scrollBy({ left: -300, behavior: 'smooth' });
+                }}
+                className="w-9 h-9 rounded-full border border-brand-border flex items-center justify-center text-brand-text hover:bg-brand-accent transition"
+                aria-label="Previous products"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => {
+                  const container = document.getElementById('products-grid-container');
+                  if (container) container.scrollBy({ left: 300, behavior: 'smooth' });
+                }}
+                className="w-9 h-9 rounded-full bg-brand-primary text-white flex items-center justify-center hover:bg-brand-primary-dark transition shadow-sm"
+                aria-label="Next products"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
 
-          <div className="pt-1 space-y-2.5">
-            <a
-              href="https://wa.me/919023363680?text=Hello%20Agro%20Dairy%20Export%2C%20I%20have%20an%20export%20commodity%20inquiry."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-ui font-bold text-xs shadow-md transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Export Partner (+91 90233 63680)</span>
-            </a>
-            <Link
-              to="/rfq"
-              className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-ui font-semibold text-xs border border-white/15 transition-colors"
-            >
-              <span>Request Formal Proforma Quote</span>
-              <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Right FAQ Accordion (7 cols) */}
-      <div className="lg:col-span-7">
-        <div className="space-y-3.5" role="list">
-          {faqs.map((faq, i) => (
-            <FaqItem
-              key={faq.id || i}
-              faq={faq}
-              isOpen={openFaq === i}
-              onToggle={() => setOpenFaq(openFaq === i ? null : i)}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* ═══════════════════════════════════════
-          SECTION 10: PRE-FOOTER CALL TO ACTION (Split Modern Trade Showcase)
-          ═══════════════════════════════════════ */}
-<section className="py-20 lg:py-24 bg-[#F4F9F8] relative overflow-hidden border-t border-[#D4ECE9]">
-  {/* Subtle ambient light blurs */}
-  <div className="absolute top-0 right-0 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-  <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-
-  <div className="section-container relative z-10">
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-
-      {/* Left Column: Heading, Assurances, CTAs (7 cols) */}
-      <div className="lg:col-span-7 space-y-6">
-        {/* Eyebrow Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-sm">
-          <Leaf className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-          <span>DIRECT GUJARAT ORIGIN • GLOBAL PORT SHIPMENTS</span>
-        </div>
-
-        {/* Main Headline */}
-        <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-[#0C2422] tracking-tight leading-[1.15]">
-          Ready to Source Premium Indian Agricultural &amp; Dairy Commodities?
-        </h2>
-
-        {/* Subtitle */}
-        <p className="text-sm sm:text-base text-[#4D6765] leading-relaxed font-sans max-w-xl">
-          Partner with Agro Dairy Export LLP for origin-direct Bold Peanuts, precision-sorted Grains, Pulses, and Pure Dairy Ghee. Get verified export specifications, customized packaging, and competitive container FOB/CIF quotes.
-        </p>
-
-        {/* 4 Trade Highlights Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          {[
-            { title: '10,000+ MT Export Capacity', desc: 'Annual multi-commodity volume' },
-            { title: 'APEDA & FSSAI Certified', desc: 'Accredited lab quality testing' },
-            { title: 'All India Port Direct Loading', desc: 'Fast customs & port dispatch' },
-            { title: 'Mixed Containers Supported', desc: 'Peanuts, ghee & grains in 1 FCL' },
-          ].map(({ title, desc }, i) => (
-            <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-white border border-[#D4ECE9] shadow-sm">
-              <CheckCircle2 className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs font-bold text-[#0C2422]">{title}</div>
-                <div className="text-[11px] text-[#4D6765]">{desc}</div>
-              </div>
+          {/* Products grid */}
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[...Array(8)].map((_, i) => (
+                <div key={i} className="bg-brand-cream rounded-2xl h-80 animate-pulse border border-brand-border" />
+              ))}
             </div>
-          ))}
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-4 pt-4">
-          <a
-            href="#rfq-section"
-            id="cta-get-quote-btn"
-            className="px-8 py-4 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-sm shadow-md shadow-brand-primary/25 hover:shadow-lg transition-all flex items-center gap-2 group"
-          >
-            <span>Request Container Quote (RFQ)</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
-            href="https://wa.me/919023363680?text=Hello%20Agro%20Dairy%20Export%20LLP,%20I%20am%20interested%20in%20importing%20agricultural%20commodities."
-            target="_blank"
-            rel="noopener noreferrer"
-            id="cta-whatsapp-btn"
-            className="px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1fb857] text-white font-ui font-bold text-sm shadow-md shadow-[#25D366]/20 transition-all flex items-center gap-2"
-          >
-            <MessageCircle className="w-4 h-4 fill-current" />
-            <span>Chat on WhatsApp (+91 90233 63680)</span>
-          </a>
-        </div>
-      </div>
-
-      {/* Right Column: Visual Export Desk Card (5 cols) */}
-      <div className="lg:col-span-5">
-        <div className="bg-white rounded-3xl overflow-hidden border border-[#D4ECE9] shadow-xl p-2.5">
-          {/* Visual Header Image */}
-          <div className="relative rounded-2xl overflow-hidden h-48 sm:h-52">
-            <img
-              src="/images/port-aerial.jpg"
-              alt="Gujarat port container terminal at Mundra and Hazira"
-              className="w-full h-full object-cover"
-              loading="lazy"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/images/cargo-ship.jpg';
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C2422]/90 via-[#0C2422]/40 to-transparent" />
-            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-bold">
-                <Ship className="w-3.5 h-3.5 text-brand-gold" />
-                <span>Direct Sea Gateways</span>
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-primary text-white font-bold">
-                INMUN1 • INIXY1 • INHZA1
-              </span>
+          ) : filteredProducts.length === 0 ? (
+            <div className="text-center py-16 text-brand-muted">
+              <Package className="w-10 h-10 mx-auto mb-3 opacity-30" />
+              <p className="font-ui font-semibold">No products in this category yet.</p>
+              <button onClick={() => setActiveCategory('all')} className="mt-3 text-sm text-brand-primary hover:underline">Show all products</button>
             </div>
-          </div>
-
-          {/* Desk Details */}
-          <div className="p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#D4ECE9]">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-wider text-brand-primary font-bold">
-                  Corporate Export Desk
+          ) : (
+            <div id="products-grid-container" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {filteredProducts.map((product, i) => (
+                <div
+                  key={product.id}
+                  style={{ transitionDelay: `${i * 55}ms` }}
+                  className={`transition-all duration-700 ${productsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+                >
+                  <CommodityCard product={product} />
                 </div>
-                <div className="text-base font-display font-bold text-[#0C2422]">
-                  J.P. Vora (Managing Partner)
+              ))}
+            </div>
+          )}
+        </div>
+      </section >
+
+      {/* ═══════════════════════════════════════
+          SECTION 4: OUR EXPORT RECORD IN NUMBERS (Unique Global Trade Showcase)
+          ═══════════════════════════════════════ */}
+      {
+        (settings.hero_show_stats !== '0' && settings.hero_show_stats !== 0 && settings.hero_show_stats !== false) && (
+          <section
+            ref={statsRef}
+            className="relative py-16 sm:py-20 lg:py-24 text-white overflow-hidden border-y border-[#00A79D]/30 bg-gradient-to-br from-[#021814] via-[#052b23] to-[#011410]"
+          >
+            {/* Subtle geometric dot grid pattern */}
+            <div
+              className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:28px_28px] opacity-15 pointer-events-none"
+              aria-hidden="true"
+            />
+
+            {/* Ambient atmospheric radial glow orbs */}
+            <div
+              className="animate-float-orb absolute -top-32 -left-32 w-96 h-96 bg-[#00A79D]/20 rounded-full blur-3xl pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className="animate-float-orb absolute -bottom-32 -right-32 w-96 h-96 bg-[#F5B800]/12 rounded-full blur-3xl pointer-events-none"
+              style={{ animationDelay: '4s' }}
+              aria-hidden="true"
+            />
+
+            <div className="section-container relative z-10">
+              {/* Section Header: Pill Badge + Gradient Heading + Subtitle */}
+              <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs font-mono uppercase tracking-wider text-emerald-300 shadow-sm mb-3.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Certified Agro &amp; Dairy Exporter • Verified Performance</span>
+                </div>
+
+                <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-[#5EEAD4] tracking-tight">
+                  Our Export Record in Numbers
+                </h2>
+
+                <p className="mt-3 text-sm sm:text-base text-emerald-100/75 max-w-2xl mx-auto font-sans leading-relaxed">
+                  A transparent decade of origin-direct farmgate sourcing, precision sortex processing, and prompt containerized shipping across the globe.
+                </p>
+              </div>
+
+              {/* 5 Stats Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+                {[
+                  {
+                    ...STATS[0],
+                    value: settings.hero_stat_1_val ? parseInt(settings.hero_stat_1_val, 10) || STATS[0].value : STATS[0].value,
+                    label: settings.hero_stat_1_lbl || STATS[0].label,
+                  },
+                  {
+                    ...STATS[1],
+                    value: settings.hero_stat_2_val ? parseInt(settings.hero_stat_2_val, 10) || STATS[1].value : STATS[1].value,
+                    label: settings.hero_stat_2_lbl || STATS[1].label,
+                  },
+                  {
+                    ...STATS[2],
+                    value: 150,
+                    label: 'Institutional Buyers',
+                  },
+                  {
+                    ...STATS[3],
+                    value: settings.hero_stat_3_val ? parseInt(settings.hero_stat_3_val, 10) || STATS[3].value : STATS[3].value,
+                    label: settings.hero_stat_3_lbl || STATS[3].label,
+                  },
+                  {
+                    ...STATS[4],
+                    value: settings.hero_stat_4_val ? parseInt(settings.hero_stat_4_val, 10) || STATS[4].value : STATS[4].value,
+                    label: settings.hero_stat_4_lbl || STATS[4].label,
+                  },
+                ].map((stat, i) => (
+                  <StatCard key={i} stat={stat} index={i} running={statsVisible} />
+                ))}
+              </div>
+
+              {/* Direct Port Logistics & Pre-Shipment Inspection Strip */}
+              <div className="mt-10 pt-7 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-white/70">
+                <div className="flex items-center gap-2.5">
+                  <Ship className="w-4 h-4 text-brand-gold shrink-0" />
+                  <span className="font-semibold text-white">Direct Sea Freight Gateways:</span>
+                  <span className="text-emerald-100/80">Mundra Port (INMUN1) • Kandla Port (INIXY1) • Hazira Port (INHZA1)</span>
+                </div>
+                <div className="flex items-center gap-4 text-[11px] font-mono text-emerald-300">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> 100% Pre-Shipment Inspection
+                  </span>
+                  <span className="hidden sm:inline-block text-white/30">•</span>
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> APEDA &amp; FSSAI Licensed
+                  </span>
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-full bg-[#E6F7F5] text-brand-primary flex items-center justify-center">
-                <Phone className="w-4 h-4" />
+            </div>
+          </section>
+        )
+      }
+
+      {/* ═══════════════════════════════════════
+          SECTION 5: GLOBAL QUALITY. INDIAN ROOTS. (WHY CHOOSE US)
+          ═══════════════════════════════════════ */}
+      <section id="why-us" ref={whyRef} className="relative py-20 lg:py-24 bg-[#F4F9F8] border-y border-[#D4ECE9] overflow-hidden">
+        {/* Unique Why Choose Us Background: Golden Cow Ghee Aura & Green Moong Cluster */}
+        <WhyUsBgDecorations />
+
+        <div className="section-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left 4 Cards (7 cols) */}
+            <div className={`lg:col-span-7 space-y-6 transition-all duration-700 ${whyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  <span>PROVEN EXPORT FOUNDATION • INSTITUTIONAL RELIABILITY</span>
+                </div>
+                <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] text-[#0C2422] leading-tight tracking-tight">
+                  Global Quality Standards.<br />
+                  Deep Indian Agricultural Roots.
+                </h2>
+                <p className="text-sm sm:text-base text-[#4D6765] mt-2 max-w-xl font-sans">
+                  We unite grassroots farmer aggregations with industrial-grade Sortex optical cleaning, accredited testing, and seamless ocean container dispatch.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                {[
+                  {
+                    icon: Leaf,
+                    tag: '100% Origin Traceable',
+                    title: 'Direct Farm Sourcing',
+                    desc: 'Direct harvest procurement across verified Gujarat farm clusters with zero middlemen adulteration.',
+                  },
+                  {
+                    icon: FlaskConical,
+                    tag: '< 1% Aflatoxin Strict',
+                    title: 'Dual Sortex Cleaning',
+                    desc: 'Optical color sorting, double gravity separation, and accredited SGS pre-shipment COA.',
+                  },
+                  {
+                    icon: Ship,
+                    tag: '3 Western Gateways',
+                    title: 'Ocean Freight Execution',
+                    desc: 'Fast containerized dispatch via Mundra, Kandla, and Hazira ports with competitive transit times.',
+                  },
+                  {
+                    icon: HeartHandshake,
+                    tag: '< 2h Response SLA',
+                    title: 'Dedicated Trade Desk',
+                    desc: 'Direct WhatsApp and phone assistance with experienced export officers for transparent cargo milestones.',
+                  },
+                ].map(({ icon: Icon, tag, title, desc }, i) => (
+                  <div
+                    key={i}
+                    style={{ transitionDelay: `${i * 90}ms` }}
+                    className={`p-5 bg-white rounded-2xl border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-500 group ${whyVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E6F7F5] text-brand-primary border border-[#BBE5E1]">
+                        {tag}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-base text-[#0C2422] mb-1.5">{title}</h3>
+                    <p className="text-xs text-[#4D6765] leading-relaxed font-sans">{desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-[#4D6765]">
-              <div className="flex items-center justify-between">
-                <span className="text-[#0C2422]/70">Average RFQ Response:</span>
-                <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  &lt; 2 Hours
+            {/* Right Image with Verified Sourcing Badges (5 cols) */}
+            <div className={`lg:col-span-5 relative transition-all duration-700 delay-150 ${whyVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+              <div className="rounded-3xl overflow-hidden shadow-xl border border-brand-border bg-white group">
+                <img
+                  src="/images/farm-sourcing.jpg"
+                  alt="Indian farmer holding pure harvest grains"
+                  className="w-full h-[420px] lg:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Floating Top Badge */}
+              <div className="absolute top-5 left-5 bg-white/95 backdrop-blur-md rounded-full px-4 py-1.5 shadow-md border border-[#D4ECE9] flex items-center gap-2 text-xs font-mono font-bold text-[#0C2422]">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>ORIGIN HARVEST GUARANTEE</span>
+              </div>
+
+              {/* Floating Bottom Trust Badge */}
+              <div className="absolute bottom-6 left-6 right-6 bg-[#0C2422]/95 backdrop-blur-md text-white rounded-2xl p-4 shadow-xl border border-white/15 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-brand-primary/20 text-brand-gold flex items-center justify-center shrink-0 border border-brand-primary/30">
+                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white leading-tight">APEDA &amp; FSSAI Licensed Origin Supply</div>
+                  <div className="text-[11px] text-white/70 mt-0.5">100% compliant export documentation &amp; phytosanitary release</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          SECTION 6: OUR EXPORT PROCESS (Minimalist Editorial Architecture)
+          ═══════════════════════════════════════ */}
+      <section id="process" ref={processRef} className="py-20 lg:py-28 bg-white border-y border-brand-border overflow-hidden">
+        <div className="section-container">
+          {/* Minimalist Editorial Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 sm:pb-16 border-b border-[#D4ECE9]">
+            <div className="max-w-2xl">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-brand-primary block mb-3">
+                — EXPORT METHODOLOGY
+              </span>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0C2422] tracking-tight leading-[1.12]">
+                From Indian Soil to Your Destination Port
+              </h2>
+            </div>
+            <div className="max-w-md">
+              <p className="text-sm text-[#4D6765] leading-relaxed font-sans">
+                A transparent, four-stage export framework engineered for optical purity, compliant phytosanitary documentation, and reliable ocean transit.
+              </p>
+              <div className="flex items-center gap-2 mt-3 text-xs font-mono text-brand-primary font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Standardized 9-Day Dispatch Workflow</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Open Architectural Columns (No boxy cards) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#D4ECE9] border-b border-[#D4ECE9]">
+            {PROCESS_STEPS.map((step, i) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={i}
+                  style={{ transitionDelay: `${i * 110}ms` }}
+                  className={`group relative py-10 lg:py-14 ${i === 0 ? 'lg:pl-0 lg:pr-8' : i === 3 ? 'lg:pl-8 lg:pr-0' : 'lg:px-8'} transition-all duration-700 flex flex-col justify-between hover:bg-[#F4F9F8]/40 ${processVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+                >
+                  <div>
+                    {/* Top Header: Ghost Number + Timeline SLA */}
+                    <div className="flex items-baseline justify-between mb-6">
+                      <span className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-brand-primary/20 group-hover:text-brand-primary transition-colors duration-500 tracking-tighter select-none leading-none">
+                        {step.num}
+                      </span>
+                      <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#E6F7F5] text-brand-primary font-bold border border-[#BBE5E1]">
+                        {step.timeline}
+                      </span>
+                    </div>
+
+                    {/* Scroll-Drawn Gradient Progress Line */}
+                    <div className="w-full h-[2px] bg-slate-100 rounded-full mb-6 overflow-hidden">
+                      <div
+                        style={{ transitionDelay: `${i * 160 + 150}ms` }}
+                        className={`h-full bg-gradient-to-r from-[#00A79D] to-[#F5B800] transition-all duration-700 ease-out rounded-full ${
+                          processVisible ? 'w-full' : 'w-0'
+                        }`}
+                      />
+                    </div>
+
+                    {/* Stage Eyebrow & Title */}
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-brand-primary/80 font-bold block mb-1.5">
+                      Stage {step.num} • {step.stage}
+                    </span>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0C2422] group-hover:text-brand-primary transition-colors leading-snug mb-2.5">
+                      {step.title}
+                    </h3>
+
+                    {/* Location / Hub */}
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0C2422]/70 mb-3.5">
+                      <Icon className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                      <span>{step.location}</span>
+                    </div>
+
+                    {/* Clean Narrative */}
+                    <p className="text-xs sm:text-sm text-[#4D6765] leading-relaxed font-sans">
+                      {step.desc}
+                    </p>
+                  </div>
+
+                  {/* Bottom Minimal Tag */}
+                  <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-[#334E4C]">
+                    <span className="text-brand-primary font-semibold">{step.tag}</span>
+                    <span className="text-slate-300 group-hover:text-brand-primary group-hover:translate-x-1 transition-all">→</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Minimalist Visual Logistics Stream Bar */}
+          <div className="mt-12 sm:mt-16">
+            <div className="bg-[#F4F9F8] rounded-2xl p-6 sm:p-8 border border-[#D4ECE9] flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-[#0C2422]">
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  Origin: Gujarat &amp; Saurashtra Mandis
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-brand-primary" />
+                  Processing: Optical Sortex Clean
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  Packaging: PP Bags, Jute &amp; Tins
+                </span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-cyan-500" />
+                  Gateways: Mundra, Kandla &amp; Hazira
                 </span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#0C2422]/70">Direct Telephone:</span>
-                <a href="tel:+919023363680" className="font-mono font-bold text-[#0C2422] hover:text-brand-primary">
-                  +91 90233 63680
-                </a>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#0C2422]/70">Commercial Desk Email:</span>
-                <a href="mailto:agrodairyexportllp@gmail.com" className="font-mono font-semibold text-brand-primary hover:underline">
-                  agrodairyexportllp@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[#0C2422]/70">Registered Office:</span>
-                <span className="font-semibold text-[#0C2422]">Surat, Gujarat, India</span>
-              </div>
-            </div>
 
-            {/* 1-Click Fast Inquire Strip */}
-            <div className="pt-3 border-t border-[#D4ECE9]">
               <a
                 href="#rfq-section"
-                className="w-full py-3 rounded-xl bg-[#F4F9F8] hover:bg-[#E6F7F5] border border-[#D4ECE9] text-brand-primary font-ui font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-xs shadow-md shadow-brand-primary/20 transition-all shrink-0 group"
               >
-                <span>Inquire About Current Lot Availability</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Request Shipment Schedule</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-    </div>
-  </div>
-</section>
+      {/* ═══════════════════════════════════════
+          SECTION 7: SHIPPING & REQUEST A QUOTE (Side-by-side Port & RFQ)
+          ═══════════════════════════════════════ */}
+      <section id="rfq-section" ref={rfqRef} className="relative py-20 lg:py-24 bg-[#F4F9F8] overflow-hidden border-b border-[#D4ECE9]">
+        {/* Unique RFQ & Shipping Background: Ocean Route Trajectory & Kabuli Chickpeas */}
+        <RfqBgDecorations />
+
+        <div className="section-container relative z-10">
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch transition-all duration-700 ${rfqVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+            {/* Left: Shipping from Gujarat Ports (5 cols) */}
+            <div className="lg:col-span-5 relative rounded-3xl overflow-hidden shadow-xl min-h-[480px] flex flex-col justify-between p-7 sm:p-8 text-white group">
+              <img
+                src="/images/port-aerial.jpg"
+                alt="Gujarat port container terminal at sunset"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C2422]/95 via-[#0C2422]/50 to-transparent" />
+
+              {/* Floating Top Port Badge */}
+              <div className="relative z-10 self-start bg-white/95 backdrop-blur-md text-[#0C2422] rounded-full px-4 py-1.5 shadow-md border border-[#D4ECE9] flex items-center gap-2 text-xs font-mono font-bold">
+                <Anchor className="w-3.5 h-3.5 text-brand-primary" />
+                <span>DIRECT WEST COAST OCEAN GATEWAYS</span>
+              </div>
+
+              {/* Bottom Information Card */}
+              <div className="relative z-10 bg-[#0C2422]/95 backdrop-blur-md rounded-2xl p-6 border border-brand-primary/30 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Mundra • Kandla • Hazira</span>
+                </div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-white leading-tight">
+                  Shipping From Gujarat's Maritime Ports to Your Destination
+                </h3>
+                <p className="text-white/80 text-xs sm:text-sm leading-relaxed font-sans">
+                  Fast containerized loading with weekly direct feeder lines connecting Mundra and Kandla to Jebel Ali, Rotterdam, Mersin, Haiphong, and beyond.
+                </p>
+                <div className="pt-1">
+                  <Link
+                    to="/logistics"
+                    className="inline-flex items-center gap-2 text-xs font-ui font-bold text-brand-gold hover:text-white transition-colors"
+                  >
+                    <span>Explore Ocean Logistics Capabilities</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Request a Quote / Export Inquiry Form (7 cols) */}
+            <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-10 border border-[#D4ECE9] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  <span>RAPID EXPORT DESK • QUOTES WITHIN 2 HOURS</span>
+                </div>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0C2422] tracking-tight mb-2">
+                  Talk to Our Export Desk Before You Order
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4D6765] mb-5 font-sans">
+                  Receive origin spot pricing, container load formulation, and current ocean freight estimates.
+                </p>
+
+                {/* 4 Checkmark Points */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 text-xs text-[#4D6765] font-sans">
+                  {[
+                    'Spot pricing & crop arrival availability',
+                    'Customized multi-wall PP/Jute packaging',
+                    'Full Phytosanitary & SGS COA support',
+                    'FOB & CIF freight rate negotiation',
+                  ].map((pt, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-primary shrink-0" />
+                      <span>{pt}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Quote Form */}
+              <QuoteForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          SECTION 8: VERIFY AGRO DAIRY EXPORT LLP (Verified Trust & Compliance Suite)
+          ═══════════════════════════════════════ */}
+      <section ref={certsRef} className="py-16 sm:py-20 bg-white border-b border-[#D4ECE9] relative overflow-hidden">
+        {/* Unique Certifications Background: Government Security Guilloche Seal & Harvest Pulses */}
+        <CertificationsBgDecorations />
+
+        <div className="section-container relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                <ShieldCheck className="w-3.5 h-3.5 text-brand-primary" />
+                <span>GOVERNMENT ACCREDITED EXPORTER • ZERO RISK COMPLIANCE</span>
+              </div>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight">
+                Verify Agro Dairy Export LLP
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4D6765] mt-2 font-sans max-w-xl">
+                Independently verifiable statutory export licenses, registration certificates, and food safety accreditations issued by Government of India authorities.
+              </p>
+            </div>
+            <Link
+              to="/certifications"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0C2422] hover:bg-brand-primary text-white font-ui font-bold text-xs shadow-md transition-all shrink-0 group"
+            >
+              <span>View All Inspection Certificates</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                title: 'IEC License',
+                authority: 'DGFT, Ministry of Commerce',
+                code: settings.company_iec || '0817029381',
+                badge: 'Verified Exporter',
+              },
+              {
+                title: 'APEDA Registration',
+                authority: 'Agri & Processed Food Authority',
+                code: settings.company_apeda || 'APEDA/RCMC/2026/0892',
+                badge: 'Active RCMC',
+              },
+              {
+                title: 'GSTIN Registered',
+                authority: 'CBIC, Govt. of India',
+                code: settings.company_gstin || '24AAHFA3928L1Z9',
+                badge: 'State Certified',
+              },
+              {
+                title: 'FSSAI Central License',
+                authority: 'Food Safety Authority of India',
+                code: settings.company_fssai || '10722026000148',
+                badge: 'Food Safety Grade',
+              },
+            ].map((cert, i) => (
+              <div
+                key={i}
+                style={{ transitionDelay: `${i * 85}ms` }}
+                className={`bg-[#F4F9F8] rounded-2xl p-5 border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-700 group flex flex-col justify-between ${certsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-white text-brand-primary flex items-center justify-center border border-[#D4ECE9] shadow-xs group-hover:bg-brand-primary group-hover:text-white transition-colors">
+                      <ShieldCheck className="w-5 h-5 text-brand-primary group-hover:text-white" />
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      {cert.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display font-bold text-base text-[#0C2422] mb-1">{cert.title}</h3>
+                  <p className="text-[11px] text-[#4D6765] font-sans mb-3">{cert.authority}</p>
+                </div>
+
+                <div className="pt-2 border-t border-[#D4ECE9]/60">
+                  <div className="text-[10px] uppercase font-mono text-[#4D6765] mb-0.5">Registration Code</div>
+                  <div className="font-mono font-bold text-xs text-[#0C2422] tracking-wider select-all">{cert.code}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          SECTION 9: FREQUENTLY ASKED QUESTIONS (FAQ & Trade Advisory Hub)
+          ═══════════════════════════════════════ */}
+      <section id="faq" className="py-20 lg:py-24 bg-[#F4F9F8] relative overflow-hidden">
+        {/* Unique FAQ Background: Amber Ghee & Shelled Peanuts Vignette */}
+        <FaqBgDecorations />
+
+        <div className="section-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Column: Section Intro + Sticky Direct Trade Desk (5 cols) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 reveal-left">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-mono font-bold shadow-sm mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  <span>TRANSPARENT EXPORT ANSWERS</span>
+                </div>
+                <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#0C2422] tracking-tight leading-tight">
+                  Frequently Asked Questions (FAQ)
+                </h2>
+                <p className="text-sm text-[#4D6765] mt-2.5 font-sans leading-relaxed">
+                  Clear answers to key questions about our origin aggregation, minimum orders, Incoterms, and dispatch workflows.
+                </p>
+              </div>
+
+              {/* Direct Partner Advisory Box */}
+              <div className="p-6 sm:p-7 rounded-3xl bg-[#0C2422] text-white shadow-xl border border-white/10 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>DIRECT TRADE DESK</span>
+                  </div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/10 text-brand-gold border border-white/10">
+                    6h Quote SLA
+                  </span>
+                </div>
+
+                <h4 className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
+                  Have a Custom Commodity Spec or Mixed Container Requirement?
+                </h4>
+                <p className="text-white/75 text-xs sm:text-[13px] leading-relaxed font-sans">
+                  Speak directly with Managing Partner J.P. Vora for customized grain count formulas, FOB/CIF port slots, and private labeling.
+                </p>
+
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">20ft / 40ft</div>
+                    <div className="text-[10px] text-emerald-200/70">FCL Loads</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">FOB • CIF</div>
+                    <div className="text-[10px] text-emerald-200/70">Incoterms</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 border border-white/10 px-2.5 py-2 text-center">
+                    <div className="text-[11px] font-mono font-bold text-white">OEM</div>
+                    <div className="text-[10px] text-emerald-200/70">Private Label</div>
+                  </div>
+                </div>
+
+                <div className="pt-1 space-y-2.5">
+                  <a
+                    href="https://wa.me/919023363680?text=Hello%20Agro%20Dairy%20Export%2C%20I%20have%20an%20export%20commodity%20inquiry."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-ui font-bold text-xs shadow-md transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp Export Partner (+91 90233 63680)</span>
+                  </a>
+                  <Link
+                    to="/rfq"
+                    className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-ui font-semibold text-xs border border-white/15 transition-colors"
+                  >
+                    <span>Request Formal Proforma Quote</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-brand-gold" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right FAQ Accordion (7 cols) */}
+            <div className="lg:col-span-7">
+              <div className="space-y-3.5" role="list">
+                {faqs.map((faq, i) => (
+                  <div key={faq.id || i} className={`reveal delay-${(i % 4) + 1}`}>
+                    <FaqItem
+                      faq={faq}
+                      isOpen={openFaq === i}
+                      onToggle={() => setOpenFaq(openFaq === i ? null : i)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          SECTION 10: PRE-FOOTER CALL TO ACTION (Split Modern Trade Showcase)
+          ═══════════════════════════════════════ */}
+      <section ref={ctaRef} className="py-20 lg:py-24 bg-[#F4F9F8] relative overflow-hidden border-t border-[#D4ECE9]">
+        {/* Subtle ambient light blurs */}
+        <div className="animate-float-orb absolute top-0 right-0 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+        <div className="animate-float-orb absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none" style={{ animationDelay: '3s' }} aria-hidden="true" />
+
+        <div className="section-container relative z-10">
+          <div className={`grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center transition-all duration-700 ${ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+
+            {/* Left Column: Heading, Assurances, CTAs (7 cols) */}
+            <div className="lg:col-span-7 space-y-6">
+              {/* Eyebrow Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-sm">
+                <Leaf className="w-3.5 h-3.5 text-brand-primary shrink-0" />
+                <span>DIRECT GUJARAT ORIGIN • GLOBAL PORT SHIPMENTS</span>
+              </div>
+
+              {/* Main Headline */}
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-[#0C2422] tracking-tight leading-[1.15]">
+                Ready to Source Premium Indian Agricultural &amp; Dairy Commodities?
+              </h2>
+
+              {/* Subtitle */}
+              <p className="text-sm sm:text-base text-[#4D6765] leading-relaxed font-sans max-w-xl">
+                Partner with Agro Dairy Export LLP for origin-direct Bold Peanuts, precision-sorted Grains, Pulses, and Pure Dairy Ghee. Get verified export specifications, customized packaging, and competitive container FOB/CIF quotes.
+              </p>
+
+              {/* 4 Trade Highlights Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {[
+                  { title: '10,000+ MT Export Capacity', desc: 'Annual multi-commodity volume' },
+                  { title: 'APEDA & FSSAI Certified', desc: 'Accredited lab quality testing' },
+                  { title: 'All India Port Direct Loading', desc: 'Fast customs & port dispatch' },
+                  { title: 'Mixed Containers Supported', desc: 'Peanuts, ghee & grains in 1 FCL' },
+                ].map(({ title, desc }, i) => (
+                  <div key={i} className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-white border border-[#D4ECE9] shadow-sm">
+                    <CheckCircle2 className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-xs font-bold text-[#0C2422]">{title}</div>
+                      <div className="text-[11px] text-[#4D6765]">{desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <a
+                  href="#rfq-section"
+                  id="cta-get-quote-btn"
+                  className="px-8 py-4 rounded-full bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-sm shadow-md shadow-brand-primary/25 hover:shadow-lg transition-all flex items-center gap-2 group"
+                >
+                  <span>Request Container Quote (RFQ)</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href="https://wa.me/919023363680?text=Hello%20Agro%20Dairy%20Export%20LLP,%20I%20am%20interested%20in%20importing%20agricultural%20commodities."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="cta-whatsapp-btn"
+                  className="px-7 py-4 rounded-full bg-[#25D366] hover:bg-[#1fb857] text-white font-ui font-bold text-sm shadow-md shadow-[#25D366]/20 transition-all flex items-center gap-2"
+                >
+                  <MessageCircle className="w-4 h-4 fill-current" />
+                  <span>Chat on WhatsApp (+91 90233 63680)</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column: Visual Export Desk Card (5 cols) */}
+            <div className="lg:col-span-5">
+              <div className="bg-white rounded-3xl overflow-hidden border border-[#D4ECE9] shadow-xl p-2.5">
+                {/* Visual Header Image */}
+                <div className="relative rounded-2xl overflow-hidden h-48 sm:h-52">
+                  <img
+                    src="/images/port-aerial.jpg"
+                    alt="Gujarat port container terminal at Mundra and Hazira"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/images/cargo-ship.jpg';
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C2422]/90 via-[#0C2422]/40 to-transparent" />
+                  <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold">
+                      <Ship className="w-3.5 h-3.5 text-brand-gold" />
+                      <span>Direct Sea Gateways</span>
+                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-brand-primary text-white font-bold">
+                      INMUN1 • INIXY1 • INHZA1
+                    </span>
+                  </div>
+                </div>
+
+                {/* Desk Details */}
+                <div className="p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#D4ECE9]">
+                    <div>
+                      <div className="text-xs font-mono uppercase tracking-wider text-brand-primary font-bold">
+                        Corporate Export Desk
+                      </div>
+                      <div className="text-base font-display font-bold text-[#0C2422]">
+                        J.P. Vora (Managing Partner)
+                      </div>
+                    </div>
+                    <div className="w-9 h-9 rounded-full bg-[#E6F7F5] text-brand-primary flex items-center justify-center">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 text-xs text-[#4D6765]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#0C2422]/70">Average RFQ Response:</span>
+                      <span className="font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        &lt; 2 Hours
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#0C2422]/70">Direct Telephone:</span>
+                      <a href="tel:+919023363680" className="font-mono font-bold text-[#0C2422] hover:text-brand-primary">
+                        +91 90233 63680
+                      </a>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#0C2422]/70">Commercial Desk Email:</span>
+                      <a href="mailto:agrodairyexportllp@gmail.com" className="font-mono font-semibold text-brand-primary hover:underline">
+                        agrodairyexportllp@gmail.com
+                      </a>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#0C2422]/70">Registered Office:</span>
+                      <span className="font-semibold text-[#0C2422]">Surat, Gujarat, India</span>
+                    </div>
+                  </div>
+
+                  {/* 1-Click Fast Inquire Strip */}
+                  <div className="pt-3 border-t border-[#D4ECE9]">
+                    <a
+                      href="#rfq-section"
+                      className="w-full py-3 rounded-xl bg-[#F4F9F8] hover:bg-[#E6F7F5] border border-[#D4ECE9] text-brand-primary font-ui font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <span>Inquire About Current Lot Availability</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
     </div >
   );
 }

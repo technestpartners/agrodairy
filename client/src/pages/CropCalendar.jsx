@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Calendar, ChevronRight, MapPin, Clock, ArrowRight, 
+import {
+  Calendar, ChevronRight, MapPin, Clock, ArrowRight,
   Sparkles, ShieldCheck, CheckCircle2, Sprout, SunMedium
 } from 'lucide-react';
 import { toolsService } from '../services/api';
@@ -24,15 +24,15 @@ export default function CropCalendar() {
 
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="pearl-millet" rightType="green-moong" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="sorghum-jowar" rightType="turmeric-fingers" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: CROP HARVEST CALENDAR (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="pearl-millet" 
-          bottomLeftType="green-moong"
+        <PageHeroDecorations
+          topRightType="pearl-millet"
+          bottomLeftType="moong-mogar"
           ticker="SEASONAL PROCUREMENT • KHARIF & RABI CYCLES • DIRECT GUJARAT MANDI ARRIVALS • NEW-CROP FORWARD BOOKING"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -90,7 +90,7 @@ export default function CropCalendar() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D4ECE9] shadow-xl space-y-8 text-[#0C2422]">
-          
+
           {/* Legend Ticker */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100 text-xs font-mono">
             <div className="flex flex-wrap items-center gap-6">
@@ -122,7 +122,7 @@ export default function CropCalendar() {
           ) : (
             <div className="space-y-6">
               {crops.map((crop, idx) => (
-                <div 
+                <div
                   key={crop.id || idx}
                   className="bg-[#F8FAF9] rounded-3xl p-6 border border-[#D4ECE9] hover:bg-white hover:shadow-md transition-all duration-300 space-y-4"
                 >

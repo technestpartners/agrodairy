@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, CheckCircle2, Search, AlertCircle, ChevronRight, 
+import {
+  ShieldCheck, CheckCircle2, Search, AlertCircle, ChevronRight,
   Award, FileText, Calendar, ExternalLink, Sparkles, Check,
   Microscope, ArrowRight, ShieldAlert, BadgeCheck
 } from 'lucide-react';
@@ -47,16 +47,16 @@ export default function Certifications() {
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
       {/* Real photographic background flanks */}
-      <RealProductSectionFlanks leftType="green-moong" rightType="yellow-corn" opacity="opacity-20 lg:opacity-30" />
+      <RealProductSectionFlanks leftType="blanched-peanuts" rightType="sorghum-jowar" opacity="opacity-20 lg:opacity-30" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: QUALITY & CERTIFICATIONS (Clean & Minimal Home Standard)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
-        <PageHeroDecorations 
-          topRightType="green-moong" 
-          bottomLeftType="yellow-corn"
+        <PageHeroDecorations
+          topRightType="cow-ghee"
+          bottomLeftType="green-moong-beans"
           ticker="GOVT. OF INDIA RECOGNIZED ➔ FSSAI CENTRAL ➔ APEDA ➔ ISO 22000"
           coordinates={{ lat: 'N 21.17° SURAT', lng: 'E 72.83°' }}
         />
@@ -227,8 +227,8 @@ export default function Certifications() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {certifications.map(cert => (
-            <div 
-              key={cert.id} 
+            <div
+              key={cert.id}
               className="bg-white rounded-3xl p-6 sm:p-7 border border-[#D4ECE9] shadow-sm hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>

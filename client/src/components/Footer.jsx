@@ -47,7 +47,7 @@ export default function Footer() {
           SECTION A: UNIQUELY SHAPED FLOATING TRADE CAPSULE
           ═══════════════════════════════════════ */}
       <div className="section-container relative z-20 -mb-24 sm:-mb-28 lg:-mb-32 px-4 sm:px-6">
-        <div className="relative rounded-3xl sm:rounded-[3.5rem] overflow-hidden bg-gradient-to-br from-[#062B24] via-[#0B3A32] to-[#041D18] p-5 sm:p-10 lg:p-16 text-white shadow-[0_24px_64px_rgba(0,35,30,0.35)] border border-[#00A79D]/35">
+        <div className="reveal-scale relative rounded-3xl sm:rounded-[3.5rem] overflow-hidden bg-gradient-to-br from-[#062B24] via-[#0B3A32] to-[#041D18] p-5 sm:p-10 lg:p-16 text-white shadow-[0_24px_64px_rgba(0,35,30,0.35)] border border-[#00A79D]/35">
           {/* Subtle geometric dot grid pattern */}
           <div
             className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"
@@ -135,9 +135,10 @@ export default function Footer() {
           SECTION B: UNIQUELY ARCHED LUXURY FOOTER
           ═══════════════════════════════════════ */}
       <div className="relative bg-gradient-to-b from-[#021814] via-[#041F1A] to-[#010D0B] text-slate-300 pt-36 sm:pt-42 lg:pt-48 pb-12 overflow-hidden rounded-t-[3.5rem] sm:rounded-t-[5rem] lg:rounded-t-[6.5rem] border-t border-[#00A79D]/30 shadow-[0_-25px_60px_rgba(0,0,0,0.35)]">
-        {/* Giant Architectural Watermark Typography */}
+        {/* Giant Architectural Watermark Typography (Scroll-Scrubbed Drift) */}
         <div
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 font-display font-black text-[5rem] sm:text-[9rem] lg:text-[13rem] text-white/[0.025] tracking-tighter whitespace-nowrap select-none pointer-events-none"
+          data-scroll-scrub="watermark"
+          className="scroll-watermark-drift absolute bottom-16 left-1/2 font-display font-black text-[5rem] sm:text-[9rem] lg:text-[13rem] text-white/[0.025] tracking-tighter whitespace-nowrap select-none pointer-events-none"
           aria-hidden="true"
         >
           AGRO DAIRY EXPORT
@@ -148,7 +149,7 @@ export default function Footer() {
 
         <div className="section-container relative z-10">
           {/* Top Brand Identity & WhatsApp Callout Banner */}
-          <div className="pb-12 mb-12 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="reveal pb-12 mb-12 border-b border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             {/* Logo and Brand Statement */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               <Link to="/" onClick={scrollToTop} className="bg-white p-2.5 rounded-2xl shadow-xl inline-flex items-center shrink-0 border border-white/20 group">
@@ -198,7 +199,7 @@ export default function Footer() {
             {/* 3 Sculpted Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pb-12 border-b border-white/10">
               {/* Card 1: Export Commodity Catalog */}
-              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+              <div className="reveal delay-1 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
                     <span>Export Commodities</span>
@@ -246,7 +247,7 @@ export default function Footer() {
               </div>
 
               {/* Card 2: Global Discharge Ports & Regional Gateways */}
-              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+              <div className="reveal delay-2 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
                     <span>Markets &amp; Gateways</span>
@@ -292,8 +293,8 @@ export default function Footer() {
                 </div>
               </div>
 
-              {/* Card 4: Corporate Headquarters */}
-              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
+              {/* Card 3: Corporate Headquarters */}
+              <div className="reveal delay-3 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
                     <span>Export Headquarters</span>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Anchor, ChevronRight, Truck, Clock, ShieldCheck, CheckCircle2, 
+import {
+  Anchor, ChevronRight, Truck, Clock, ShieldCheck, CheckCircle2,
   ArrowRight, Compass, Ship, Waves, MapPin, Gauge, Box, Award, FileText
 } from 'lucide-react';
 import { RealProductSectionFlanks, PageHeroDecorations } from '../components/ProductBackgroundDecorations';
@@ -9,15 +9,15 @@ import { RealProductSectionFlanks, PageHeroDecorations } from '../components/Pro
 export default function Logistics() {
   return (
     <div className="relative bg-[#FAFCFB] min-h-screen">
-      <RealProductSectionFlanks leftType="chickpeas" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
+      <RealProductSectionFlanks leftType="onion-flakes" rightType="shelled-peanuts" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: LOGISTICS & PORTS (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
-        <PageHeroDecorations 
-          topRightType="chickpeas" 
-          bottomLeftType="yellow-corn"
+        <PageHeroDecorations
+          topRightType="bold-peanuts"
+          bottomLeftType="sorghum-jowar"
           ticker="MUNDRA PORT (INMUN) • KANDLA PORT (INIXY) • HAZIRA PORT (INHZR) • 280 KM AVG TRANSIT • 100% SOLAS VGM"
           coordinates={{ lat: 'N 22.83° MUNDRA', lng: 'E 69.70°' }}
         />
