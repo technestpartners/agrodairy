@@ -194,8 +194,8 @@ export default function ScrollAnimations() {
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -28px 0px',
+        threshold: 0.01,
+        rootMargin: '80px 0px 80px 0px',
       }
     );
 

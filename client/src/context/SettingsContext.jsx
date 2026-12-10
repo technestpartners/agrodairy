@@ -314,34 +314,39 @@ export function SettingsProvider({ children }) {
     };
     window.addEventListener('storage', onStorage);
 
-    // C. Server-Sent Events (SSE) connection to backend
+    // C. Server-Sent Events (SSE) connection to backend (local Node dev server only; skip on serverless)
     let eventSource = null;
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     try {
-      eventSource = new EventSource('/api/live-sync');
-      
-      eventSource.addEventListener('SETTINGS_UPDATED', (e) => {
-        handlePulse({ type: 'SETTINGS_UPDATED' });
-      });
+      if (isLocalHost && typeof EventSource !== 'undefined') {
+        eventSource = new EventSource('/api/live-sync');
+        
+        eventSource.addEventListener('SETTINGS_UPDATED', (e) => {
+          handlePulse({ type: 'SETTINGS_UPDATED' });
+        });
 
-      eventSource.addEventListener('COMMODITIES_UPDATED', (e) => {
-        handlePulse({ type: 'COMMODITIES_UPDATED' });
-      });
+        eventSource.addEventListener('COMMODITIES_UPDATED', (e) => {
+          handlePulse({ type: 'COMMODITIES_UPDATED' });
+        });
 
-      eventSource.addEventListener('GALLERY_UPDATED', (e) => {
-        handlePulse({ type: 'GALLERY_UPDATED' });
-      });
+        eventSource.addEventListener('GALLERY_UPDATED', (e) => {
+          handlePulse({ type: 'GALLERY_UPDATED' });
+        });
 
-      eventSource.addEventListener('FAQS_UPDATED', (e) => {
-        handlePulse({ type: 'FAQS_UPDATED' });
-      });
+        eventSource.addEventListener('FAQS_UPDATED', (e) => {
+          handlePulse({ type: 'FAQS_UPDATED' });
+        });
 
-      eventSource.addEventListener('TESTIMONIALS_UPDATED', (e) => {
-        handlePulse({ type: 'TESTIMONIALS_UPDATED' });
-      });
+        eventSource.addEventListener('TESTIMONIALS_UPDATED', (e) => {
+          handlePulse({ type: 'TESTIMONIALS_UPDATED' });
+        });
 
-      eventSource.onerror = () => {
-        // EventSource will automatically retry in background
-      };
+        eventSource.onerror = () => {
+          // EventSource will automatically retry in background
+        };
+      }
     } catch (err) {
       console.debug('EventSource connection error:', err);
     }
