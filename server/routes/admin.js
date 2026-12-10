@@ -9,14 +9,21 @@ const pool = require('../db');
 const { authenticateToken, requireRole } = require('../middleware/auth');
 const liveSyncService = require('../services/liveSync');
 
+const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const getUploadsDir = () => (isVercel ? path.join('/tmp', 'uploads') : path.join(__dirname, '../../public/uploads'));
+
 // Multer Storage Configuration for Direct Image Uploads
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    const uploadPath = path.join(__dirname, '../../public/uploads');
-    if (!fs.existsSync(uploadPath)) {
-      fs.mkdirSync(uploadPath, { recursive: true });
+    const uploadPath = getUploadsDir();
+    try {
+      if (!fs.existsSync(uploadPath)) {
+        fs.mkdirSync(uploadPath, { recursive: true });
+      }
+      cb(null, uploadPath);
+    } catch (err) {
+      cb(err);
     }
-    cb(null, uploadPath);
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -298,7 +305,7 @@ router.post('/upload-image', authenticateToken, (req, res, next) => {
       const cleanName = (req.body.filename ? path.basename(req.body.filename, path.extname(req.body.filename)) : 'asset').replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
       const filename = `${cleanName}-${Date.now()}.${ext === 'svg+xml' ? 'svg' : ext}`;
       
-      const uploadPath = path.join(__dirname, '../../public/uploads');
+      const uploadPath = getUploadsDir();
       if (!fs.existsSync(uploadPath)) fs.mkdirSync(uploadPath, { recursive: true });
       const targetFilePath = path.join(uploadPath, filename);
       fs.writeFileSync(targetFilePath, buffer);
