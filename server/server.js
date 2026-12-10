@@ -19,10 +19,17 @@ const adminRouter = require('./routes/admin');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Ensure uploads folder exists
-const uploadsDir = path.join(__dirname, '../public/uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+// Ensure uploads folder exists (use writable /tmp on Vercel serverless)
+const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const uploadsDir = isVercel
+  ? path.join('/tmp', 'uploads')
+  : path.join(__dirname, '../public/uploads');
+try {
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Unable to initialize uploads directory:', err.message);
 }
 
 // Middleware
@@ -118,6 +125,7 @@ app.use((req, res, next) => {
     resolveInFlight = resolve;
     rejectInFlight = reject;
   });
+  pending.catch(() => {});
   inFlightReads.set(key, pending);
 
   const originalJson = res.json.bind(res);
