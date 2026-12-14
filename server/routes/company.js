@@ -16,8 +16,8 @@ router.get('/infrastructure', async (req, res) => {
 // GET /api/company/team
 router.get('/team', async (req, res) => {
   const fallback = [
-    { id: 1, name: 'J.P. Vora', position: 'Managing Partner', bio: '25+ years of agricultural commodities procurement, export development, and global trade across Asia, Middle East, and Europe.', email: 'agrodairyexportllp@gmail.com', sort_order: 1 },
-    { id: 2, name: 'Kalpesh Thummar', position: 'Managing Partner', bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, optical Sortex grading, and port dispatch management.', email: 'kalpesh@agrodairy.com', sort_order: 2 }
+    { id: 1, name: 'J.P. Vora', position: 'Managing Partner', bio: '25+ years of agricultural commodities procurement, export development, and global trade across Asia, Middle East, and Europe.', email: 'agrodairyexportllp@gmail.com', phone: '+91 90233 63680', sort_order: 1 },
+    { id: 2, name: 'Kalpesh Thummar', position: 'Managing Partner', bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, optical Sortex grading, and port dispatch management.', email: 'info@agrodairyexportllp.com', phone: '+91 76984 76178', sort_order: 2 }
   ];
 
   try {
@@ -37,7 +37,8 @@ router.get('/team', async (req, res) => {
           seen.add(key);
           filtered.push({
             ...r,
-            position: 'Managing Partner'
+            position: 'Managing Partner',
+            phone: r.phone || (isKalpesh ? '+91 76984 76178' : '+91 90233 63680')
           });
         }
       }

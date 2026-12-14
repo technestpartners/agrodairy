@@ -166,7 +166,7 @@ async function seedMetadata() {
   await conn.query('DELETE FROM team_members');
   const team = [
     { name: 'J.P. Vora', position: 'Managing Partner', bio: '25+ years of agricultural commodities procurement, export development, and global trade across Asia, Middle East, and Europe. Leads buyer negotiations, maritime Incoterms execution, and Saurashtra farmer origination.', email: 'agrodairyexportllp@gmail.com', sort_order: 1 },
-    { name: 'Kalpesh Thummar', position: 'Managing Partner', bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, optical Sortex grading, and port dispatch management.', email: 'kalpesh@agrodairy.com', sort_order: 2 }
+    { name: 'Kalpesh Thummar', position: 'Managing Partner', bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, optical Sortex grading, and port dispatch management.', email: 'info@agrodairyexportllp.com', sort_order: 2 }
   ];
   for (const tm of team) {
     await conn.query(`

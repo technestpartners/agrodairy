@@ -35,10 +35,10 @@ const VERIFIED_TEAM = [
     id: 2,
     name: 'Kalpesh Thummar',
     position: 'Managing Partner',
-    bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, and port dispatch management.',
+    bio: 'Oversees strategic agricultural sourcing, international supply chain operations, processing facility quality control, optical Sortex grading, and port dispatch management.',
     initials: 'KT',
-    email: 'kalpesh@agrodairy.com',
-    phone: '+91 90233 63680',
+    email: 'info@agrodairyexportllp.com',
+    phone: '+91 76984 76178',
     roleCategory: 'Supply Chain & Operations',
     experience: '10+ Years Experience',
     specialty: 'Buhler Sortex Processing & Port Dispatch'
