@@ -196,8 +196,8 @@ export default function Footer() {
             </div>
           </div>
 
-            {/* 3 Sculpted Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pb-12 border-b border-white/10">
+            {/* 2 Sculpted Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 pb-12 border-b border-white/10">
               {/* Card 1: Export Commodity Catalog */}
               <div className="reveal delay-1 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
                 <div>
@@ -246,55 +246,8 @@ export default function Footer() {
                 </div>
               </div>
 
-              {/* Card 2: Global Discharge Ports & Regional Gateways */}
+              {/* Card 2: Corporate Headquarters */}
               <div className="reveal delay-2 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
-                <div>
-                  <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
-                    <span>Markets &amp; Gateways</span>
-                    <span className="text-[10px] font-mono text-brand-primary">PORTS</span>
-                  </h4>
-                  <ul className="space-y-2.5 text-xs font-sans text-slate-300">
-                    <li>
-                      <Link to="/rfq?destination=Middle+East" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                        <span>Middle East &amp; GCC</span>
-                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Jebel Ali / Dammam</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/rfq?destination=Southeast+Asia" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                        <span>Southeast Asia &amp; ASEAN</span>
-                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Haiphong / Manila</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/rfq?destination=Europe" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                        <span>Europe &amp; UK</span>
-                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Rotterdam / Mersin</span>
-                      </Link>
-                    </li>
-                    <li>
-                      <Link to="/rfq?destination=Africa" onClick={scrollToTop} className="hover:text-emerald-300 transition-colors flex items-center justify-between group">
-                        <span>South Asia &amp; Africa</span>
-                        <span className="text-[10px] font-mono text-emerald-400 group-hover:text-emerald-300">Chittagong / Mombasa</span>
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-                <div className="pt-4 mt-3 border-t border-white/5">
-                  <Link to="/tools/crop-calendar" onClick={scrollToTop} className="group block">
-                    <div className="text-[10px] font-mono text-brand-gold uppercase tracking-wider font-bold mb-0.5 group-hover:text-amber-300 transition-colors">
-                      Direct Origin Sea Ports:
-                    </div>
-                    <div className="text-[11px] text-white/80 group-hover:text-white transition-colors flex items-center justify-between">
-                      <span>Mundra • Kandla • Hazira</span>
-                      <ChevronRight className="w-3 h-3 text-white/30 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all" />
-                    </div>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Card 3: Corporate Headquarters */}
-              <div className="reveal delay-3 rounded-2xl bg-white/[0.03] border border-white/10 p-6 hover:border-brand-primary/40 hover:bg-white/[0.05] transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <h4 className="text-white font-display font-bold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-brand-primary/30 flex items-center justify-between">
                     <span>Export Headquarters</span>
