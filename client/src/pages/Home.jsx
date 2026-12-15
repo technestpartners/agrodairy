@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Which certifications and registrations does Agro Dairy hold?",
-    a: "Agro Dairy Export LLP holds IEC 0817029381, GSTIN 24AAHFA3928L1Z9, APEDA RCMC No. APEDA/RCMC/2026/0892, and FSSAI Central License 10722026000148. Every export shipment includes phytosanitary, fumigation, and independent laboratory Certificate of Analysis (COA)."
+    a: "Agro Dairy Export LLP holds IEC ACPFA9664H, GSTIN 24AAHFA3928L1Z9, APEDA RCMC No. APEDA/RCMC/2026/0892, and FSSAI Central License 10722026000148. Every export shipment includes phytosanitary, fumigation, and independent laboratory Certificate of Analysis (COA)."
   },
   {
     q: "Which documents accompany every export shipment?",
@@ -217,7 +217,7 @@ const STATS = [
 ];
 
 const CERTS = [
-  { label: 'IEC Registration', value: '0817029381', authority: 'DGFT, Govt. of India' },
+  { label: 'IEC Registration', value: 'ACPFA9664H', authority: 'DGFT, Govt. of India' },
   { label: 'GSTIN Number', value: '24AAHFA3928L1Z9', authority: 'State of Gujarat' },
   { label: 'APEDA RCMC', value: 'APEDA/RCMC/2026/0892', authority: 'Ministry of Commerce' },
   { label: 'FSSAI Central License', value: '10722026000148', authority: 'Food Safety Authority' },
@@ -1302,7 +1302,7 @@ export default function Home() {
               {
                 title: 'IEC License',
                 authority: 'DGFT, Ministry of Commerce',
-                code: settings.company_iec || '0817029381',
+                code: settings.company_iec || settings.iec_code || 'ACPFA9664H',
                 badge: 'Verified Exporter',
               },
               {

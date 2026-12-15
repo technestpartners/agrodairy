@@ -48,7 +48,7 @@ async function setup() {
   const defaultSettings = [
     // Header & Top Bar
     ['header_ticker', 'Mundra, Kandla & Hazira Seaport Direct Dispatches', 'header', 'Top Bar Dispatch Ticker'],
-    ['header_credentials_badge', 'APEDA • FSSAI • DGFT IEC: 0817029381', 'header', 'Header Credentials Badge'],
+    ['header_credentials_badge', 'APEDA • FSSAI • DGFT IEC: ACPFA9664H', 'header', 'Header Credentials Badge'],
     ['header_hotline_phone', '+91 90233 63680', 'header', 'Hotline Phone Number'],
     ['header_contact_person', 'J.P. Vora', 'header', 'Contact Person Name'],
     ['header_primary_email', 'agrodairyexportllp@gmail.com', 'header', 'Primary Contact Email'],
@@ -77,7 +77,8 @@ async function setup() {
     // Company & Legal Credentials
     ['company_name', 'Agro Dairy Export LLP', 'general', 'Company Legal Name'],
     ['tagline', 'Premier Exporter of Pure Dairy Ghee & Agricultural Commodities from Gujarat to Global Markets', 'general', 'Company Tagline'],
-    ['iec_code', '0817029381', 'general', 'DGFT IEC Code'],
+    ['iec_code', 'ACPFA9664H', 'general', 'DGFT IEC Code'],
+    ['company_iec', 'ACPFA9664H', 'general', 'DGFT IEC Code'],
     ['gstin', '24AAHFA3928L1Z9', 'general', 'GSTIN Registration'],
     ['fssai_licence', '10722026000148', 'general', 'FSSAI Central Export License'],
     ['apeda_rcmc', 'APEDA/RCMC/2026/0892', 'general', 'APEDA RCMC Certificate'],

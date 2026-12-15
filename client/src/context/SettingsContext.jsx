@@ -4,7 +4,7 @@ import { companyService, productsService } from '../services/api';
 export const DEFAULT_SETTINGS = {
   // Header
   header_ticker: 'Mundra, Kandla & Hazira Seaport Direct Dispatches',
-  header_credentials_badge: 'APEDA • FSSAI • DGFT IEC: 0817029381',
+  header_credentials_badge: 'APEDA • FSSAI • DGFT IEC: ACPFA9664H',
   header_hotline_phone: '+91 90233 63680',
   header_contact_person: 'J.P. Vora',
   header_primary_email: 'agrodairyexportllp@gmail.com',
@@ -66,7 +66,8 @@ export const DEFAULT_SETTINGS = {
   // Company Profile & Legal Credentials
   company_name: 'Agro Dairy Export LLP',
   tagline: 'Premier Exporter of Pure Dairy Ghee & Agricultural Commodities from Gujarat to Global Markets',
-  iec_code: '0817029381',
+  iec_code: 'ACPFA9664H',
+  company_iec: 'ACPFA9664H',
   gstin: '24AAHFA3928L1Z9',
   fssai_licence: '10722026000148',
   apeda_rcmc: 'APEDA/RCMC/2026/0892',
@@ -130,12 +131,12 @@ const SettingsContext = createContext({
   loading: false,
   isSyncing: false,
   lastSyncTime: null,
-  refreshSettings: () => {},
-  refreshCommodities: () => {},
-  refreshGallery: () => {},
-  refreshFaqs: () => {},
-  refreshAll: () => {},
-  emitLocalUpdate: () => {},
+  refreshSettings: () => { },
+  refreshCommodities: () => { },
+  refreshGallery: () => { },
+  refreshFaqs: () => { },
+  refreshAll: () => { },
+  emitLocalUpdate: () => { },
 });
 
 export function SettingsProvider({ children }) {
@@ -249,13 +250,13 @@ export function SettingsProvider({ children }) {
     if (broadcastChannelRef.current) {
       try {
         broadcastChannelRef.current.postMessage(payload);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     // LocalStorage fallback for older engines/tabs
     try {
       localStorage.setItem('agro_cms_live_pulse', JSON.stringify(payload));
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   // Trigger pulse router
@@ -309,7 +310,7 @@ export function SettingsProvider({ children }) {
         try {
           const parsed = JSON.parse(e.newValue);
           handlePulse(parsed);
-        } catch (err) {}
+        } catch (err) { }
       }
     };
     window.addEventListener('storage', onStorage);
@@ -322,7 +323,7 @@ export function SettingsProvider({ children }) {
     try {
       if (isLocalHost && typeof EventSource !== 'undefined') {
         eventSource = new EventSource('/api/live-sync');
-        
+
         eventSource.addEventListener('SETTINGS_UPDATED', (e) => {
           handlePulse({ type: 'SETTINGS_UPDATED' });
         });

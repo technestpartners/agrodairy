@@ -2851,7 +2851,7 @@ export default function AdminDashboard() {
                     type="text"
                     value={settingsForm.company_iec || ''}
                     onChange={(e) => handleSettingChange('company_iec', e.target.value)}
-                    placeholder="0817029381"
+                    placeholder="ACPFA9664H"
                     className="w-full bg-[#F4F9F8] border border-[#D4ECE9] rounded-xl px-4 py-2.5 text-xs font-mono font-bold text-[#0C2422]"
                   />
                 </div>

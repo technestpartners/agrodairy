@@ -604,7 +604,7 @@ export default function Rfq() {
               </span>
               <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
                 <span className="text-[#4D6765]">DGFT IEC:</span>
-                <span className="font-bold text-[#0C2422]">0817029381</span>
+                <span className="font-bold text-[#0C2422]">ACPFA9664H</span>
               </div>
               <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
                 <span className="text-[#4D6765]">GSTIN:</span>

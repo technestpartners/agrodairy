@@ -276,7 +276,7 @@ export default function Footer() {
                 </div>
                 <div className="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-slate-400 space-y-0.5">
                   <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
-                    IEC: <strong className="text-slate-200">{settings.company_iec || '0817029381'}</strong> (DGFT)
+                    IEC: <strong className="text-slate-200">{settings.company_iec || settings.iec_code || 'ACPFA9664H'}</strong> (DGFT)
                   </Link>
                   <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
                     GSTIN: <strong className="text-slate-200">{settings.company_gstin || '24AAHFA3928L1Z9'}</strong>

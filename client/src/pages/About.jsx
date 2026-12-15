@@ -234,7 +234,7 @@ export default function About() {
                   </div>
                   <div>
                     <div className="font-ui font-bold text-xs text-[#0C2422] leading-tight">DGFT License</div>
-                    <div className="text-[11px] font-mono text-[#4D6765]">IEC: {settings?.company_iec || '0817029381'}</div>
+                    <div className="text-[11px] font-mono text-[#4D6765]">IEC: {settings?.company_iec || settings?.iec_code || 'ACPFA9664H'}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -326,7 +326,7 @@ export default function About() {
                   </div>
                   <div>
                     <span className="text-[10px] font-bold text-[#4D6765] uppercase tracking-wider block font-ui">IEC Verified Status</span>
-                    <span className="text-sm font-black text-[#0C2422] font-mono tracking-tight">0817029381 (DGFT)</span>
+                    <span className="text-sm font-black text-[#0C2422] font-mono tracking-tight">{settings?.company_iec || settings?.iec_code || 'ACPFA9664H'} (DGFT)</span>
                   </div>
                 </div>
 

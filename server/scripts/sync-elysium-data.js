@@ -13,7 +13,8 @@ async function syncData() {
     { key: 'head_office_address', value: 'Office no. -701, THE FUTURE CORNER, Sarthana, Surat- 395013, Gujarat, India', group: 'contact', label: 'Head Office Address' },
     { key: 'loading_ports', value: 'Mundra Port (INMUN), Kandla Port (INIXY), Hazira Port (INHAZ), Pipavav Port, Gujarat, India', group: 'general', label: 'Gateway Exit Ports' },
     { key: 'tagline', value: 'Premier Exporter of Pure Dairy Ghee & Agricultural Commodities from Gujarat to Global Markets', group: 'general', label: 'Tagline' },
-    { key: 'iec_code', value: '0817029381', group: 'general', label: 'IEC Code' },
+    { key: 'iec_code', value: 'ACPFA9664H', group: 'general', label: 'IEC Code' },
+    { key: 'company_iec', value: 'ACPFA9664H', group: 'general', label: 'IEC Code' },
     { key: 'gstin', value: '24AAHFA3928L1Z9', group: 'general', label: 'GSTIN' },
     { key: 'fssai_licence', value: '10722026000148', group: 'general', label: 'FSSAI License' },
     { key: 'apeda_rcmc', value: 'APEDA/RCMC/2026/0892', group: 'general', label: 'APEDA Registration' }
