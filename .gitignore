@@ -12,6 +12,7 @@
 /.phpunit.cache
 /.vscode
 /.zed
+/.vercel
 /auth.json
 /node_modules
 /public/build
@@ -30,3 +31,6 @@ Thumbs.db
 /server/node_modules
 /server/.env
 /client/dist
+
+.vercel
+.env*

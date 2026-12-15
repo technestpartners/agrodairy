@@ -1,0 +1,14 @@
+.git
+.env
+server/.env
+client/.env
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+vendor
+storage
+.vscode
+.agents
+.phpunit.cache
+.phpunit.result.cache
