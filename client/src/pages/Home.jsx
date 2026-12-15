@@ -1304,6 +1304,7 @@ export default function Home() {
                 authority: 'DGFT, Ministry of Commerce',
                 code: settings.company_iec || settings.iec_code || 'ACPFA9664H',
                 badge: 'Verified Exporter',
+                fileUrl: '/certificates/dgft-iec-ACPFA9664H.pdf',
               },
               {
                 title: 'APEDA Registration',
@@ -1323,11 +1324,18 @@ export default function Home() {
                 code: settings.company_fssai || '10722026000148',
                 badge: 'Food Safety Grade',
               },
-            ].map((cert, i) => (
-              <div
+            ].map((cert, i) => {
+              const Wrapper = cert.fileUrl ? 'a' : Link;
+              const wrapperProps = cert.fileUrl
+                ? { href: cert.fileUrl, target: '_blank', rel: 'noopener noreferrer' }
+                : { to: '/quality/certifications' };
+
+              return (
+              <Wrapper
                 key={i}
+                {...wrapperProps}
                 style={{ transitionDelay: `${i * 85}ms` }}
-                className={`bg-[#F4F9F8] rounded-2xl p-5 border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-700 group flex flex-col justify-between ${certsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
+                className={`bg-[#F4F9F8] rounded-2xl p-5 border border-[#D4ECE9] shadow-sm hover:border-brand-primary/40 hover:shadow-md hover:-translate-y-1 transition-all duration-700 group flex flex-col justify-between cursor-pointer ${certsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -1340,16 +1348,25 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-base text-[#0C2422] mb-1">{cert.title}</h3>
+                  <h3 className="font-display font-bold text-base text-[#0C2422] mb-1 group-hover:text-brand-primary transition-colors">{cert.title}</h3>
                   <p className="text-[11px] text-[#4D6765] font-sans mb-3">{cert.authority}</p>
                 </div>
 
-                <div className="pt-2 border-t border-[#D4ECE9]/60">
-                  <div className="text-[10px] uppercase font-mono text-[#4D6765] mb-0.5">Registration Code</div>
-                  <div className="font-mono font-bold text-xs text-[#0C2422] tracking-wider select-all">{cert.code}</div>
+                <div className="pt-2 border-t border-[#D4ECE9]/60 flex items-end justify-between gap-2">
+                  <div>
+                    <div className="text-[10px] uppercase font-mono text-[#4D6765] mb-0.5">Registration Code</div>
+                    <div className="font-mono font-bold text-xs text-[#0C2422] tracking-wider">{cert.code}</div>
+                  </div>
+                  {cert.fileUrl && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-ui font-bold text-brand-primary shrink-0">
+                      <FileCheck2 className="w-3.5 h-3.5" />
+                      <span>Open PDF</span>
+                    </span>
+                  )}
                 </div>
-              </div>
-            ))}
+              </Wrapper>
+              );
+            })}
           </div>
         </div>
       </section>

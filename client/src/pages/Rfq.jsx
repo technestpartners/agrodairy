@@ -602,10 +602,10 @@ export default function Rfq() {
               <span className="text-[10px] uppercase font-bold text-[#00A79D] block tracking-wider">
                 COMMERCIAL REGISTRATION
               </span>
-              <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
+              <a href="/certificates/dgft-iec-ACPFA9664H.pdf" target="_blank" rel="noopener noreferrer" className="flex justify-between py-1 border-b border-[#D4ECE9] hover:text-brand-primary transition-colors" title="Click to open DGFT IEC Certificate (PDF)">
                 <span className="text-[#4D6765]">DGFT IEC:</span>
-                <span className="font-bold text-[#0C2422]">ACPFA9664H</span>
-              </div>
+                <span className="font-bold text-[#0C2422] underline decoration-brand-primary/40">ACPFA9664H</span>
+              </a>
               <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
                 <span className="text-[#4D6765]">GSTIN:</span>
                 <span className="font-bold text-[#0C2422]">24AAHFA3928L1Z9</span>

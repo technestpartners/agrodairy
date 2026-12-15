@@ -203,6 +203,21 @@ export default function Certifications() {
               <p className="text-xs text-[#4D6765] pt-3 border-t border-[#D4ECE9] leading-relaxed font-sans">
                 {verifyResult.description}
               </p>
+
+              {(verifyResult.file_path || verifyResult.certificate_no === 'ACPFA9664H') && (
+                <div className="pt-2">
+                  <a
+                    href={verifyResult.file_path || '/certificates/dgft-iec-ACPFA9664H.pdf'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-ui font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Open Official Certificate (PDF)</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -226,10 +241,18 @@ export default function Certifications() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {certifications.map(cert => (
-            <div
+          {certifications.map(cert => {
+            const certFile = cert.file_path || (cert.certificate_no === 'ACPFA9664H' ? '/certificates/dgft-iec-ACPFA9664H.pdf' : null);
+            const CardTag = certFile ? 'a' : 'div';
+            const cardLinkProps = certFile
+              ? { href: certFile, target: '_blank', rel: 'noopener noreferrer' }
+              : {};
+
+            return (
+            <CardTag
               key={cert.id}
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-[#D4ECE9] shadow-sm hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between group"
+              {...cardLinkProps}
+              className={`bg-white rounded-3xl p-6 sm:p-7 border border-[#D4ECE9] shadow-sm hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between group ${certFile ? 'cursor-pointer' : ''}`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -253,7 +276,7 @@ export default function Certifications() {
                 </p>
               </div>
 
-              <div className="border-t border-slate-100 pt-3 mt-4 text-xs font-mono space-y-1 text-slate-500">
+              <div className="border-t border-slate-100 pt-3 mt-4 text-xs font-mono space-y-1.5 text-slate-500">
                 <div className="flex justify-between items-center">
                   <span className="text-[11px] text-slate-400">Cert / Reg No:</span>
                   <span className="font-bold text-slate-900">{cert.certificate_no || 'Verified on File'}</span>
@@ -264,9 +287,19 @@ export default function Certifications() {
                     <span className="text-slate-700 font-semibold">{new Date(cert.expiry_date).toLocaleDateString()}</span>
                   </div>
                 )}
+                {certFile && (
+                  <div className="pt-1.5 flex items-center justify-between text-[11px] font-ui font-bold text-brand-primary group-hover:text-brand-primary-dark">
+                    <span className="flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Click to open certificate</span>
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            </CardTag>
+            );
+          })}
         </div>
       </section>
 

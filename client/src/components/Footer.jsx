@@ -275,9 +275,9 @@ export default function Footer() {
                   </div>
                 </div>
                 <div className="pt-3 mt-3 border-t border-white/5 text-[10px] font-mono text-slate-400 space-y-0.5">
-                  <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
+                  <a href="/certificates/dgft-iec-ACPFA9664H.pdf" target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors" title="Click to open DGFT IEC Certificate (PDF)">
                     IEC: <strong className="text-slate-200">{settings.company_iec || settings.iec_code || 'ACPFA9664H'}</strong> (DGFT)
-                  </Link>
+                  </a>
                   <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
                     GSTIN: <strong className="text-slate-200">{settings.company_gstin || '24AAHFA3928L1Z9'}</strong>
                   </Link>

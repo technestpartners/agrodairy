@@ -228,15 +228,24 @@ export default function About() {
 
               {/* Verified Institutional Strip */}
               <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-[#D4ECE9] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 border border-[#BBE5E1]">
+                <a
+                  href="/certificates/dgft-iec-ACPFA9664H.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 group hover:opacity-90 transition-opacity"
+                  title="Click to open DGFT IEC Certificate (PDF)"
+                >
+                  <div className="w-9 h-9 rounded-full bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 border border-[#BBE5E1] group-hover:bg-brand-primary group-hover:text-white transition-colors">
                     <FileText className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-ui font-bold text-xs text-[#0C2422] leading-tight">DGFT License</div>
+                    <div className="font-ui font-bold text-xs text-[#0C2422] leading-tight group-hover:text-brand-primary transition-colors flex items-center gap-1">
+                      <span>DGFT License</span>
+                      <ExternalLink className="w-3 h-3 text-brand-primary" />
+                    </div>
                     <div className="text-[11px] font-mono text-[#4D6765]">IEC: {settings?.company_iec || settings?.iec_code || 'ACPFA9664H'}</div>
                   </div>
-                </div>
+                </a>
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-full bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 border border-[#BBE5E1]">
                     <Award className="w-4 h-4" />
@@ -320,15 +329,24 @@ export default function About() {
                 </div>
 
                 {/* Floating Metric Callout Pill */}
-                <div className="absolute -bottom-5 -left-3 sm:-bottom-5 sm:-left-5 bg-white text-[#0C2422] p-3.5 sm:p-4 rounded-2xl shadow-lg border border-[#D4ECE9] flex items-center gap-3.5 z-20">
-                  <div className="w-11 h-11 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 border border-[#BBE5E1]">
+                <a
+                  href="/certificates/dgft-iec-ACPFA9664H.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Click to open DGFT IEC Certificate (PDF)"
+                  className="absolute -bottom-5 -left-3 sm:-bottom-5 sm:-left-5 bg-white text-[#0C2422] p-3.5 sm:p-4 rounded-2xl shadow-lg border border-[#D4ECE9] hover:border-brand-primary/60 flex items-center gap-3.5 z-20 transition-all group"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center shrink-0 border border-[#BBE5E1] group-hover:bg-brand-primary group-hover:text-white transition-colors">
                     <ShieldCheck className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold text-[#4D6765] uppercase tracking-wider block font-ui">IEC Verified Status</span>
-                    <span className="text-sm font-black text-[#0C2422] font-mono tracking-tight">{settings?.company_iec || settings?.iec_code || 'ACPFA9664H'} (DGFT)</span>
+                    <span className="text-[10px] font-bold text-[#4D6765] uppercase tracking-wider flex items-center gap-1 font-ui">
+                      <span>IEC Verified Status</span>
+                      <ExternalLink className="w-3 h-3 text-brand-primary" />
+                    </span>
+                    <span className="text-sm font-black text-[#0C2422] font-mono tracking-tight group-hover:text-brand-primary transition-colors">{settings?.company_iec || settings?.iec_code || 'ACPFA9664H'} (DGFT)</span>
                   </div>
-                </div>
+                </a>
 
               </div>
             </div>
