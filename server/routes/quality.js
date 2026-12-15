@@ -23,7 +23,7 @@ router.get('/certifications/verify/:query', async (req, res) => {
     const cleanQuery = query.trim();
 
     const [rows] = await pool.query(`
-      SELECT title, slug, certificate_no, issuing_body, issue_date, expiry_date, status, description, verification_url
+      SELECT title, slug, certificate_no, issuing_body, issue_date, expiry_date, file_path, status, description, verification_url
       FROM certifications
       WHERE (certificate_no LIKE ? OR title LIKE ? OR slug LIKE ?) AND is_active = 1
       LIMIT 1

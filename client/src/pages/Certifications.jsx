@@ -124,7 +124,7 @@ export default function Certifications() {
                 Live Certificate &amp; License Verification Desk
               </h2>
               <p className="text-xs sm:text-sm text-[#4D6765] mt-1 max-w-xl font-sans leading-relaxed">
-                Search by regulatory body or certificate code (e.g. <strong>APEDA</strong>, <strong>FSSAI</strong>, <strong>ISO</strong>, <strong>FDA</strong>, <strong>HALAL</strong>, or <strong>KOSHER</strong>) to confirm validity.
+                Search by regulatory body or certificate code (e.g. <strong>DGFT</strong>, <strong>IEC</strong>, or <strong>ACPFA9664H</strong>) to confirm validity.
               </p>
             </div>
 
@@ -240,7 +240,7 @@ export default function Certifications() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className={`grid gap-6 ${certifications.length === 1 ? 'grid-cols-1 max-w-md' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'}`}>
           {certifications.map(cert => {
             const certFile = cert.file_path || (cert.certificate_no === 'ACPFA9664H' ? '/certificates/dgft-iec-ACPFA9664H.pdf' : null);
             const CardTag = certFile ? 'a' : 'div';
