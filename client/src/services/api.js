@@ -91,6 +91,7 @@ export const companyService = {
   subscribeNewsletter: (data) => api.post('/company/newsletter', data).then((res) => res.data),
   getSettings: () => api.get('/company/settings').then((res) => res.data),
   getGallery: (params) => api.get('/company/gallery', { params }).then((res) => res.data),
+  search: (q) => api.get('/company/search', { params: { q } }).then((res) => res.data),
 };
 
 export const adminService = {

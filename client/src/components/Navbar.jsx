@@ -4,10 +4,11 @@ import {
   Menu, X, Phone, Mail, ShieldCheck, ChevronDown,
   ArrowRight, MessageCircle, CheckCircle2,
   Globe2, Sparkles, ChevronRight, Package, Layers, Sprout,
-  Linkedin, Instagram
+  Linkedin, Instagram, Search
 } from 'lucide-react';
 import { productsService } from '../services/api';
 import { useSettings } from '../context/SettingsContext';
+import GlobalSearchModal from './GlobalSearchModal';
 
 export default function Navbar() {
   const { settings } = useSettings();
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [categories, setCategories] = useState([]);
   const [scrolled, setScrolled] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const closeTimeoutRef = useRef(null);
   const location = useLocation();
 
@@ -57,6 +59,17 @@ export default function Navbar() {
     setProductsOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    const handleGlobalShortcut = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalShortcut);
+    return () => window.removeEventListener('keydown', handleGlobalShortcut);
+  }, []);
+
   const handleMouseEnterProducts = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -78,6 +91,7 @@ export default function Navbar() {
   const cleanWhatsapp = (settings.header_whatsapp || '+919023363680').replace(/[^0-9]/g, '');
 
   return (
+    <>
     <header className="sticky top-0 z-50 w-full bg-white shadow-[0_4px_20px_-4px_rgba(20,58,28,0.08)]">
 
       {/* =========================================================================
@@ -446,6 +460,21 @@ export default function Navbar() {
 
             {/* Right Action Cluster */}
             <div className="hidden lg:flex items-center gap-2.5">
+              {/* Global Search Trigger */}
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                title="Search products, HS codes & certificates (Ctrl+K)"
+                aria-label="Open Global Search"
+                className="h-9 px-3 rounded-full bg-[#F4F8EC] hover:bg-[#EAF4DF] text-[#143A1C] border border-[#D4E4C5] hover:border-[#4FA82A] flex items-center gap-2 transition-all duration-200 active:scale-95 shadow-2xs"
+              >
+                <Search className="w-4 h-4 text-[#1E6B2B]" />
+                <span className="hidden xl:inline text-xs font-bold text-[#143A1C]">Search</span>
+                <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-[#D4E4C5] text-[10px] font-mono font-bold text-[#4B614D]">
+                  Ctrl K
+                </kbd>
+              </button>
+
               {/* Direct LinkedIn & Instagram Channels */}
               {(settings.header_show_social !== '0' && settings.header_show_social !== false) && (
                 <div className="flex items-center gap-1.5 mr-1">
@@ -504,7 +533,15 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Actions */}
-            <div className="lg:hidden flex items-center gap-2">
+            <div className="lg:hidden flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="p-2 rounded-xl text-[#143A1C] bg-[#F4F8EC] hover:bg-[#EAF4DF] border border-[#D4E4C5] transition active:scale-95"
+                aria-label="Open Global Search"
+              >
+                <Search className="w-5 h-5 text-[#1E6B2B]" />
+              </button>
               <Link
                 to="/rfq"
                 className="bg-gradient-to-r from-[#4BA828] to-[#64BA31] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm"
@@ -659,5 +696,7 @@ export default function Navbar() {
       )}
 
     </header>
+    <GlobalSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }

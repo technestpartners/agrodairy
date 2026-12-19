@@ -177,4 +177,122 @@ router.get('/gallery', async (req, res) => {
   }
 });
 
+// GET /api/company/search?q=...
+router.get('/search', async (req, res) => {
+  const rawQuery = String(req.query.q || '').trim().slice(0, 100);
+  if (rawQuery.length < 2) {
+    return res.json({
+      success: true,
+      query: rawQuery,
+      total: 0,
+      data: {
+        products: [],
+        certifications: [],
+        hsCodes: [],
+        faqs: [],
+        gallery: [],
+        blogs: []
+      }
+    });
+  }
+
+  const like = `%${rawQuery}%`;
+  const prefix = `${rawQuery}%`;
+
+  const safeQuery = async (sql, params) => {
+    try {
+      const [rows] = await pool.query(sql, params);
+      return Array.isArray(rows) ? rows : [];
+    } catch (err) {
+      console.error('Search sub-query failed:', err.message);
+      return [];
+    }
+  };
+
+  try {
+    const [products, certifications, hsCodes, faqs, gallery, blogs] = await Promise.all([
+      safeQuery(
+        `SELECT p.id, p.name, p.slug, p.sku, p.short_description, p.origin, p.grade_variety,
+                p.hs_code, p.moq, p.moq_unit, p.main_image,
+                c.name AS category_name, c.slug AS category_slug
+         FROM products p
+         LEFT JOIN categories c ON p.category_id = c.id
+         WHERE p.is_active = 1
+           AND (p.name LIKE ? OR p.short_description LIKE ? OR p.description LIKE ?
+                OR p.hs_code LIKE ? OR p.grade_variety LIKE ? OR p.origin LIKE ? OR c.name LIKE ?)
+         ORDER BY CASE WHEN p.name LIKE ? THEN 0 ELSE 1 END, p.is_featured DESC, p.sort_order ASC, p.id ASC
+         LIMIT 18`,
+        [like, like, like, like, like, like, like, prefix]
+      ),
+      safeQuery(
+        `SELECT id, title, slug, certificate_no, issuing_body, issue_date, expiry_date, file_path, status, description
+         FROM certifications
+         WHERE is_active = 1
+           AND (title LIKE ? OR certificate_no LIKE ? OR issuing_body LIKE ? OR description LIKE ?)
+         ORDER BY sort_order ASC, id ASC
+         LIMIT 12`,
+        [like, like, like, like]
+      ),
+      safeQuery(
+        `SELECT id, hs_code, product_name, category, gst_export_incentive, standard_description
+         FROM hs_codes
+         WHERE hs_code LIKE ? OR product_name LIKE ? OR category LIKE ? OR standard_description LIKE ?
+         ORDER BY CASE WHEN hs_code LIKE ? THEN 0 ELSE 1 END, id ASC
+         LIMIT 15`,
+        [like, like, like, like, prefix]
+      ),
+      safeQuery(
+        `SELECT id, question, answer, category
+         FROM faqs
+         WHERE is_active = 1 AND (question LIKE ? OR answer LIKE ? OR category LIKE ?)
+         ORDER BY sort_order ASC, id ASC
+         LIMIT 12`,
+        [like, like, like]
+      ),
+      safeQuery(
+        `SELECT id, title, category, category_slug, image, location, badge, description
+         FROM gallery_items
+         WHERE is_active = 1 AND (title LIKE ? OR category LIKE ? OR location LIKE ? OR description LIKE ?)
+         ORDER BY sort_order ASC, id ASC
+         LIMIT 12`,
+        [like, like, like, like]
+      ),
+      safeQuery(
+        `SELECT b.id, b.title, b.slug, b.excerpt, b.published_at, c.name AS category_name
+         FROM blogs b
+         LEFT JOIN blog_categories c ON b.category_id = c.id
+         WHERE b.is_published = 1 AND (b.title LIKE ? OR b.excerpt LIKE ? OR b.content LIKE ?)
+         ORDER BY b.published_at DESC
+         LIMIT 10`,
+        [like, like, like]
+      )
+    ]);
+
+    const total =
+      products.length +
+      certifications.length +
+      hsCodes.length +
+      faqs.length +
+      gallery.length +
+      blogs.length;
+
+    res.json({
+      success: true,
+      query: rawQuery,
+      total,
+      data: {
+        products,
+        certifications,
+        hsCodes,
+        faqs,
+        gallery,
+        blogs
+      }
+    });
+  } catch (error) {
+    console.error('Error executing global search:', error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
 module.exports = router;

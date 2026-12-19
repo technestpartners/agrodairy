@@ -24,6 +24,7 @@ import Contact from './pages/Contact';
 import Gallery from './pages/Gallery';
 import Blogs from './pages/Blogs';
 import BlogDetail from './pages/BlogDetail';
+import Search from './pages/Search';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 
@@ -83,6 +84,7 @@ export default function App() {
       <Route path="/contact" element={<Layout><Contact /></Layout>} />
       <Route path="/blogs" element={<Layout><Blogs /></Layout>} />
       <Route path="/blogs/:slug" element={<Layout><BlogDetail /></Layout>} />
+      <Route path="/search" element={<Layout><Search /></Layout>} />
 
       {/* Catch-all 404 */}
       <Route path="*" element={<Layout><Home /></Layout>} />
