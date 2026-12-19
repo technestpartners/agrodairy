@@ -246,15 +246,24 @@ export default function About() {
                     <div className="text-[11px] font-mono text-[#4B614D]">IEC: {settings?.company_iec || settings?.iec_code || 'ACPFA9664H'}</div>
                   </div>
                 </a>
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-[#EAF4DF] text-brand-primary flex items-center justify-center shrink-0 border border-[#BED9A7]">
+                <a
+                  href="/certificates/fssai-central-license-10726997001350.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 group hover:opacity-90 transition-opacity"
+                  title="Click to open FSSAI Central License (PDF)"
+                >
+                  <div className="w-9 h-9 rounded-full bg-[#EAF4DF] text-brand-primary flex items-center justify-center shrink-0 border border-[#BED9A7] group-hover:bg-brand-primary group-hover:text-white transition-colors">
                     <Award className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-ui font-bold text-xs text-[#122414] leading-tight">Food Authority</div>
-                    <div className="text-[11px] text-[#4B614D]">FSSAI Central</div>
+                    <div className="font-ui font-bold text-xs text-[#122414] leading-tight group-hover:text-brand-primary transition-colors flex items-center gap-1">
+                      <span>Food Authority</span>
+                      <ExternalLink className="w-3 h-3 text-brand-primary" />
+                    </div>
+                    <div className="text-[11px] font-mono text-[#4B614D]">FSSAI: {settings?.company_fssai || settings?.fssai_licence || '10726997001350'}</div>
                   </div>
-                </div>
+                </a>
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-full bg-[#EAF4DF] text-brand-primary flex items-center justify-center shrink-0 border border-[#BED9A7]">
                     <Globe2 className="w-4 h-4" />

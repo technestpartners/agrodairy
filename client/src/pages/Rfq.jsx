@@ -610,10 +610,10 @@ export default function Rfq() {
                 <span className="text-[#4B614D]">GSTIN:</span>
                 <span className="font-bold text-[#122414]">24AAHFA3928L1Z9</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#D4E4C5]">
+              <a href="/certificates/fssai-central-license-10726997001350.pdf" target="_blank" rel="noopener noreferrer" className="flex justify-between py-1 border-b border-[#D4E4C5] hover:text-brand-primary transition-colors" title="Click to open FSSAI Central License (PDF)">
                 <span className="text-[#4B614D]">FSSAI License:</span>
-                <span className="font-bold text-[#122414]">10722026000148</span>
-              </div>
+                <span className="font-bold text-[#122414] underline decoration-brand-primary/40">10726997001350</span>
+              </a>
               <div className="flex justify-between py-1">
                 <span className="text-[#4B614D]">APEDA RCMC:</span>
                 <span className="font-bold text-[#122414]">RCMC/AGRO/2026/0892</span>

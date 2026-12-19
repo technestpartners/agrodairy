@@ -2890,7 +2890,7 @@ export default function AdminDashboard() {
                     type="text"
                     value={settingsForm.company_fssai || ''}
                     onChange={(e) => handleSettingChange('company_fssai', e.target.value)}
-                    placeholder="10722026000148"
+                    placeholder="10726997001350"
                     className="w-full bg-[#F4F8EC] border border-[#D4E4C5] rounded-xl px-4 py-2.5 text-xs font-mono font-bold text-[#122414]"
                   />
                 </div>

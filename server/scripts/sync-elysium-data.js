@@ -16,7 +16,8 @@ async function syncData() {
     { key: 'iec_code', value: 'ACPFA9664H', group: 'general', label: 'IEC Code' },
     { key: 'company_iec', value: 'ACPFA9664H', group: 'general', label: 'IEC Code' },
     { key: 'gstin', value: '24AAHFA3928L1Z9', group: 'general', label: 'GSTIN' },
-    { key: 'fssai_licence', value: '10722026000148', group: 'general', label: 'FSSAI License' },
+    { key: 'fssai_licence', value: '10726997001350', group: 'general', label: 'FSSAI License' },
+    { key: 'company_fssai', value: '10726997001350', group: 'general', label: 'FSSAI License' },
     { key: 'apeda_rcmc', value: 'APEDA/RCMC/2026/0892', group: 'general', label: 'APEDA Registration' }
   ];
 

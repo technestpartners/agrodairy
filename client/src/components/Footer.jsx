@@ -281,9 +281,9 @@ export default function Footer() {
                   <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
                     GSTIN: <strong className="text-slate-200">{settings.company_gstin || '24AAHFA3928L1Z9'}</strong>
                   </Link>
-                  <Link to="/quality/certifications" onClick={scrollToTop} className="block hover:text-white transition-colors">
-                    FSSAI: <strong className="text-slate-200">{settings.company_fssai || '10722026000148'}</strong>
-                  </Link>
+                  <a href="/certificates/fssai-central-license-10726997001350.pdf" target="_blank" rel="noopener noreferrer" className="block hover:text-white transition-colors" title="Click to open FSSAI Central License (PDF)">
+                    FSSAI: <strong className="text-slate-200">{settings.company_fssai || settings.fssai_licence || '10726997001350'}</strong>
+                  </a>
                 </div>
               </div>
             </div>
