@@ -196,8 +196,9 @@ router.get('/search', async (req, res) => {
     });
   }
 
-  const like = `%${rawQuery}%`;
-  const prefix = `${rawQuery}%`;
+  const lowerQuery = rawQuery.toLowerCase();
+  const like = `%${lowerQuery}%`;
+  const prefix = `${lowerQuery}%`;
 
   const safeQuery = async (sql, params) => {
     try {
@@ -216,11 +217,16 @@ router.get('/search', async (req, res) => {
                 p.hs_code, p.moq, p.moq_unit, p.main_image,
                 c.name AS category_name, c.slug AS category_slug
          FROM products p
-         LEFT JOIN categories c ON p.category_id = c.id
+         LEFT JOIN product_categories c ON p.category_id = c.id
          WHERE p.is_active = 1
-           AND (p.name LIKE ? OR p.short_description LIKE ? OR p.description LIKE ?
-                OR p.hs_code LIKE ? OR p.grade_variety LIKE ? OR p.origin LIKE ? OR c.name LIKE ?)
-         ORDER BY CASE WHEN p.name LIKE ? THEN 0 ELSE 1 END, p.is_featured DESC, p.sort_order ASC, p.id ASC
+           AND (LOWER(COALESCE(p.name, '')) LIKE ?
+                OR LOWER(COALESCE(p.short_description, '')) LIKE ?
+                OR LOWER(COALESCE(p.description, '')) LIKE ?
+                OR LOWER(COALESCE(p.hs_code, '')) LIKE ?
+                OR LOWER(COALESCE(p.grade_variety, '')) LIKE ?
+                OR LOWER(COALESCE(p.origin, '')) LIKE ?
+                OR LOWER(COALESCE(c.name, '')) LIKE ?)
+         ORDER BY CASE WHEN LOWER(COALESCE(p.name, '')) LIKE ? THEN 0 ELSE 1 END, p.is_featured DESC, p.sort_order ASC, p.id ASC
          LIMIT 18`,
         [like, like, like, like, like, like, like, prefix]
       ),
@@ -228,7 +234,10 @@ router.get('/search', async (req, res) => {
         `SELECT id, title, slug, certificate_no, issuing_body, issue_date, expiry_date, file_path, status, description
          FROM certifications
          WHERE is_active = 1
-           AND (title LIKE ? OR certificate_no LIKE ? OR issuing_body LIKE ? OR description LIKE ?)
+           AND (LOWER(COALESCE(title, '')) LIKE ?
+                OR LOWER(COALESCE(certificate_no, '')) LIKE ?
+                OR LOWER(COALESCE(issuing_body, '')) LIKE ?
+                OR LOWER(COALESCE(description, '')) LIKE ?)
          ORDER BY sort_order ASC, id ASC
          LIMIT 12`,
         [like, like, like, like]
@@ -236,15 +245,21 @@ router.get('/search', async (req, res) => {
       safeQuery(
         `SELECT id, hs_code, product_name, category, gst_export_incentive, standard_description
          FROM hs_codes
-         WHERE hs_code LIKE ? OR product_name LIKE ? OR category LIKE ? OR standard_description LIKE ?
-         ORDER BY CASE WHEN hs_code LIKE ? THEN 0 ELSE 1 END, id ASC
+         WHERE LOWER(COALESCE(hs_code, '')) LIKE ?
+            OR LOWER(COALESCE(product_name, '')) LIKE ?
+            OR LOWER(COALESCE(category, '')) LIKE ?
+            OR LOWER(COALESCE(standard_description, '')) LIKE ?
+         ORDER BY CASE WHEN LOWER(COALESCE(hs_code, '')) LIKE ? THEN 0 ELSE 1 END, id ASC
          LIMIT 15`,
         [like, like, like, like, prefix]
       ),
       safeQuery(
         `SELECT id, question, answer, category
          FROM faqs
-         WHERE is_active = 1 AND (question LIKE ? OR answer LIKE ? OR category LIKE ?)
+         WHERE is_active = 1
+           AND (LOWER(COALESCE(question, '')) LIKE ?
+                OR LOWER(COALESCE(answer, '')) LIKE ?
+                OR LOWER(COALESCE(category, '')) LIKE ?)
          ORDER BY sort_order ASC, id ASC
          LIMIT 12`,
         [like, like, like]
@@ -252,7 +267,11 @@ router.get('/search', async (req, res) => {
       safeQuery(
         `SELECT id, title, category, category_slug, image, location, badge, description
          FROM gallery_items
-         WHERE is_active = 1 AND (title LIKE ? OR category LIKE ? OR location LIKE ? OR description LIKE ?)
+         WHERE is_active = 1
+           AND (LOWER(COALESCE(title, '')) LIKE ?
+                OR LOWER(COALESCE(category, '')) LIKE ?
+                OR LOWER(COALESCE(location, '')) LIKE ?
+                OR LOWER(COALESCE(description, '')) LIKE ?)
          ORDER BY sort_order ASC, id ASC
          LIMIT 12`,
         [like, like, like, like]
@@ -261,7 +280,10 @@ router.get('/search', async (req, res) => {
         `SELECT b.id, b.title, b.slug, b.excerpt, b.published_at, c.name AS category_name
          FROM blogs b
          LEFT JOIN blog_categories c ON b.category_id = c.id
-         WHERE b.is_published = 1 AND (b.title LIKE ? OR b.excerpt LIKE ? OR b.content LIKE ?)
+         WHERE b.is_published = 1
+           AND (LOWER(COALESCE(b.title, '')) LIKE ?
+                OR LOWER(COALESCE(b.excerpt, '')) LIKE ?
+                OR LOWER(COALESCE(b.content, '')) LIKE ?)
          ORDER BY b.published_at DESC
          LIMIT 10`,
         [like, like, like]
