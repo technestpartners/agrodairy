@@ -7,7 +7,7 @@ export default function FloatingActions() {
       {/* Direct Phone Call Button */}
       <a
         href="tel:+919023363680"
-        className="group pointer-events-auto relative w-12 h-12 rounded-full bg-brand-deep hover:bg-[#002622] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 border border-white/20"
+        className="group pointer-events-auto relative w-12 h-12 rounded-full bg-brand-deep hover:bg-[#0D2812] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 border border-white/20"
         title="Call Export Director J.P. Vora"
       >
         <Phone className="w-5 h-5 group-hover:rotate-12 transition-transform" />
@@ -27,7 +27,7 @@ export default function FloatingActions() {
         {/* Subtle pulsing ping ring */}
         <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping pointer-events-none" />
         <MessageSquare className="w-6 h-6 fill-current relative z-10" />
-        <span className="absolute right-15 whitespace-nowrap bg-[#0C2422] text-white text-xs font-ui font-bold px-3 py-1.5 rounded-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity shadow-xl border border-white/10 flex items-center gap-1.5">
+        <span className="absolute right-15 whitespace-nowrap bg-[#122414] text-white text-xs font-ui font-bold px-3 py-1.5 rounded-xl opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity shadow-xl border border-white/10 flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
           <span>Chat with Export Desk</span>
         </span>

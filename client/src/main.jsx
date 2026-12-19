@@ -21,15 +21,15 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif' }}>
-          <h2 style={{ color: '#003732' }}>Something went wrong loading Agro Dairy Export</h2>
-          <p style={{ color: '#4D6765', fontSize: '14px' }}>
+          <h2 style={{ color: '#143A1C' }}>Something went wrong loading Agro Dairy Export</h2>
+          <p style={{ color: '#4B614D', fontSize: '14px' }}>
             {this.state.error?.message || 'An unexpected error occurred.'}
           </p>
           <button
             onClick={() => window.location.reload()}
             style={{
               marginTop: '1rem',
-              backgroundColor: '#00A79D',
+              backgroundColor: '#1E6B2B',
               color: '#fff',
               border: 'none',
               padding: '10px 20px',

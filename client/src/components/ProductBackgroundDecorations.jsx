@@ -141,11 +141,11 @@ export function HeroBgDecorations() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
       {/* Precision Geometric Micro-Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.12]" />
+      <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.12]" />
 
       {/* Atmospheric Ambient Glow Orbs */}
-      <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#00A79D]/12 via-[#5EEAD4]/08 to-transparent rounded-full blur-3xl" />
-      <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#F5B800]/12 via-amber-200/08 to-transparent rounded-full blur-3xl" />
+      <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#1E6B2B]/12 via-[#9AE66E]/08 to-transparent rounded-full blur-3xl" />
+      <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#E8A300]/12 via-amber-200/08 to-transparent rounded-full blur-3xl" />
 
     </div>
   );
@@ -246,7 +246,7 @@ export function WhyUsBgDecorations() {
 
       {/* Bottom-Left: Golden Pure Cow Ghee with Amber Luminous Aura */}
       <div className="absolute bottom-2 left-2 sm:left-6 lg:left-10 w-60 sm:w-72 lg:w-84 h-60 sm:h-72 lg:h-84">
-        <div className="absolute inset-8 bg-gradient-to-tr from-[#F5B800]/18 to-amber-200/30 rounded-full blur-3xl" />
+        <div className="absolute inset-8 bg-gradient-to-tr from-[#E8A300]/18 to-amber-200/30 rounded-full blur-3xl" />
         <div
           className="relative w-full h-full mix-blend-multiply opacity-22 sm:opacity-26 lg:opacity-30"
           style={{
@@ -268,7 +268,7 @@ export function RfqBgDecorations() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
       {/* Top Left: Subtle Container Route Line */}
-      <div className="absolute top-8 left-8 text-xs font-mono tracking-widest text-[#00A79D]/18 hidden lg:block">
+      <div className="absolute top-8 left-8 text-xs font-mono tracking-widest text-[#1E6B2B]/18 hidden lg:block">
         MUNDRA GATEWAY ➔ JEBEL ALI ➔ ROTTERDAM ➔ GLOBAL DISCHARGE
       </div>
 
@@ -296,11 +296,11 @@ export function CertificationsBgDecorations() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
       {/* Precision Geometric Micro-Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.05]" />
+      <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.05]" />
 
       {/* Soft Ambient Radial Glows */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#00A79D]/5 rounded-full blur-3xl" />
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#F5B800]/5 rounded-full blur-3xl" />
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#1E6B2B]/5 rounded-full blur-3xl" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-[#E8A300]/5 rounded-full blur-3xl" />
     </div>
   );
 }
@@ -427,15 +427,15 @@ export const RealHeroProductElements = HeroBgDecorations;
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
         {/* Precision Geometric Micro-Grid (Home Standard) */}
-        <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-[0.14]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-[0.14]" />
 
         {/* Atmospheric Ambient Glow Orbs */}
-        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#00A79D]/14 via-[#5EEAD4]/08 to-transparent rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#F5B800]/14 via-amber-200/08 to-transparent rounded-full blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#1E6B2B]/14 via-[#9AE66E]/08 to-transparent rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#E8A300]/14 via-amber-200/08 to-transparent rounded-full blur-3xl" />
 
         {/* Subtle Maritime Coordinates & Trajectory Ticker */}
-        <div className="absolute top-5 left-8 text-[11px] font-mono tracking-widest text-[#00A79D]/25 hidden lg:flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00A79D] animate-ping" />
+        <div className="absolute top-5 left-8 text-[11px] font-mono tracking-widest text-[#1E6B2B]/25 hidden lg:flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1E6B2B] animate-ping" />
           <span>SURAT HQ ➔ MUNDRA &amp; HAZIRA SEAPORTS ➔ 30+ GLOBAL DESTINATION HUBS</span>
         </div>
 
@@ -487,8 +487,8 @@ export const RealHeroProductElements = HeroBgDecorations;
   export function AboutStoryDecorations() {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.08]" />
-        <div className="absolute top-1/4 -right-24 w-96 h-96 bg-[#00A79D]/8 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.08]" />
+        <div className="absolute top-1/4 -right-24 w-96 h-96 bg-[#1E6B2B]/8 rounded-full blur-3xl" />
         <div className="absolute bottom-10 -left-20 w-80 h-80 bg-amber-200/15 rounded-full blur-3xl" />
 
         {/* Right Flank: Green Moong Botanical Watermark */}
@@ -511,13 +511,13 @@ export const RealHeroProductElements = HeroBgDecorations;
   export function AboutTeamDecorations() {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.08]" />
-        <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#00A79D]/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[#F5B800]/10 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.08]" />
+        <div className="absolute -top-24 -left-24 w-80 h-80 bg-[#1E6B2B]/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-[#E8A300]/10 rounded-full blur-3xl" />
 
         {/* Bottom-Right: Pure Dairy Ghee Luminous Aura Watermark */}
         <div className="absolute -bottom-10 right-2 sm:right-6 lg:right-12 w-60 sm:w-72 lg:w-84 h-60 sm:h-72 lg:h-84 pointer-events-none">
-          <div className="absolute inset-8 bg-gradient-to-tr from-[#F5B800]/20 to-amber-200/30 rounded-full blur-3xl" />
+          <div className="absolute inset-8 bg-gradient-to-tr from-[#E8A300]/20 to-amber-200/30 rounded-full blur-3xl" />
           <div
             className="relative w-full h-full mix-blend-multiply opacity-22 sm:opacity-26 lg:opacity-30"
             style={{
@@ -535,7 +535,7 @@ export const RealHeroProductElements = HeroBgDecorations;
   export function AboutExpertiseDecorations() {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(#003732_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.06]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#143A1C_1px,transparent_1px)] [background-size:36px_36px] opacity-[0.06]" />
 
         {/* Top Left: Desi Chickpeas Watermark */}
         <div className="absolute top-10 left-4 sm:left-8 lg:left-12 w-56 sm:w-68 h-56 sm:h-68 pointer-events-none">
@@ -557,11 +557,11 @@ export const RealHeroProductElements = HeroBgDecorations;
   export function AboutReachDecorations() {
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.10]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.10]" />
 
         {/* Top-Right: Maritime Compass & Navigation Lines */}
         <div className="absolute -top-10 -right-10 w-80 h-80 opacity-15 hidden lg:block">
-          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[#00A79D]">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[#1E6B2B]">
             <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
             <circle cx="100" cy="100" r="70" stroke="currentColor" strokeWidth="1.5" />
             <circle cx="100" cy="100" r="45" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
@@ -603,16 +603,16 @@ export const RealHeroProductElements = HeroBgDecorations;
     return (
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
         {/* Precision Geometric Micro-Grid (Home Standard) */}
-        <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-[0.14]" />
+        <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1.2px,transparent_1.2px)] [background-size:32px_32px] opacity-[0.14]" />
 
         {/* Atmospheric Ambient Glow Orbs */}
-        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#00A79D]/14 via-[#5EEAD4]/08 to-transparent rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#F5B800]/14 via-amber-200/08 to-transparent rounded-full blur-3xl" />
+        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] bg-gradient-to-br from-[#1E6B2B]/14 via-[#9AE66E]/08 to-transparent rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-32 w-[460px] h-[460px] bg-gradient-to-tr from-[#E8A300]/14 via-amber-200/08 to-transparent rounded-full blur-3xl" />
 
         {/* Subtle Maritime Coordinates & Trajectory Ticker */}
         {ticker && (
-          <div className="absolute top-5 left-8 text-[11px] font-mono tracking-widest text-[#00A79D]/25 hidden lg:flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00A79D] animate-ping" />
+          <div className="absolute top-5 left-8 text-[11px] font-mono tracking-widest text-[#1E6B2B]/25 hidden lg:flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1E6B2B] animate-ping" />
             <span>{ticker}</span>
           </div>
         )}

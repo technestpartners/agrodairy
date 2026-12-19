@@ -7,48 +7,49 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Logo color palette (sampled directly from logo.png: #00A79D Teal & #003732 Deep Pine)
+        // Agro Forest Green & Harvest Gold theme palette
         brand: {
-          primary: '#00A79D',   // Logo Teal / Persian Green ("AGRO" & Leaves)
-          'primary-dark': '#008C84',
-          deep: '#003732',      // Logo Deep Pine Spruce ("DAIRY" & "EXPORT LLP")
-          'deep-dark': '#002622',
-          secondary: '#008C84', // Mid teal tone
-          accent: '#E6F7F5',    // Light teal mint tint for pills & badges
-          'accent-hover': '#D4F1EE',
-          cream: '#F4F9F8',     // Soft modern off-white tint matching teal
-          ivory: '#FFFFFF',     // Clean white
-          text: '#0C2422',      // High-contrast deep pine dark text
-          muted: '#4D6765',     // Secondary/muted text with logo tint
-          gold: '#F5B800',      // Warm golden accent
-          border: '#D4ECE9',    // Subtle soft teal border
+          primary: '#1E6B2B',   // Agro Forest Green
+          'primary-dark': '#165320',
+          leaf: '#4FA82A',      // Vibrant Agro Leaf Green
+          deep: '#143A1C',      // Deep Forest Pine
+          'deep-dark': '#0D2812',
+          secondary: '#2E7D32', // Botanical Green
+          accent: '#EAF4DF',    // Soft Fresh Leaf Tint for pills & badges
+          'accent-hover': '#DCECCB',
+          cream: '#F4F8EC',     // Warm Harvest Cream-Pistachio tint
+          ivory: '#FAFBF6',     // Warm Harvest Ivory
+          text: '#122414',      // High-contrast deep botanical olive-black text
+          muted: '#4B614D',     // Muted botanical slate text
+          gold: '#E8A300',      // Warm Harvest Golden Amber
+          border: '#D4E4C5',    // Subtle botanical green border
         },
-        // Legacy elysium tokens mapped to logo palette
+        // Legacy elysium tokens mapped to Agro Forest Green & Gold palette
         elysium: {
-          dark: '#002622',
-          green: '#003732',       // Logo Deep Pine
-          lightgreen: '#008C84',  // Mid Teal
-          lime: '#00A79D',        // Logo Teal
-          yellow: '#F5B800',
-          yellowhover: '#E0A800',
+          dark: '#0D2812',
+          green: '#143A1C',
+          lightgreen: '#2E7D32',
+          lime: '#4FA82A',
+          yellow: '#E8A300',
+          yellowhover: '#D19100',
           orange: '#E07F0B',
-          cream: '#F4F9F8',
-          tint: '#E6F7F5',
-          tintborder: '#D4ECE9',
+          cream: '#F4F8EC',
+          tint: '#EAF4DF',
+          tintborder: '#D4E4C5',
         },
-        // Agro color system remapped directly to logo teal (#00A79D) & deep pine (#003732)
+        // Agro color system remapped to Forest Green & Harvest Leaf Green
         agro: {
-          50: '#EBF7F6',
-          100: '#CCECE9',
-          200: '#99D9D5',
-          300: '#66C5C0',
-          400: '#00A79D',         // Logo Primary Teal
-          500: '#008C84',         // Secondary Teal
-          600: '#006B64',
-          700: '#00544D',
-          800: '#003732',         // Logo Deep Pine
-          900: '#002622',         // Deep Pine Dark
-          950: '#001A17',
+          50: '#F4F8EC',
+          100: '#EAF4DF',
+          200: '#D4E4C5',
+          300: '#A5CD8A',
+          400: '#4FA82A',       // Vibrant Leaf Green
+          500: '#1E6B2B',       // Primary Agro Forest Green
+          600: '#165320',
+          700: '#14481D',
+          800: '#143A1C',       // Deep Forest Pine
+          900: '#0D2812',
+          950: '#081C0B',
         },
         gold: {
           50: '#fffdf0',
@@ -115,20 +116,20 @@ export default {
         'slide-in-right': 'slideInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
       boxShadow: {
-        'glow-teal': '0 0 25px -5px rgba(0, 167, 157, 0.40)',
-        'glow-deep': '0 0 30px -8px rgba(0, 55, 50, 0.35)',
-        'glow-yellow': '0 0 25px -5px rgba(245, 184, 0, 0.45)',
-        'glow-lime': '0 0 25px -5px rgba(0, 167, 157, 0.35)',
-        'glow-green': '0 0 30px -8px rgba(0, 55, 50, 0.25)',
-        'soft-xl': '0 20px 40px -15px rgba(0, 55, 50, 0.08)',
-        'card-hover': '0 22px 35px -10px rgba(0, 55, 50, 0.15)',
-        'card-premium': '0 4px 24px 0 rgba(0, 55, 50, 0.08)',
-        'nav': '0 2px 24px 0 rgba(0, 55, 50, 0.06)',
+        'glow-teal': '0 0 25px -5px rgba(79, 168, 42, 0.40)',
+        'glow-deep': '0 0 30px -8px rgba(20, 58, 28, 0.35)',
+        'glow-yellow': '0 0 25px -5px rgba(232, 163, 0, 0.45)',
+        'glow-lime': '0 0 25px -5px rgba(79, 168, 42, 0.35)',
+        'glow-green': '0 0 30px -8px rgba(20, 58, 28, 0.25)',
+        'soft-xl': '0 20px 40px -15px rgba(20, 58, 28, 0.08)',
+        'card-hover': '0 22px 35px -10px rgba(20, 58, 28, 0.15)',
+        'card-premium': '0 4px 24px 0 rgba(20, 58, 28, 0.08)',
+        'nav': '0 2px 24px 0 rgba(20, 58, 28, 0.06)',
       },
       backgroundImage: {
-        'hero-gradient': 'linear-gradient(135deg, #001A17 0%, #003732 50%, #00A79D 100%)',
-        'section-gradient': 'linear-gradient(180deg, #F4F9F8 0%, #FFFFFF 100%)',
-        'green-pattern': 'radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.3) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.15) 0px, transparent 50%)',
+        'hero-gradient': 'linear-gradient(135deg, #0D2812 0%, #143A1C 50%, #4FA82A 100%)',
+        'section-gradient': 'linear-gradient(180deg, #F4F8EC 0%, #FFFFFF 100%)',
+        'green-pattern': 'radial-gradient(at 0% 0%, rgba(79, 168, 42, 0.28) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(232, 163, 0, 0.18) 0px, transparent 50%)',
       }
     },
   },

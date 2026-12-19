@@ -28,40 +28,40 @@
   }
 
   ::selection {
-    background-color: #E6F7F5;
-    color: #003732;
+    background-color: #EAF4DF;
+    color: #143A1C;
   }
 }
 
 /* ===== HERO MESH BACKGROUND ===== */
 .mesh-agro-pattern {
-  background-color: #003732;
+  background-color: #143A1C;
   background-image:
-    radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.35) 0px, transparent 55%),
-    radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.2) 0px, transparent 55%),
-    radial-gradient(at 50% 0%, rgba(0, 55, 50, 0.85) 0px, transparent 70%);
+    radial-gradient(at 0% 0%, rgba(30, 107, 43, 0.35) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(232, 163, 0, 0.2) 0px, transparent 55%),
+    radial-gradient(at 50% 0%, rgba(20, 58, 28, 0.85) 0px, transparent 70%);
 }
 
 /* ===== CUSTOM PRODUCT BACKGROUND PATTERNS ===== */
 .bg-grain-watermark {
-  background-image: radial-gradient(rgba(0, 167, 157, 0.08) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(30, 107, 43, 0.08) 1.2px, transparent 1.2px);
   background-size: 28px 28px;
 }
 
 .bg-agro-decor-light {
-  background-color: #F4F9F8;
+  background-color: #F4F8EC;
   background-image:
-    radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.07) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(0, 55, 50, 0.03) 0px, transparent 65%);
+    radial-gradient(at 0% 0%, rgba(30, 107, 43, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(232, 163, 0, 0.07) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(20, 58, 28, 0.03) 0px, transparent 65%);
 }
 
 .bg-agro-decor-deep {
-  background-color: #003732;
+  background-color: #143A1C;
   background-image:
-    radial-gradient(at 0% 0%, rgba(0, 167, 157, 0.28) 0px, transparent 55%),
-    radial-gradient(at 100% 100%, rgba(245, 184, 0, 0.16) 0px, transparent 55%),
-    radial-gradient(at 50% 100%, rgba(0, 38, 34, 0.8) 0px, transparent 60%);
+    radial-gradient(at 0% 0%, rgba(30, 107, 43, 0.28) 0px, transparent 55%),
+    radial-gradient(at 100% 100%, rgba(232, 163, 0, 0.16) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(13, 40, 18, 0.8) 0px, transparent 60%);
 }
 
 /* ===== GLASSMORPHISM PANELS ===== */
@@ -73,10 +73,10 @@
 }
 
 .glass-dark {
-  background: rgba(0, 55, 50, 0.90);
+  background: rgba(20, 58, 28, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0, 167, 157, 0.25);
+  border: 1px solid rgba(30, 107, 43, 0.25);
 }
 
 .glass-hero {
@@ -93,21 +93,21 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #E6F7F5;
+  background: #EAF4DF;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #00A79D;
+  background: #1E6B2B;
   border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #003732;
+  background: #143A1C;
 }
 
 /* ===== TEXT SHIMMER ===== */
 .text-shimmer {
-  background: linear-gradient(90deg, #ffffff 0%, #F5B800 50%, #ffffff 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #E8A300 50%, #ffffff 100%);
   background-size: 200% auto;
   color: transparent;
   -webkit-background-clip: text;
@@ -402,7 +402,7 @@
 
     /* ===== IMAGE OVERLAY GRADIENT ===== */
     .img-overlay-bottom {
-      background: linear-gradient(to top, rgba(0, 55, 50, 0.75) 0%, transparent 60%);
+      background: linear-gradient(to top, rgba(20, 58, 28, 0.75) 0%, transparent 60%);
     }
 
     /* ===== REDUCED MOTION ===== */
@@ -442,7 +442,7 @@
         left: calc(50% + 40px);
         right: calc(-50% + 40px);
         height: 2px;
-        background: linear-gradient(90deg, #00A79D, #E6F7F5);
+        background: linear-gradient(90deg, #1E6B2B, #EAF4DF);
       }
 
       /* ===== HERO IMAGE FLOAT & AUTO FLOAT ===== */
@@ -509,14 +509,14 @@
 
       /* ===== GRADIENT TEXT ===== */
       .text-gradient-green {
-        background: linear-gradient(135deg, #00A79D 0%, #003732 100%);
+        background: linear-gradient(135deg, #1E6B2B 0%, #143A1C 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
       }
 
       .text-gradient-gold {
-        background: linear-gradient(135deg, #F5B800 0%, #e07f0b 100%);
+        background: linear-gradient(135deg, #E8A300 0%, #e07f0b 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;

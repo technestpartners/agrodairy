@@ -82,14 +82,14 @@ export default function Gallery() {
   }, [selectedImage, handlePrev, handleNext]);
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       {/* Subtle, minimal background watermark decorations */}
       <RealProductSectionFlanks leftType="java-peanuts" rightType="black-sesame" opacity="opacity-14 lg:opacity-20" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: INFRASTRUCTURE & DISPATCH GALLERY
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-14 pb-16 sm:pt-18 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-14 pb-16 sm:pt-18 sm:pb-20 lg:pt-20 lg:pb-24 border-b border-[#D4E4C5]">
         <PageHeroDecorations
           topRightType="real-pulses"
           bottomLeftType="hulled-sesame"
@@ -99,7 +99,7 @@ export default function Gallery() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-6 font-mono">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] mb-6 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -111,18 +111,18 @@ export default function Gallery() {
 
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <Camera className="w-3.5 h-3.5 text-brand-primary" />
                 <span className="tracking-wide">FACILITIES, SORTING &amp; DISPATCHES</span>
-                <span className="text-[#4D6765]/40">•</span>
-                <span className="text-[#4D6765] font-normal">Ground Reality in Gujarat</span>
+                <span className="text-[#4B614D]/40">•</span>
+                <span className="text-[#4B614D] font-normal">Ground Reality in Gujarat</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.15] tracking-tight text-[#0C2422]">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.15] tracking-tight text-[#122414]">
                 Operational &amp; <span className="text-brand-primary">Infrastructure Gallery</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-sans max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B614D] leading-relaxed font-sans max-w-2xl">
                 Explore our Saurashtra contract farming hubs, Buhler optical color sorting machinery, analytical testing lab, climate-controlled warehousing, and ocean container vessel stuffing at Mundra and Hazira ports.
               </p>
             </div>
@@ -130,14 +130,14 @@ export default function Gallery() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/rfq"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#008A82] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#165320] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
               >
                 <span>Request Container Quote</span>
                 <ArrowRight className="w-4 h-4 text-white" />
               </Link>
               <Link
                 to="/quality/certifications"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#E6F7F5] text-[#0C2422] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4ECE9] transition-all shadow-xs"
+                className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF4DF] text-[#122414] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4E4C5] transition-all shadow-xs"
               >
                 <Award className="w-4 h-4 text-brand-primary" />
                 <span>View Certifications</span>
@@ -154,7 +154,7 @@ export default function Gallery() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
 
           {/* Results Summary Bar */}
-          <div className="flex items-center justify-between text-xs text-[#4D6765] px-1 font-mono">
+          <div className="flex items-center justify-between text-xs text-[#4B614D] px-1 font-mono">
             <div className="flex items-center gap-2 font-medium">
               <Layers className="w-4 h-4 text-brand-primary" />
               <span>
@@ -202,7 +202,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => handlePageChange(safePage - 1)}
                 disabled={safePage === 1}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-ui font-semibold border border-[#D4ECE9] bg-white text-[#0C2422] hover:bg-[#F4F9F8] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-ui font-semibold border border-[#D4E4C5] bg-white text-[#122414] hover:bg-[#F4F8EC] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Previous</span>
@@ -218,7 +218,7 @@ export default function Gallery() {
                       onClick={() => handlePageChange(page)}
                       className={`w-9 h-9 rounded-full text-xs font-mono font-bold transition cursor-pointer ${isCurrent
                         ? 'bg-brand-primary text-white shadow-sm'
-                        : 'bg-[#F4F9F8] text-[#4D6765] hover:bg-[#E6F7F5] hover:text-[#0C2422] border border-[#D4ECE9]'
+                        : 'bg-[#F4F8EC] text-[#4B614D] hover:bg-[#EAF4DF] hover:text-[#122414] border border-[#D4E4C5]'
                         }`}
                     >
                       {page}
@@ -231,7 +231,7 @@ export default function Gallery() {
                 type="button"
                 onClick={() => handlePageChange(safePage + 1)}
                 disabled={safePage === totalPages}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-ui font-semibold border border-[#D4ECE9] bg-white text-[#0C2422] hover:bg-[#F4F9F8] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-ui font-semibold border border-[#D4E4C5] bg-white text-[#122414] hover:bg-[#F4F8EC] disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />
@@ -240,21 +240,21 @@ export default function Gallery() {
           )}
 
           {/* Direct Trade Desk Card */}
-          <div className="mt-12 bg-[#FAFCFB] rounded-3xl p-8 sm:p-10 border border-[#D4ECE9] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 bg-[#FAFBF6] rounded-3xl p-8 sm:p-10 border border-[#D4E4C5] shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-primary block font-ui">
                 Direct Trade Desk
               </span>
-              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#0C2422]">
+              <h3 className="font-display font-bold text-xl sm:text-2xl text-[#122414]">
                 Require specific container stuffing photos or live lot COA?
               </h3>
-              <p className="text-xs sm:text-sm text-[#4D6765] max-w-xl font-sans leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4B614D] max-w-xl font-sans leading-relaxed">
                 We provide pre-dispatch video calls, loading inspections, and SGS test certificates for every commercial container order.
               </p>
             </div>
             <Link
               to="/rfq"
-              className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#008A82] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all shrink-0"
+              className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#165320] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all shrink-0"
             >
               <span>Request Container Quote</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -326,7 +326,7 @@ export default function Gallery() {
             <Link
               to="/rfq"
               onClick={() => setSelectedImage(null)}
-              className="bg-brand-primary hover:bg-[#008A82] text-white font-ui font-bold text-xs px-5 py-2.5 rounded-full transition flex items-center gap-2 shadow-sm"
+              className="bg-brand-primary hover:bg-[#165320] text-white font-ui font-bold text-xs px-5 py-2.5 rounded-full transition flex items-center gap-2 shadow-sm"
             >
               <span>Request Container Quote</span>
               <ArrowRight className="w-3.5 h-3.5 text-white" />
@@ -354,11 +354,11 @@ export default function Gallery() {
       {/* ══════════════════════════════════════════════════════════════════════════
           BOTTOM CTA (Signature Clean Dark Pine Section matching Home Page)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#00A79D]/30 shadow-2xl mt-8">
+      <section className="bg-gradient-to-br from-[#0D2812] via-[#103216] to-[#081C0B] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#1E6B2B]/30 shadow-2xl mt-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5EEAD4] font-bold uppercase tracking-wider mb-2">
-              <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#9AE66E] font-bold uppercase tracking-wider mb-2">
+              <ShieldCheck className="w-4 h-4 text-[#9AE66E]" />
               <span>Full Container Load (FCL) &amp; Mixed Consignments</span>
             </div>
             <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
@@ -372,7 +372,7 @@ export default function Gallery() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="bg-brand-gold hover:bg-amber-400 text-[#002B26] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
+              className="bg-brand-gold hover:bg-amber-400 text-[#113318] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
             >
               Schedule Facility Visit
             </Link>

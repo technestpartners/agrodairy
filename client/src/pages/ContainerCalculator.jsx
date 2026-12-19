@@ -47,13 +47,13 @@ export default function ContainerCalculator() {
   };
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       <RealProductSectionFlanks leftType="fennel-seeds" rightType="kabuli-chickpeas" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: CONTAINER LOAD CALCULATOR (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4E4C5]">
         <PageHeroDecorations
           topRightType="java-peanuts"
           bottomLeftType="soybean-meal"
@@ -62,7 +62,7 @@ export default function ContainerCalculator() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-5 font-mono">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] mb-5 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -74,18 +74,18 @@ export default function ContainerCalculator() {
 
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <Calculator className="w-3.5 h-3.5 text-brand-primary" />
                 <span className="tracking-wide">OCEAN LOGISTICS &amp; STUFFING ENGINE</span>
-                <span className="text-[#4D6765]/40">•</span>
-                <span className="text-[#4D6765] font-normal">SOLAS VGM Compliant</span>
+                <span className="text-[#4B614D]/40">•</span>
+                <span className="text-[#4B614D] font-normal">SOLAS VGM Compliant</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#0C2422]">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#122414]">
                 Marine Container <span className="text-brand-primary">Load &amp; VGM Calculator</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-sans max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B614D] leading-relaxed font-sans max-w-2xl">
                 Estimate full container load (FCL) stuffing capacity, total bag count, gross cargo weight, and certified marine VGM across 20ft and 40ft ocean containers from Mundra and Hazira ports.
               </p>
             </div>
@@ -93,14 +93,14 @@ export default function ContainerCalculator() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/rfq"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#008A82] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#165320] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
               >
                 <span>Request FCL Quote</span>
                 <ArrowRight className="w-4 h-4 text-white" />
               </Link>
               <Link
                 to="/tools/landed-cost-calculator"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#E6F7F5] text-[#0C2422] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4ECE9] transition-all shadow-xs"
+                className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF4DF] text-[#122414] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4E4C5] transition-all shadow-xs"
               >
                 <span>Landed Cost Estimator</span>
               </Link>
@@ -116,27 +116,27 @@ export default function ContainerCalculator() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           {/* Left Column: Form Parameters */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#D4ECE9] shadow-xl space-y-6 text-[#0C2422]">
+          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#D4E4C5] shadow-xl space-y-6 text-[#122414]">
             <div className="border-b border-slate-100 pb-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-[10px] font-ui font-bold mb-2 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-[10px] font-ui font-bold mb-2 shadow-xs">
                 <Layers className="w-3 h-3 text-brand-primary" />
                 <span>CONTAINER SPECIFICATIONS</span>
               </div>
-              <h2 className="text-xl font-display font-extrabold text-[#0C2422]">
+              <h2 className="text-xl font-display font-extrabold text-[#122414]">
                 Shipment &amp; Bag Parameters
               </h2>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase">
+                <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase">
                   Container Type *
                 </label>
                 <select
                   name="container_type"
                   value={formData.container_type}
                   onChange={handleChange}
-                  className="w-full bg-[#F8FAF9] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] font-bold text-[#0C2422] focus:bg-white transition"
+                  className="w-full bg-[#F7FAF1] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] font-bold text-[#122414] focus:bg-white transition"
                 >
                   <option value="20ft">20ft Standard Dry Container (Max ~28 MT)</option>
                   <option value="40ft">40ft Standard Dry Container (Max ~28.5 MT)</option>
@@ -145,14 +145,14 @@ export default function ContainerCalculator() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase">
+                <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase">
                   Commodity Category *
                 </label>
                 <select
                   name="commodity_category"
                   value={formData.commodity_category}
                   onChange={handleChange}
-                  className="w-full bg-[#F8FAF9] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white transition text-[#0C2422]"
+                  className="w-full bg-[#F7FAF1] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white transition text-[#122414]"
                 >
                   <option value="peanuts">Peanuts &amp; Groundnut Kernels</option>
                   <option value="dairy">Pure Indian Cow &amp; Buffalo Ghee</option>
@@ -165,14 +165,14 @@ export default function ContainerCalculator() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase">
+                <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase">
                   Bag Unit Weight (KG) *
                 </label>
                 <select
                   name="bag_weight_kg"
                   value={formData.bag_weight_kg}
                   onChange={handleChange}
-                  className="w-full bg-[#F8FAF9] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white transition text-[#0C2422]"
+                  className="w-full bg-[#F7FAF1] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white transition text-[#122414]"
                 >
                   <option value="25">25 Kg Bags</option>
                   <option value="50">50 Kg Bags (Standard Export PP)</option>
@@ -181,7 +181,7 @@ export default function ContainerCalculator() {
               </div>
 
               <form onSubmit={handleCustomSubmit} className="pt-3 border-t border-slate-100">
-                <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase">
+                <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase">
                   Custom Bag Count (Optional Override)
                 </label>
                 <div className="flex gap-2">
@@ -191,7 +191,7 @@ export default function ContainerCalculator() {
                     value={formData.bag_count}
                     onChange={handleChange}
                     placeholder="Auto-calculated payload"
-                    className="w-full bg-[#F8FAF9] border border-[#D4ECE9] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white transition text-[#0C2422]"
+                    className="w-full bg-[#F7FAF1] border border-[#D4E4C5] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white transition text-[#122414]"
                   />
                   <button
                     type="submit"
@@ -207,42 +207,42 @@ export default function ContainerCalculator() {
           {/* Right Column: Calculation Results */}
           <div className="lg:col-span-7 space-y-6">
             {result && (
-              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D4ECE9] shadow-xl space-y-6 text-[#0C2422]">
+              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D4E4C5] shadow-xl space-y-6 text-[#122414]">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-[10px] font-ui font-bold mb-1 shadow-xs">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-[10px] font-ui font-bold mb-1 shadow-xs">
                       <span>OPTIMAL CALCULATED PAYLOAD</span>
                     </div>
-                    <h3 className="text-2xl font-display font-extrabold text-[#0C2422]">
+                    <h3 className="text-2xl font-display font-extrabold text-[#122414]">
                       {result.container_name}
                     </h3>
                   </div>
-                  <div className="text-left sm:text-right bg-[#E6F7F5] px-4 py-2 rounded-2xl border border-[#BBE5E1]">
+                  <div className="text-left sm:text-right bg-[#EAF4DF] px-4 py-2 rounded-2xl border border-[#BED9A7]">
                     <span className="text-2xl font-black text-brand-primary font-mono block leading-none">{result.total_bags}</span>
-                    <span className="text-[11px] text-[#4D6765] font-mono">Total Bags Loaded</span>
+                    <span className="text-[11px] text-[#4B614D] font-mono">Total Bags Loaded</span>
                   </div>
                 </div>
 
                 {/* 3 Large KPI Bento Metric Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-[#F8FAF9] p-5 rounded-2xl border border-[#D4ECE9] space-y-1">
-                    <span className="text-xs text-[#4D6765] font-mono uppercase font-bold">Net Cargo Weight</span>
-                    <div className="text-2xl font-black font-mono text-[#0C2422]">
+                  <div className="bg-[#F7FAF1] p-5 rounded-2xl border border-[#D4E4C5] space-y-1">
+                    <span className="text-xs text-[#4B614D] font-mono uppercase font-bold">Net Cargo Weight</span>
+                    <div className="text-2xl font-black font-mono text-[#122414]">
                       {result.net_cargo_mt} <span className="text-xs text-slate-500 font-normal">MT</span>
                     </div>
-                    <span className="text-[11px] text-[#4D6765] block">{result.net_cargo_kg?.toLocaleString()} KG</span>
+                    <span className="text-[11px] text-[#4B614D] block">{result.net_cargo_kg?.toLocaleString()} KG</span>
                   </div>
 
-                  <div className="bg-[#F8FAF9] p-5 rounded-2xl border border-[#D4ECE9] space-y-1">
-                    <span className="text-xs text-[#4D6765] font-mono uppercase font-bold">Gross Verified VGM</span>
+                  <div className="bg-[#F7FAF1] p-5 rounded-2xl border border-[#D4E4C5] space-y-1">
+                    <span className="text-xs text-[#4B614D] font-mono uppercase font-bold">Gross Verified VGM</span>
                     <div className="text-2xl font-black font-mono text-emerald-700">
                       {result.vgm_mt} <span className="text-xs text-emerald-600 font-normal">MT</span>
                     </div>
                     <span className="text-[11px] text-slate-500 block">Includes Tare &amp; Dunnage</span>
                   </div>
 
-                  <div className="bg-[#F8FAF9] p-5 rounded-2xl border border-[#D4ECE9] space-y-1">
-                    <span className="text-xs text-[#4D6765] font-mono uppercase font-bold">Volume Filled</span>
+                  <div className="bg-[#F7FAF1] p-5 rounded-2xl border border-[#D4E4C5] space-y-1">
+                    <span className="text-xs text-[#4B614D] font-mono uppercase font-bold">Volume Filled</span>
                     <div className="text-2xl font-black font-mono text-brand-primary">
                       {result.volume_utilization_pct || 94}%
                     </div>
@@ -253,24 +253,24 @@ export default function ContainerCalculator() {
                 {/* Visual Payload Meter */}
                 <div className="space-y-2 pt-2">
                   <div className="flex justify-between text-xs font-mono font-bold">
-                    <span className="text-[#0C2422]">Safe Weight Utilization</span>
+                    <span className="text-[#122414]">Safe Weight Utilization</span>
                     <span className="text-emerald-700">{result.weight_utilization_pct || 96}% of Max Payload</span>
                   </div>
-                  <div className="h-3 w-full bg-[#E6F7F5]/50 rounded-full overflow-hidden border border-[#D4ECE9]">
+                  <div className="h-3 w-full bg-[#EAF4DF]/50 rounded-full overflow-hidden border border-[#D4E4C5]">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-500 to-[#00A79D] rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-emerald-500 to-[#1E6B2B] rounded-full transition-all duration-500"
                       style={{ width: `${Math.min(100, result.weight_utilization_pct || 96)}%` }}
                     />
                   </div>
                 </div>
 
                 {/* Dunnage & Marine Packing Recommendations */}
-                <div className="bg-[#F4F9F8] rounded-2xl p-5 border border-[#D4ECE9] space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#0C2422]">
+                <div className="bg-[#F4F8EC] rounded-2xl p-5 border border-[#D4E4C5] space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#122414]">
                     <ShieldCheck className="w-4 h-4 text-brand-primary" />
                     <span>Recommended Maritime Protection:</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#4D6765]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#4B614D]">
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>{result.desiccant_poles || '8x 1kg'} Calcium Chloride Poles</span>
@@ -292,7 +292,7 @@ export default function ContainerCalculator() {
 
                 {/* Commercial Action Links */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
-                  <span className="text-xs text-[#4D6765]">
+                  <span className="text-xs text-[#4B614D]">
                     Ready to book this container stuffing configuration?
                   </span>
                   <Link
@@ -311,11 +311,11 @@ export default function ContainerCalculator() {
       {/* ══════════════════════════════════════════════════════════════════════════
           BOTTOM CTA (Signature Clean Dark Pine Section)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#00A79D]/30 shadow-2xl mt-12">
+      <section className="bg-gradient-to-br from-[#0D2812] via-[#103216] to-[#081C0B] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#1E6B2B]/30 shadow-2xl mt-12">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5EEAD4] font-bold uppercase tracking-wider mb-2">
-              <Anchor className="w-4 h-4 text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#9AE66E] font-bold uppercase tracking-wider mb-2">
+              <Anchor className="w-4 h-4 text-[#9AE66E]" />
               <span>Mixed Commodity FCL Stuffed on Request</span>
             </div>
             <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
@@ -329,7 +329,7 @@ export default function ContainerCalculator() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               to="/rfq"
-              className="bg-brand-gold hover:bg-amber-400 text-[#002B26] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
+              className="bg-brand-gold hover:bg-amber-400 text-[#113318] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
             >
               Request Custom Load RFQ
             </Link>

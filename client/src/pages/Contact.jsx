@@ -115,14 +115,14 @@ export default function Contact() {
   };
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       {/* Real commodity photographic background flanks */}
       <RealProductSectionFlanks leftType="white-sesame" rightType="desi-chickpeas" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: EXECUTIVE TRADE DESK COORDINATION (Clean & Minimal Home Standard)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4E4C5]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
         <PageHeroDecorations
           topRightType="cumin-seeds"
@@ -133,7 +133,7 @@ export default function Contact() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-5 font-mono">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] mb-5 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -144,19 +144,19 @@ export default function Contact() {
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-4">
               {/* Home Standard Pill Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="tracking-wide">EXPORT DESK LIVE</span>
-                <span className="text-[#00A79D]/40">•</span>
-                <span className="text-[#4D6765] font-normal">Mon - Sat: 09:00 - 19:30 IST (Average Reply &lt; 2 Hrs)</span>
+                <span className="text-[#1E6B2B]/40">•</span>
+                <span className="text-[#4B614D] font-normal">Mon - Sat: 09:00 - 19:30 IST (Average Reply &lt; 2 Hrs)</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#0C2422]">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#122414]">
                 Connect Directly with our{' '}
                 <span className="text-brand-primary">Global Export Merchandisers</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-sans max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B614D] leading-relaxed font-sans max-w-2xl">
                 Commercial and trade coordination for international buyers, food processors, supermarkets, and commodity importers. Headquartered in Surat, Gujarat with origin packing stations and immediate seaport access to Hazira and Mundra.
               </p>
             </div>
@@ -191,27 +191,27 @@ export default function Contact() {
       <section className="relative z-20 -mt-12 sm:-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Desk 1: Commercial Sales */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4E4C5] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-brand-primary flex items-center justify-center mb-4 border border-[#BBE5E1]">
+              <div className="w-11 h-11 rounded-2xl bg-[#EAF4DF] text-brand-primary flex items-center justify-center mb-4 border border-[#BED9A7]">
                 <Building2 className="w-5 h-5" />
               </div>
               <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
                 COMMERCIAL MERCHANDISING
               </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+              <h3 className="font-display font-bold text-base text-[#122414] mt-1">
                 J.P. Vora (Managing Partner)
               </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+              <p className="text-xs text-[#4B614D] mt-1.5 leading-relaxed font-sans">
                 Container contracts, CIF/FOB pricing sheets, Incoterm negotiations, and annual supply agreements.
               </p>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-              <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#0C2422] hover:text-brand-primary transition-colors font-bold">
+            <div className="pt-4 mt-4 border-t border-[#D4E4C5] space-y-1.5 text-xs font-mono">
+              <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="flex items-center gap-2 text-[#122414] hover:text-brand-primary transition-colors font-bold">
                 <Phone className="w-3.5 h-3.5 text-brand-primary" />
                 <span>{settings?.contact_phone || '+91 90233 63680'}</span>
               </a>
-              <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4D6765] hover:text-brand-primary transition-colors truncate">
+              <a href={`mailto:${settings?.contact_email || 'agrodairyexportllp@gmail.com'}`} className="flex items-center gap-2 text-[#4B614D] hover:text-brand-primary transition-colors truncate">
                 <Mail className="w-3.5 h-3.5 text-brand-primary" />
                 <span className="truncate">{settings?.contact_email || 'agrodairyexportllp@gmail.com'}</span>
               </a>
@@ -219,27 +219,27 @@ export default function Contact() {
           </div>
 
           {/* Desk 2: Ocean Logistics */}
-          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
+          <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4E4C5] hover:shadow-md hover:border-brand-primary/40 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="w-11 h-11 rounded-2xl bg-[#E6F7F5] text-teal-700 flex items-center justify-center mb-4 border border-[#BBE5E1]">
+              <div className="w-11 h-11 rounded-2xl bg-[#EAF4DF] text-green-700 flex items-center justify-center mb-4 border border-[#BED9A7]">
                 <Anchor className="w-5 h-5" />
               </div>
-              <span className="text-[10px] font-mono font-bold text-teal-700 uppercase tracking-wider">
+              <span className="text-[10px] font-mono font-bold text-green-700 uppercase tracking-wider">
                 OCEAN FREIGHT &amp; PORTS
               </span>
-              <h3 className="font-display font-bold text-base text-[#0C2422] mt-1">
+              <h3 className="font-display font-bold text-base text-[#122414] mt-1">
                 Port Operations &amp; BL Desk
               </h3>
-              <p className="text-xs text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+              <p className="text-xs text-[#4B614D] mt-1.5 leading-relaxed font-sans">
                 Container stuffing, silica gel desiccant placement, draft BL issuance, and vessel tracking.
               </p>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#D4ECE9] space-y-1.5 text-xs font-mono">
-              <div className="text-[#0C2422] font-bold flex items-center gap-2">
+            <div className="pt-4 mt-4 border-t border-[#D4E4C5] space-y-1.5 text-xs font-mono">
+              <div className="text-[#122414] font-bold flex items-center gap-2">
                 <Truck className="w-3.5 h-3.5 text-brand-primary" />
                 <span>Hazira &amp; Mundra Gateways</span>
               </div>
-              <div className="text-[#4D6765] flex items-center gap-2">
+              <div className="text-[#4B614D] flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-brand-primary" />
                 <span>Daily Stuffing Reports Sent</span>
               </div>
@@ -258,34 +258,34 @@ export default function Contact() {
           {/* =====================================================================
               LEFT COLUMN: ADVANCED COMMERCIAL INQUIRY & SAMPLE REQUEST FORM
               ===================================================================== */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-[#D4ECE9] shadow-sm space-y-8">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-[#D4E4C5] shadow-sm space-y-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>COMMERCIAL INQUIRY DISPATCH</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display font-black text-[#0C2422] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-display font-black text-[#122414] tracking-tight">
                 Submit Trade &amp; Sample Request
               </h2>
-              <p className="text-xs sm:text-sm text-[#4D6765] mt-1.5 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-[#4B614D] mt-1.5 leading-relaxed font-sans">
                 Complete the parameters below to connect with our trading leads. You will receive an official response and initial specification sheet within 2 - 6 business hours.
               </p>
             </div>
 
             {submitted ? (
-              <div className="bg-[#E6F7F5] border border-[#BBE5E1] rounded-3xl p-8 text-center space-y-4">
-                <div className="w-16 h-16 bg-[#00A79D] text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-[#00A79D]/30">
+              <div className="bg-[#EAF4DF] border border-[#BED9A7] rounded-3xl p-8 text-center space-y-4">
+                <div className="w-16 h-16 bg-[#1E6B2B] text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-[#1E6B2B]/30">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
                   <span className="text-xs font-mono font-bold text-brand-primary uppercase tracking-widest">
                     DISPATCH VERIFIED
                   </span>
-                  <h3 className="font-display font-black text-2xl text-[#0C2422] mt-1">
+                  <h3 className="font-display font-black text-2xl text-[#122414] mt-1">
                     Inquiry Reference: {inquiryRef}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#4D6765] max-w-md mx-auto mt-2 leading-relaxed font-sans">
-                    Thank you, <strong className="text-[#0C2422]">{formData.name}</strong>. Your commercial inquiry regarding <strong className="text-[#0C2422]">{formData.commodity}</strong> has been transmitted directly to Managing Partner J.P. Vora and the export merchandising desk.
+                  <p className="text-xs sm:text-sm text-[#4B614D] max-w-md mx-auto mt-2 leading-relaxed font-sans">
+                    Thank you, <strong className="text-[#122414]">{formData.name}</strong>. Your commercial inquiry regarding <strong className="text-[#122414]">{formData.commodity}</strong> has been transmitted directly to Managing Partner J.P. Vora and the export merchandising desk.
                   </p>
                 </div>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -304,7 +304,7 @@ export default function Contact() {
                       setSubmitted(false);
                       setFormData(prev => ({ ...prev, message: '' }));
                     }}
-                    className="bg-white hover:bg-slate-50 text-[#0C2422] font-bold text-xs px-4 py-3 rounded-full border border-[#D4ECE9] transition"
+                    className="bg-white hover:bg-slate-50 text-[#122414] font-bold text-xs px-4 py-3 rounded-full border border-[#D4E4C5] transition"
                   >
                     Send Another Message
                   </button>
@@ -320,7 +320,7 @@ export default function Contact() {
 
                 {/* 1. Inquiry Type Selector Pills */}
                 <div>
-                  <label className="block text-xs font-bold text-[#0C2422] mb-2 font-mono uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#122414] mb-2 font-mono uppercase tracking-wider">
                     Select Nature of Inquiry *
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -330,8 +330,8 @@ export default function Contact() {
                         key={type}
                         onClick={() => handleInquiryTypeSelect(type)}
                         className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 text-left ${formData.inquiryType === type
-                          ? 'bg-[#021814] text-white shadow-md font-bold border border-brand-primary'
-                          : 'bg-[#FAFCFB] hover:bg-slate-100 text-[#4D6765] border border-[#D4ECE9]'
+                          ? 'bg-[#0D2812] text-white shadow-md font-bold border border-brand-primary'
+                          : 'bg-[#FAFBF6] hover:bg-slate-100 text-[#4B614D] border border-[#D4E4C5]'
                           }`}
                       >
                         {type}
@@ -343,7 +343,7 @@ export default function Contact() {
                 {/* 2. Contact Name & Company */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Contact Name *
                     </label>
                     <input
@@ -353,11 +353,11 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="e.g. Tariq Al-Mansoor"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Company / Importer Name *
                     </label>
                     <input
@@ -367,7 +367,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="e.g. Gulf Food Trading LLC"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     />
                   </div>
                 </div>
@@ -375,7 +375,7 @@ export default function Contact() {
                 {/* 3. Email & Phone / WhatsApp */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Corporate Email *
                     </label>
                     <input
@@ -385,11 +385,11 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="buyer@company.com"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Phone / WhatsApp (with country code) *
                     </label>
                     <input
@@ -399,7 +399,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       placeholder="+971 50 123 4567"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     />
                   </div>
                 </div>
@@ -407,14 +407,14 @@ export default function Contact() {
                 {/* 4. Commodity of Interest & Destination Port */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Commodity of Interest *
                     </label>
                     <select
                       name="commodity"
                       value={formData.commodity}
                       onChange={handleChange}
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-3.5 py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-3.5 py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     >
                       {commodities.map((item) => (
                         <option key={item} value={item}>{item}</option>
@@ -422,7 +422,7 @@ export default function Contact() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                    <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                       Destination Port / Country
                     </label>
                     <input
@@ -431,14 +431,14 @@ export default function Contact() {
                       value={formData.destinationPort}
                       onChange={handleChange}
                       placeholder="e.g. Jebel Ali, Rotterdam, Haiphong"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition"
                     />
                   </div>
                 </div>
 
                 {/* 5. Detailed Commercial Specifications */}
                 <div>
-                  <label className="block text-xs font-bold text-[#0C2422] mb-1 font-mono uppercase">
+                  <label className="block text-xs font-bold text-[#122414] mb-1 font-mono uppercase">
                     Commercial Specifications &amp; Requirements *
                   </label>
                   <textarea
@@ -448,14 +448,14 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     placeholder="Specify target quantity (e.g. 2 x 20ft FCL), packaging preference (PP bags, vacuum packs), target delivery month, or specific grade counts..."
-                    className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white text-[#0C2422] transition resize-none"
+                    className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white text-[#122414] transition resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-[#021814] via-[#052822] to-[#00A79D] hover:from-[#011310] hover:to-[#008f86] text-white font-ui font-bold text-sm py-4 rounded-2xl shadow-lg shadow-[#021814]/20 transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
+                  className="w-full bg-gradient-to-r from-[#0D2812] via-[#103216] to-[#1E6B2B] hover:from-[#081C0B] hover:to-[#008f86] text-white font-ui font-bold text-sm py-4 rounded-2xl shadow-lg shadow-[#0D2812]/20 transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
                 >
                   {loading ? (
                     <span>Transmitting to Trade Merchandisers...</span>
@@ -467,7 +467,7 @@ export default function Contact() {
                   )}
                 </button>
 
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#4D6765] pt-1">
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#4B614D] pt-1">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-brand-primary" />
                     <span>Commercial Non-Disclosure Protected</span>
@@ -484,19 +484,19 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-6">
 
             {/* Card A: Corporate Headquarters & Direct Lines */}
-            <div className="bg-gradient-to-br from-[#021814] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl border border-[#00A79D]/30 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-[#00A79D]/15 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-gradient-to-br from-[#0D2812] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl border border-[#1E6B2B]/30 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-[#1E6B2B]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-[#F5B800] uppercase tracking-wider">
+                  <span className="text-[10px] font-mono font-bold text-[#E8A300] uppercase tracking-wider">
                     HEADQUARTERS (HQ)
                   </span>
                   <h3 className="font-display font-black text-xl text-white mt-0.5">
                     Surat Corporate Trade Office
                   </h3>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#5EEAD4] border border-white/15">
+                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#9AE66E] border border-white/15">
                   <MapPin className="w-5 h-5" />
                 </div>
               </div>
@@ -518,7 +518,7 @@ export default function Contact() {
                   <Phone className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-white block text-sm mb-0.5">Export Director Hotline</span>
-                    <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="text-white hover:text-[#5EEAD4] transition-colors font-mono font-bold text-sm">
+                    <a href={`tel:${(settings?.contact_phone || '+91 90233 63680').replace(/\s+/g, '')}`} className="text-white hover:text-[#9AE66E] transition-colors font-mono font-bold text-sm">
                       {settings?.contact_phone || '+91 90233 63680'} ({settings?.contact_person || 'J.P. Vora'})
                     </a>
                     <span className="block text-[11px] text-emerald-300/80 font-mono mt-0.5">
@@ -566,11 +566,11 @@ export default function Contact() {
             </div>
 
             {/* Card B: Interactive Google Maps Embed for THE FUTURE CORNER, Surat */}
-            <div className="bg-white rounded-3xl p-4 shadow-sm border border-[#D4ECE9] overflow-hidden">
+            <div className="bg-white rounded-3xl p-4 shadow-sm border border-[#D4E4C5] overflow-hidden">
               <div className="px-3 py-2 mb-2 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-brand-primary" />
-                  <span className="text-xs font-bold text-[#0C2422] font-sans">Surat HQ Location Map</span>
+                  <span className="text-xs font-bold text-[#122414] font-sans">Surat HQ Location Map</span>
                 </div>
                 <a
                   href="https://maps.google.com/?q=THE+FUTURE+CORNER,+Sarthana,+Surat,+Gujarat+395013"
@@ -583,7 +583,7 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="w-full h-56 rounded-2xl overflow-hidden border border-[#D4ECE9]">
+              <div className="w-full h-56 rounded-2xl overflow-hidden border border-[#D4E4C5]">
                 <iframe
                   title="Agro Dairy Export LLP Office Location - The Future Corner Surat"
                   width="100%"
@@ -600,13 +600,13 @@ export default function Contact() {
             </div>
 
             {/* Card C: Direct Seaport Gateways & Transit Times */}
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#D4ECE9]">
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4E4C5] space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D4E4C5]">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-brand-primary uppercase tracking-wider">
                     DIRECT ORIGIN SEA PORTS
                   </span>
-                  <h4 className="font-display font-bold text-sm text-[#0C2422]">
+                  <h4 className="font-display font-bold text-sm text-[#122414]">
                     Gujarat Seaport Gateways
                   </h4>
                 </div>
@@ -615,27 +615,27 @@ export default function Contact() {
 
               <div className="space-y-3 text-xs">
                 {/* Hazira Port */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9]">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFBF6] border border-[#D4E4C5]">
                   <div>
-                    <div className="font-bold text-[#0C2422] flex items-center gap-1.5 font-display">
+                    <div className="font-bold text-[#122414] flex items-center gap-1.5 font-display">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       <span>Hazira Port (INHAZ)</span>
                     </div>
-                    <span className="text-[11px] text-[#4D6765] font-sans">35 km from Surat • Immediate container stuffing</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">35 km from Surat • Immediate container stuffing</span>
                   </div>
-                  <span className="text-[11px] font-mono font-bold text-brand-primary bg-[#E6F7F5] border border-[#BBE5E1] px-2 py-1 rounded-lg">
+                  <span className="text-[11px] font-mono font-bold text-brand-primary bg-[#EAF4DF] border border-[#BED9A7] px-2 py-1 rounded-lg">
                     Fastest GCC/Africa
                   </span>
                 </div>
 
                 {/* Mundra Port */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9]">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFBF6] border border-[#D4E4C5]">
                   <div>
-                    <div className="font-bold text-[#0C2422] flex items-center gap-1.5 font-display">
+                    <div className="font-bold text-[#122414] flex items-center gap-1.5 font-display">
                       <span className="w-2 h-2 rounded-full bg-blue-500" />
                       <span>Mundra Port (INMUN)</span>
                     </div>
-                    <span className="text-[11px] text-[#4D6765] font-sans">Deep-water mega hub • Maersk / MSC / CMA CGM</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">Deep-water mega hub • Maersk / MSC / CMA CGM</span>
                   </div>
                   <span className="text-[11px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-1 rounded-lg">
                     Global Lines
@@ -643,13 +643,13 @@ export default function Contact() {
                 </div>
 
                 {/* Kandla Port */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFCFB] border border-[#D4ECE9]">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAFBF6] border border-[#D4E4C5]">
                   <div>
-                    <div className="font-bold text-[#0C2422] flex items-center gap-1.5 font-display">
+                    <div className="font-bold text-[#122414] flex items-center gap-1.5 font-display">
                       <span className="w-2 h-2 rounded-full bg-amber-500" />
                       <span>Kandla Port (INIXY)</span>
                     </div>
-                    <span className="text-[11px] text-[#4D6765] font-sans">Major bulk agricultural &amp; grain terminal</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">Major bulk agricultural &amp; grain terminal</span>
                   </div>
                   <span className="text-[11px] font-mono font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-1 rounded-lg">
                     Bulk Terminal
@@ -666,62 +666,62 @@ export default function Contact() {
       {/* ══════════════════════════════════════════════════════════════════════════
           SECTION 3: INTERNATIONAL TIMEZONE COVERAGE DESK (Clean Light Architecture)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-[#F4F9F8] text-[#0C2422] py-16 px-4 sm:px-6 lg:px-8 border-y border-[#D4ECE9]">
+      <section className="bg-[#F4F8EC] text-[#122414] py-16 px-4 sm:px-6 lg:px-8 border-y border-[#D4E4C5]">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#D4ECE9]">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#D4E4C5]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
                 <Globe2 className="w-3.5 h-3.5" />
                 <span>SYNCHRONIZED INTERNATIONAL DESK HOURS</span>
               </div>
-              <h3 className="font-display font-black text-2xl sm:text-3xl text-[#0C2422]">
+              <h3 className="font-display font-black text-2xl sm:text-3xl text-[#122414]">
                 Trading Desk Available Across Major Financial Hubs
               </h3>
             </div>
-            <p className="text-xs sm:text-sm text-[#4D6765] font-sans max-w-md">
+            <p className="text-xs sm:text-sm text-[#4B614D] font-sans max-w-md">
               Our export merchandising desk coordinates dynamically across world timezones to provide real-time FOB and CIF spot prices.
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-8">
-            <div className="bg-white rounded-3xl p-5 border border-[#D4ECE9] shadow-sm hover:shadow-md transition-all duration-200">
+            <div className="bg-white rounded-3xl p-5 border border-[#D4E4C5] shadow-sm hover:shadow-md transition-all duration-200">
               <span className="text-[10px] font-mono text-brand-primary font-bold uppercase block">
                 INDIA HQ (IST)
               </span>
-              <div className="font-mono text-2xl font-black text-[#0C2422] mt-1">
+              <div className="font-mono text-2xl font-black text-[#122414] mt-1">
                 09:00 - 19:30
               </div>
-              <span className="text-xs text-[#4D6765] block mt-1 font-sans">Surat Executive Trade Desk</span>
+              <span className="text-xs text-[#4B614D] block mt-1 font-sans">Surat Executive Trade Desk</span>
             </div>
 
-            <div className="bg-white rounded-3xl p-5 border border-[#D4ECE9] shadow-sm hover:shadow-md transition-all duration-200">
+            <div className="bg-white rounded-3xl p-5 border border-[#D4E4C5] shadow-sm hover:shadow-md transition-all duration-200">
               <span className="text-[10px] font-mono text-brand-primary font-bold uppercase block">
                 UAE &amp; GCC (GST)
               </span>
-              <div className="font-mono text-2xl font-black text-[#0C2422] mt-1">
+              <div className="font-mono text-2xl font-black text-[#122414] mt-1">
                 07:30 - 18:00
               </div>
-              <span className="text-xs text-[#4D6765] block mt-1 font-sans">Dubai / Jebel Ali Coverage</span>
+              <span className="text-xs text-[#4B614D] block mt-1 font-sans">Dubai / Jebel Ali Coverage</span>
             </div>
 
-            <div className="bg-white rounded-3xl p-5 border border-[#D4ECE9] shadow-sm hover:shadow-md transition-all duration-200">
+            <div className="bg-white rounded-3xl p-5 border border-[#D4E4C5] shadow-sm hover:shadow-md transition-all duration-200">
               <span className="text-[10px] font-mono text-brand-primary font-bold uppercase block">
                 EUROPE &amp; UK (CET/GMT)
               </span>
-              <div className="font-mono text-2xl font-black text-[#0C2422] mt-1">
+              <div className="font-mono text-2xl font-black text-[#122414] mt-1">
                 05:30 - 16:00
               </div>
-              <span className="text-xs text-[#4D6765] block mt-1 font-sans">Rotterdam / London Inquiries</span>
+              <span className="text-xs text-[#4B614D] block mt-1 font-sans">Rotterdam / London Inquiries</span>
             </div>
 
-            <div className="bg-white rounded-3xl p-5 border border-[#D4ECE9] shadow-sm hover:shadow-md transition-all duration-200">
+            <div className="bg-white rounded-3xl p-5 border border-[#D4E4C5] shadow-sm hover:shadow-md transition-all duration-200">
               <span className="text-[10px] font-mono text-brand-primary font-bold uppercase block">
                 SOUTHEAST ASIA (SGT)
               </span>
-              <div className="font-mono text-2xl font-black text-[#0C2422] mt-1">
+              <div className="font-mono text-2xl font-black text-[#122414] mt-1">
                 11:30 - 22:00
               </div>
-              <span className="text-xs text-[#4D6765] block mt-1 font-sans">Singapore / Vietnam / Manila</span>
+              <span className="text-xs text-[#4B614D] block mt-1 font-sans">Singapore / Vietnam / Manila</span>
             </div>
           </div>
         </div>
@@ -732,14 +732,14 @@ export default function Contact() {
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold mb-3 shadow-xs">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>BUYER GUIDANCE &amp; PROTOCOLS</span>
           </div>
-          <h2 className="font-display font-black text-2xl sm:text-3xl text-[#0C2422] tracking-tight">
+          <h2 className="font-display font-black text-2xl sm:text-3xl text-[#122414] tracking-tight">
             Frequently Asked Commercial Questions
           </h2>
-          <p className="text-xs sm:text-sm text-[#4D6765] max-w-lg mx-auto font-sans">
+          <p className="text-xs sm:text-sm text-[#4B614D] max-w-lg mx-auto font-sans">
             Important parameters regarding international commodity procurement, sample dispatches, and export execution.
           </p>
         </div>
@@ -748,18 +748,18 @@ export default function Contact() {
           {faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-[#D4ECE9] overflow-hidden shadow-xs hover:border-brand-primary/40 transition-all duration-200"
+              className="bg-white rounded-2xl border border-[#D4E4C5] overflow-hidden shadow-xs hover:border-brand-primary/40 transition-all duration-200"
             >
               <button
                 type="button"
                 onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-                className="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#0C2422]"
+                className="w-full p-5 text-left flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#122414]"
               >
                 <span>{faq.q}</span>
-                <ChevronDown className={`w-4 h-4 text-[#4D6765] shrink-0 transition-transform duration-300 ${activeFaq === idx ? 'rotate-180 text-brand-primary' : ''}`} />
+                <ChevronDown className={`w-4 h-4 text-[#4B614D] shrink-0 transition-transform duration-300 ${activeFaq === idx ? 'rotate-180 text-brand-primary' : ''}`} />
               </button>
               {activeFaq === idx && (
-                <div className="px-5 pb-5 text-xs sm:text-sm text-[#4D6765] leading-relaxed font-sans border-t border-[#D4ECE9]/60 pt-3">
+                <div className="px-5 pb-5 text-xs sm:text-sm text-[#4B614D] leading-relaxed font-sans border-t border-[#D4E4C5]/60 pt-3">
                   {faq.a}
                 </div>
               )}
@@ -771,11 +771,11 @@ export default function Contact() {
       {/* ══════════════════════════════════════════════════════════════════════════
           SECTION 5: BOTTOM ASSURANCE & FAST RFQ CALLOUT
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#00A79D]/30 shadow-2xl">
+      <section className="bg-gradient-to-br from-[#0D2812] via-[#103216] to-[#081C0B] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#1E6B2B]/30 shadow-2xl">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5EEAD4] font-bold uppercase tracking-wider mb-2">
-              <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#9AE66E] font-bold uppercase tracking-wider mb-2">
+              <ShieldCheck className="w-4 h-4 text-[#9AE66E]" />
               <span>Direct Origin Exporter • Zero Brokerage Intermediaries</span>
             </div>
             <h3 className="font-display font-bold text-xl sm:text-2xl text-white">
@@ -789,7 +789,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               to="/rfq"
-              className="bg-brand-gold hover:bg-amber-400 text-[#021814] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
+              className="bg-brand-gold hover:bg-amber-400 text-[#0D2812] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
             >
               Open Container RFQ Form
             </Link>

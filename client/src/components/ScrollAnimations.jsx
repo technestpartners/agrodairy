@@ -254,11 +254,11 @@ export default function ScrollAnimations() {
         className="fixed top-0 left-0 right-0 h-[3px] z-[90] pointer-events-none bg-transparent"
       >
         <div
-          className="relative h-full origin-left bg-gradient-to-r from-[#00A79D] via-[#10B981] to-[#F5B800] transition-transform duration-100 ease-out"
+          className="relative h-full origin-left bg-gradient-to-r from-[#195424] via-[#4FA82A] to-[#E8A300] transition-transform duration-100 ease-out"
           style={{ width: `${scrollProgress * 100}%` }}
         >
           {scrollProgress > 0.01 && (
-            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#F5B800] shadow-[0_0_12px_rgba(245,184,0,0.95)]" />
+            <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#E8A300] shadow-[0_0_12px_rgba(232,163,0,0.95)]" />
           )}
         </div>
       </div>
@@ -268,7 +268,7 @@ export default function ScrollAnimations() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label={`Scroll progress ${percent}%, ${activeChapter}, click to return to top`}
-        className={`fixed bottom-6 left-6 z-40 group flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-[#0C2422]/90 backdrop-blur-md text-white border border-white/15 shadow-xl transition-all duration-300 cursor-pointer hover:bg-[#003732] hover:border-[#00A79D]/50 ${
+        className={`fixed bottom-6 left-6 z-40 group flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-[#122414]/90 backdrop-blur-md text-white border border-white/15 shadow-xl transition-all duration-300 cursor-pointer hover:bg-[#143A1C] hover:border-[#1E6B2B]/50 ${
           showGauge
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -297,19 +297,19 @@ export default function ScrollAnimations() {
             />
             <defs>
               <linearGradient id="scrollRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#00A79D" />
-                <stop offset="100%" stopColor="#F5B800" />
+                <stop offset="0%" stopColor="#4FA82A" />
+                <stop offset="100%" stopColor="#E8A300" />
               </linearGradient>
             </defs>
           </svg>
-          <ArrowUp className="w-3.5 h-3.5 text-emerald-300 absolute group-hover:-translate-y-0.5 transition-transform" />
+          <ArrowUp className="w-3.5 h-3.5 text-[#9AE66E] absolute group-hover:-translate-y-0.5 transition-transform" />
         </div>
         <div className="text-left leading-none space-y-0.5">
           <div className="flex items-center gap-1.5">
             <span className="text-[11px] font-mono font-bold text-white">{percent}%</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4FA82A] animate-pulse" />
           </div>
-          <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/85 max-w-[92px] truncate">
+          <div className="text-[9px] font-mono uppercase tracking-wider text-[#9AE66E]/90 max-w-[92px] truncate">
             {activeChapter}
           </div>
         </div>

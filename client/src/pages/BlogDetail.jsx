@@ -32,7 +32,7 @@ export default function BlogDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAFCFB] py-32 text-center">
+      <div className="min-h-screen bg-[#FAFBF6] py-32 text-center">
         <div className="inline-block w-10 h-10 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-sm font-mono text-slate-500">Retrieving article dossier...</p>
       </div>
@@ -41,10 +41,10 @@ export default function BlogDetail() {
 
   if (!blog) {
     return (
-      <div className="min-h-screen bg-[#FAFCFB] py-28 text-center">
+      <div className="min-h-screen bg-[#FAFBF6] py-28 text-center">
         <div className="max-w-md mx-auto px-4 space-y-4">
-          <h2 className="text-2xl font-extrabold font-display text-[#0C2422]">Article not found</h2>
-          <p className="text-xs text-[#4D6765]">The requested trade analysis may have been archived or moved.</p>
+          <h2 className="text-2xl font-extrabold font-display text-[#122414]">Article not found</h2>
+          <p className="text-xs text-[#4B614D]">The requested trade analysis may have been archived or moved.</p>
           <Link
             to="/blogs"
             className="inline-flex items-center gap-2 bg-brand-primary text-white font-ui font-bold text-xs px-6 py-3 rounded-full shadow-sm transition"
@@ -60,13 +60,13 @@ export default function BlogDetail() {
   const readTime = Math.max(1, Math.round(wordCount / 200));
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       <RealProductSectionFlanks leftType="black-sesame" rightType="yellow-corn" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO HEADER: ARTICLE OVERVIEW (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 lg:pb-20 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-8 pb-16 lg:pb-20 border-b border-[#D4E4C5]">
         <PageHeroDecorations
           topRightType="fennel-seeds"
           bottomLeftType="kabuli-chickpeas"
@@ -75,7 +75,7 @@ export default function BlogDetail() {
         />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] font-mono flex-wrap">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] font-mono flex-wrap">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -87,19 +87,19 @@ export default function BlogDetail() {
             <span className="text-brand-primary font-bold truncate max-w-[200px]">{blog.title}</span>
           </nav>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
             <span>{blog.category_name || 'Market Intelligence'}</span>
-            <span className="text-[#4D6765]/40">•</span>
-            <span className="text-[#4D6765] font-normal">{readTime} Min Read</span>
+            <span className="text-[#4B614D]/40">•</span>
+            <span className="text-[#4B614D] font-normal">{readTime} Min Read</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold font-display tracking-tight leading-[1.14] text-[#0C2422]">
+          <h1 className="text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold font-display tracking-tight leading-[1.14] text-[#122414]">
             {blog.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#D4ECE9] text-xs text-[#4D6765] font-mono">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#D4E4C5] text-xs text-[#4B614D] font-mono">
             <div className="flex items-center gap-4">
-              <span className="flex items-center gap-1.5 text-[#0C2422] font-sans font-bold">
+              <span className="flex items-center gap-1.5 text-[#122414] font-sans font-bold">
                 <User className="w-4 h-4 text-brand-primary" />
                 {blog.author_name || 'Agro Dairy Editorial Desk'}
               </span>
@@ -110,14 +110,14 @@ export default function BlogDetail() {
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[#4D6765]" />
+                <Eye className="w-3.5 h-3.5 text-[#4B614D]" />
                 {blog.views_count || 1} Views
               </span>
             </div>
 
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#E6F7F5] border border-[#D4ECE9] text-[#0C2422] transition text-xs font-sans font-bold shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-[#EAF4DF] border border-[#D4E4C5] text-[#122414] transition text-xs font-sans font-bold shadow-xs"
             >
               {copied ? (
                 <>
@@ -142,7 +142,7 @@ export default function BlogDetail() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
           {/* Featured Image */}
-          <div className="rounded-3xl overflow-hidden shadow-lg border border-[#D4ECE9] aspect-16/9 bg-slate-100 relative">
+          <div className="rounded-3xl overflow-hidden shadow-lg border border-[#D4E4C5] aspect-16/9 bg-slate-100 relative">
             <img
               src={blog.featured_image ? (blog.featured_image.startsWith('http') ? blog.featured_image : `/images/${blog.featured_image}`) : '/images/about-commodities.jpg'}
               alt={blog.title}
@@ -155,21 +155,21 @@ export default function BlogDetail() {
           </div>
 
           {/* Executive Summary Callout */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D4ECE9] shadow-sm space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D4E4C5] shadow-sm space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-brand-primary" />
               <span>EXECUTIVE TRADE SUMMARY</span>
             </div>
-            <p className="text-base text-[#0C2422] font-serif leading-relaxed italic border-l-4 border-brand-primary pl-4">
+            <p className="text-base text-[#122414] font-serif leading-relaxed italic border-l-4 border-brand-primary pl-4">
               "{blog.excerpt || blog.content?.substring(0, 180)}..."
             </p>
           </div>
 
           {/* Body Content */}
-          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#D4ECE9] shadow-sm space-y-6 text-[#0C2422] text-base sm:text-lg leading-relaxed font-sans">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#D4E4C5] shadow-sm space-y-6 text-[#122414] text-base sm:text-lg leading-relaxed font-sans">
             {blog.content ? (
               blog.content.split('\n\n').map((paragraph, idx) => (
-                <p key={idx} className="leading-relaxed text-[#4D6765]">
+                <p key={idx} className="leading-relaxed text-[#4B614D]">
                   {paragraph}
                 </p>
               ))
@@ -179,15 +179,15 @@ export default function BlogDetail() {
           </div>
 
           {/* Commodity Trade Desk Connection Card */}
-          <div className="bg-[#F4F9F8] rounded-3xl p-6 sm:p-8 border border-[#D4ECE9] flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="bg-[#F4F8EC] rounded-3xl p-6 sm:p-8 border border-[#D4E4C5] flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center sm:text-left">
               <span className="text-xs font-mono font-bold text-brand-primary uppercase tracking-wider block">
                 Agro Dairy Commercial Desk
               </span>
-              <h3 className="text-xl font-bold text-[#0C2422] font-display">
+              <h3 className="text-xl font-bold text-[#122414] font-display">
                 Direct Inquiries for This Commodity
               </h3>
-              <p className="text-xs text-[#4D6765]">
+              <p className="text-xs text-[#4B614D]">
                 Explore specifications, FOB Mundra allocations, and lab clearance parameters.
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function BlogDetail() {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 to="/products"
-                className="bg-white hover:bg-slate-50 text-[#0C2422] font-ui font-bold text-xs px-5 py-3 rounded-full border border-[#D4ECE9] transition shadow-xs"
+                className="bg-white hover:bg-slate-50 text-[#122414] font-ui font-bold text-xs px-5 py-3 rounded-full border border-[#D4E4C5] transition shadow-xs"
               >
                 View Catalog
               </Link>
@@ -209,10 +209,10 @@ export default function BlogDetail() {
           </div>
 
           {/* Author Signature & Return to Articles */}
-          <div className="pt-6 flex items-center justify-between border-t border-[#D4ECE9]">
+          <div className="pt-6 flex items-center justify-between border-t border-[#D4E4C5]">
             <Link
               to="/blogs"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#0C2422] hover:text-brand-primary transition"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#122414] hover:text-brand-primary transition"
             >
               <ArrowLeft className="w-4 h-4 text-brand-gold" />
               <span>Back to All Market Reports</span>
@@ -220,7 +220,7 @@ export default function BlogDetail() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#4D6765] hover:text-[#0C2422]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#4B614D] hover:text-[#122414]"
             >
               Contact Editorial Author <ArrowRight className="w-3.5 h-3.5" />
             </Link>

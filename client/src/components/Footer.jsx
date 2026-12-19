@@ -42,37 +42,37 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#F4F9F8] overflow-hidden pt-12 sm:pt-16">
+    <footer className="relative bg-[#F4F8EC] overflow-hidden pt-12 sm:pt-16">
       {/* ═══════════════════════════════════════
           SECTION A: UNIQUELY SHAPED FLOATING TRADE CAPSULE
           ═══════════════════════════════════════ */}
       <div className="section-container relative z-20 -mb-24 sm:-mb-28 lg:-mb-32 px-4 sm:px-6">
-        <div className="reveal-scale relative rounded-3xl sm:rounded-[3.5rem] overflow-hidden bg-gradient-to-br from-[#062B24] via-[#0B3A32] to-[#041D18] p-5 sm:p-10 lg:p-16 text-white shadow-[0_24px_64px_rgba(0,35,30,0.35)] border border-[#00A79D]/35">
+        <div className="reveal-scale relative rounded-3xl sm:rounded-[3.5rem] overflow-hidden bg-gradient-to-br from-[#062B24] via-[#0B3A32] to-[#041D18] p-5 sm:p-10 lg:p-16 text-white shadow-[0_24px_64px_rgba(0,35,30,0.35)] border border-[#1E6B2B]/35">
           {/* Subtle geometric dot grid pattern */}
           <div
-            className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"
             aria-hidden="true"
           />
 
           {/* Ambient luminous radial glow orbs */}
           <div
-            className="absolute -top-20 -right-20 w-80 h-80 bg-[#00A79D]/25 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-20 -right-20 w-80 h-80 bg-[#1E6B2B]/25 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
           <div
-            className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#F5B800]/15 rounded-full blur-3xl pointer-events-none"
+            className="absolute -bottom-20 -left-20 w-80 h-80 bg-[#E8A300]/15 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-3xl mx-auto text-center">
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#5EEAD4] text-xs font-mono uppercase tracking-wider mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#5EEAD4] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#9AE66E] text-xs font-mono uppercase tracking-wider mb-4 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#9AE66E] animate-pulse" />
               <span>Verified Trade Intelligence • Weekly Crop Arrivals</span>
             </div>
 
             {/* Gradient Heading */}
-            <h3 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-[#5EEAD4] tracking-tight leading-tight">
+            <h3 className="font-display font-black text-2xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-[#9AE66E] tracking-tight leading-tight">
               Stay ahead with weekly Indian crop arrivals &amp; container FOB rates
             </h3>
 
@@ -134,7 +134,7 @@ export default function Footer() {
       {/* ═══════════════════════════════════════
           SECTION B: UNIQUELY ARCHED LUXURY FOOTER
           ═══════════════════════════════════════ */}
-      <div className="relative bg-gradient-to-b from-[#021814] via-[#041F1A] to-[#010D0B] text-slate-300 pt-36 sm:pt-42 lg:pt-48 pb-12 overflow-hidden rounded-t-[3.5rem] sm:rounded-t-[5rem] lg:rounded-t-[6.5rem] border-t border-[#00A79D]/30 shadow-[0_-25px_60px_rgba(0,0,0,0.35)]">
+      <div className="relative bg-gradient-to-b from-[#0D2812] via-[#041F1A] to-[#010D0B] text-slate-300 pt-36 sm:pt-42 lg:pt-48 pb-12 overflow-hidden rounded-t-[3.5rem] sm:rounded-t-[5rem] lg:rounded-t-[6.5rem] border-t border-[#1E6B2B]/30 shadow-[0_-25px_60px_rgba(0,0,0,0.35)]">
         {/* Giant Architectural Watermark Typography (Scroll-Scrubbed Drift) */}
         <div
           data-scroll-scrub="watermark"

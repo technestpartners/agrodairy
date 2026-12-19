@@ -68,13 +68,13 @@ export default function Products() {
   });
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       <RealProductSectionFlanks leftType="coriander-seeds" rightType="bold-peanuts" opacity="opacity-20 lg:opacity-30" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: COMMODITIES CATALOG (Clean, Minimal Home Palette)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-8 pb-20 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28 border-b border-[#D4E4C5]">
         <PageHeroDecorations
           topRightType="kabuli-chickpeas"
           bottomLeftType="fennel-seeds"
@@ -83,7 +83,7 @@ export default function Products() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-5 font-mono">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] mb-5 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -93,18 +93,18 @@ export default function Products() {
 
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse" />
                 <span className="tracking-wide">ORIGIN-DIRECT GUJARAT HARVESTS</span>
-                <span className="text-[#4D6765]/40">•</span>
-                <span className="text-[#4D6765] font-normal">Sortex 99.5%+ Machine Cleaned</span>
+                <span className="text-[#4B614D]/40">•</span>
+                <span className="text-[#4B614D] font-normal">Sortex 99.5%+ Machine Cleaned</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#0C2422]">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#122414]">
                 Export <span className="text-brand-primary">Commodities Catalog</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-sans max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B614D] leading-relaxed font-sans max-w-2xl">
                 Procured directly from certified Saurashtra farm mandis, processed through advanced optical color sorting, and packaged to meet strict APEDA, FSSAI, and European Union Aflatoxin specifications.
               </p>
             </div>
@@ -112,14 +112,14 @@ export default function Products() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/rfq"
-                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#008A82] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-[#165320] text-white font-ui font-bold text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
               >
                 <span>Request Container Quote</span>
                 <ArrowRight className="w-4 h-4 text-white" />
               </Link>
               <Link
                 to="/tools/container-calculator"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#E6F7F5] text-[#0C2422] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4ECE9] transition-all shadow-xs"
+                className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF4DF] text-[#122414] font-ui font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full border border-[#D4E4C5] transition-all shadow-xs"
               >
                 <Package className="w-4 h-4 text-brand-primary" />
                 <span>Container Calculator</span>
@@ -133,7 +133,7 @@ export default function Products() {
           SEARCH, CATEGORY PILLS & FILTERS CARD (Clean Home-Page Style)
           ══════════════════════════════════════════════════════════════════════════ */}
       <section className="relative z-20 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D4ECE9] space-y-5 text-[#0C2422]">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-[#D4E4C5] space-y-5 text-[#122414]">
 
           {/* Top Bar: Search Input & Sort Selector */}
           <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
@@ -145,7 +145,7 @@ export default function Products() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by commodity, grade (38/42), or HS Code..."
-                className="w-full bg-[#F8FAF9] border border-[#D4ECE9] rounded-2xl pl-11 pr-24 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white transition text-[#0C2422]"
+                className="w-full bg-[#F7FAF1] border border-[#D4E4C5] rounded-2xl pl-11 pr-24 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white transition text-[#122414]"
               />
               <button
                 type="submit"
@@ -157,8 +157,8 @@ export default function Products() {
 
             {/* Sort & Results Count */}
             <div className="flex items-center justify-between w-full md:w-auto gap-4">
-              <div className="text-xs text-[#4D6765] font-mono">
-                Showing <strong className="text-[#0C2422] font-bold">{sortedProducts.length}</strong> export lines
+              <div className="text-xs text-[#4B614D] font-mono">
+                Showing <strong className="text-[#122414] font-bold">{sortedProducts.length}</strong> export lines
               </div>
 
               <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export default function Products() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-[#F8FAF9] border border-[#D4ECE9] rounded-xl px-3 py-2 text-xs font-ui font-semibold text-[#0C2422] focus:outline-none focus:ring-2 focus:ring-[#00A79D]"
+                  className="bg-[#F7FAF1] border border-[#D4E4C5] rounded-xl px-3 py-2 text-xs font-ui font-semibold text-[#122414] focus:outline-none focus:ring-2 focus:ring-[#1E6B2B]"
                 >
                   <option value="featured">Sort by: Featured</option>
                   <option value="name-asc">Name (A to Z)</option>
@@ -184,7 +184,7 @@ export default function Products() {
                 onClick={() => handleCategorySelect('all')}
                 className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${activeCategory === 'all'
                     ? 'bg-brand-primary text-white shadow-sm'
-                    : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
+                    : 'bg-[#F4F8EC] hover:bg-[#EAF4DF] text-slate-700 border border-[#D4E4C5]'
                   }`}
               >
                 <span>All Commodities</span>
@@ -200,7 +200,7 @@ export default function Products() {
                   onClick={() => handleCategorySelect(cat.slug)}
                   className={`px-4 py-2.5 rounded-2xl text-xs font-ui font-bold transition-all shrink-0 flex items-center gap-2 ${activeCategory === cat.slug
                       ? 'bg-brand-primary text-white shadow-sm'
-                      : 'bg-[#F4F9F8] hover:bg-[#E6F7F5] text-slate-700 border border-[#D4ECE9]'
+                      : 'bg-[#F4F8EC] hover:bg-[#EAF4DF] text-slate-700 border border-[#D4E4C5]'
                     }`}
                 >
                   <span>{cat.name}</span>
@@ -223,16 +223,16 @@ export default function Products() {
         {loading ? (
           <div className="py-24 text-center">
             <div className="inline-block w-10 h-10 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mb-4" />
-            <p className="text-sm font-semibold text-[#4D6765]">Retrieving certified commodity catalog...</p>
+            <p className="text-sm font-semibold text-[#4B614D]">Retrieving certified commodity catalog...</p>
           </div>
         ) : sortedProducts.length === 0 ? (
-          <div className="bg-white rounded-3xl p-12 text-center border border-[#D4ECE9] max-w-md mx-auto shadow-sm space-y-4">
+          <div className="bg-white rounded-3xl p-12 text-center border border-[#D4E4C5] max-w-md mx-auto shadow-sm space-y-4">
             <div className="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto">
               <Layers className="w-7 h-7" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-[#0C2422]">No commodities found</h3>
-              <p className="text-xs text-[#4D6765] mt-1 max-w-xs mx-auto">
+              <h3 className="text-lg font-bold text-[#122414]">No commodities found</h3>
+              <p className="text-xs text-[#4B614D] mt-1 max-w-xs mx-auto">
                 No active export lines matched your filter criteria. Try resetting the search or selecting another category.
               </p>
             </div>
@@ -258,11 +258,11 @@ export default function Products() {
       {/* ══════════════════════════════════════════════════════════════════════════
           BOTTOM TRADE ASSURANCE & MIXED CONTAINER BANNER (Signature Clean Dark Pine)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="bg-gradient-to-br from-[#021814] via-[#052822] to-[#011310] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#00A79D]/30 shadow-2xl">
+      <section className="bg-gradient-to-br from-[#0D2812] via-[#103216] to-[#081C0B] text-white py-14 px-4 sm:px-6 lg:px-8 border-t border-[#1E6B2B]/30 shadow-2xl">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#5EEAD4] font-bold uppercase tracking-wider mb-2">
-              <ShieldCheck className="w-4 h-4 text-[#5EEAD4]" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#9AE66E] font-bold uppercase tracking-wider mb-2">
+              <ShieldCheck className="w-4 h-4 text-[#9AE66E]" />
               <span>Full Container Load (FCL) &amp; Mixed Consignments</span>
             </div>
             <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
@@ -276,7 +276,7 @@ export default function Products() {
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <Link
               to="/rfq"
-              className="bg-brand-gold hover:bg-amber-400 text-[#002B26] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
+              className="bg-brand-gold hover:bg-amber-400 text-[#113318] font-ui font-black text-xs sm:text-sm px-6 py-3.5 rounded-full shadow-lg transition-transform hover:scale-105"
             >
               Request Formal RFQ
             </Link>

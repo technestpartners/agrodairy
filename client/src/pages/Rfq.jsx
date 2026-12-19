@@ -76,29 +76,29 @@ export default function Rfq() {
 
   if (submitted) {
     return (
-      <div className="relative bg-[#FAFCFB] min-h-screen py-20 px-4 sm:px-6 lg:px-8">
+      <div className="relative bg-[#FAFBF6] min-h-screen py-20 px-4 sm:px-6 lg:px-8">
         <RealProductSectionFlanks leftType="natural-peanut-butter" rightType="turmeric-fingers" opacity="opacity-20" />
-        <div className="max-w-2xl mx-auto text-center space-y-6 bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-[#D4ECE9] relative z-10">
+        <div className="max-w-2xl mx-auto text-center space-y-6 bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-[#D4E4C5] relative z-10">
           <div className="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
             <CheckCircle2 className="w-10 h-10" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-[#00A79D] text-xs font-mono font-bold mb-3 shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-[#1E6B2B] text-xs font-mono font-bold mb-3 shadow-xs">
               OFFICIAL QUOTATION SUBMISSION RECORDED
             </div>
-            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#0C2422]">
+            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#122414]">
               Request for Quotation Submitted
             </h1>
-            <p className="text-[#4D6765] text-xs sm:text-sm max-w-lg mx-auto mt-2 leading-relaxed">
+            <p className="text-[#4B614D] text-xs sm:text-sm max-w-lg mx-auto mt-2 leading-relaxed">
               Your formal commercial inquiry has been registered with our International Trade Desk. Our export merchandising team will calculate current vessel freight and issue a binding proforma quotation within 12 business hours.
             </p>
           </div>
 
-          <div className="bg-[#021814] text-white rounded-2xl p-6 text-center max-w-md mx-auto border border-[#00A79D]/40 shadow-inner">
-            <span className="text-[10px] uppercase text-[#F5B800] font-mono font-bold block mb-1">
+          <div className="bg-[#0D2812] text-white rounded-2xl p-6 text-center max-w-md mx-auto border border-[#1E6B2B]/40 shadow-inner">
+            <span className="text-[10px] uppercase text-[#E8A300] font-mono font-bold block mb-1">
               Official Reference Number
             </span>
-            <span className="text-2xl font-black font-mono text-[#5EEAD4] block tracking-wider">
+            <span className="text-2xl font-black font-mono text-[#9AE66E] block tracking-wider">
               {inquiryNumber}
             </span>
             <span className="text-[11px] text-emerald-100/70 mt-2 block font-sans">
@@ -118,7 +118,7 @@ export default function Rfq() {
             </a>
             <Link
               to="/products"
-              className="bg-[#002B26] hover:bg-[#003732] text-white font-ui font-bold text-xs px-6 py-3.5 rounded-full shadow-md transition"
+              className="bg-[#113318] hover:bg-[#143A1C] text-white font-ui font-bold text-xs px-6 py-3.5 rounded-full shadow-md transition"
             >
               Explore Commodity Catalog
             </Link>
@@ -129,13 +129,13 @@ export default function Rfq() {
   }
 
   return (
-    <div className="relative bg-[#FAFCFB] min-h-screen">
+    <div className="relative bg-[#FAFBF6] min-h-screen">
       <RealProductSectionFlanks leftType="white-sesame" rightType="moong-mogar" opacity="opacity-20 lg:opacity-25" />
 
       {/* ══════════════════════════════════════════════════════════════════════════
           HERO BANNER: RFQ DESK (Clean & Minimal Home Standard)
           ══════════════════════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#F4F9F8] text-[#0C2422] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4ECE9]">
+      <section className="relative overflow-hidden bg-[#F4F8EC] text-[#122414] pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24 border-b border-[#D4E4C5]">
         {/* Rich Background Elements: Trade Grid, Compass, Watermarks & Ambient Glows */}
         <PageHeroDecorations
           topRightType="yellow-corn"
@@ -145,7 +145,7 @@ export default function Rfq() {
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4D6765] mb-5 font-mono">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-[#4B614D] mb-5 font-mono">
             <Link to="/" className="hover:text-brand-primary transition-colors flex items-center gap-1">
               <span>Home</span>
             </Link>
@@ -155,18 +155,18 @@ export default function Rfq() {
 
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6F7F5] border border-[#BBE5E1] text-brand-primary text-xs font-ui font-bold shadow-xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF4DF] border border-[#BED9A7] text-brand-primary text-xs font-ui font-bold shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="tracking-wide">COMMERCIAL PROFORMA SERVICE</span>
-                <span className="text-[#00A79D]/40">•</span>
-                <span className="text-[#4D6765] font-normal">FOB &amp; CIF Spot Container Rates</span>
+                <span className="text-[#1E6B2B]/40">•</span>
+                <span className="text-[#4B614D] font-normal">FOB &amp; CIF Spot Container Rates</span>
               </div>
 
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#0C2422]">
+              <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] leading-[1.12] tracking-tight text-[#122414]">
                 Request a <span className="text-brand-primary">Formal Container Export Quote</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4D6765] leading-relaxed font-sans max-w-2xl">
+              <p className="text-base sm:text-lg text-[#4B614D] leading-relaxed font-sans max-w-2xl">
                 Complete the shipment parameters below to receive binding FOB Mundra/Hazira or CIF discharge port quotes, optical sortex grade specifications, and confirmed vessel booking schedules.
               </p>
             </div>
@@ -202,7 +202,7 @@ export default function Rfq() {
           {/* =====================================================================
               LEFT COLUMN: 3-STAGE COMMERCIAL RFQ FORM
               ===================================================================== */}
-          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-[#D4ECE9] shadow-sm space-y-8">
+          <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-[#D4E4C5] shadow-sm space-y-8">
             {error && (
               <div className="bg-rose-50 border border-rose-200 text-rose-700 p-4 rounded-2xl text-xs font-mono flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
@@ -213,21 +213,21 @@ export default function Rfq() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Stage 1: Commodity & Volume */}
               <div>
-                <div className="flex items-center gap-3 border-b border-[#D4ECE9] pb-3 mb-5">
-                  <div className="w-8 h-8 rounded-xl bg-[#E6F7F5] border border-[#BBE5E1] text-[#00A79D] font-mono font-bold text-xs flex items-center justify-center">
+                <div className="flex items-center gap-3 border-b border-[#D4E4C5] pb-3 mb-5">
+                  <div className="w-8 h-8 rounded-xl bg-[#EAF4DF] border border-[#BED9A7] text-[#1E6B2B] font-mono font-bold text-xs flex items-center justify-center">
                     1
                   </div>
                   <div>
-                    <h2 className="font-display font-extrabold text-base text-[#0C2422]">
+                    <h2 className="font-display font-extrabold text-base text-[#122414]">
                       Commodity &amp; Shipment Volume
                     </h2>
-                    <span className="text-[11px] text-[#4D6765] font-sans">Select target agricultural or dairy export line</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">Select target agricultural or dairy export line</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Selected Commodity *
                     </label>
                     <select
@@ -235,7 +235,7 @@ export default function Rfq() {
                       value={formData.product_id}
                       onChange={handleChange}
                       required
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#0C2422] focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#122414] focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     >
                       <option value="">-- Choose Commodity --</option>
                       {products.map(p => (
@@ -247,7 +247,7 @@ export default function Rfq() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Grade / Variety / Caliber Count
                     </label>
                     <input
@@ -256,12 +256,12 @@ export default function Rfq() {
                       value={formData.product_variant}
                       onChange={handleChange}
                       placeholder="e.g. 40/50 count, 99.5% Sortex, Bold 50/60"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Order Quantity *
                     </label>
                     <div className="flex gap-2">
@@ -273,13 +273,13 @@ export default function Rfq() {
                         onChange={handleChange}
                         required
                         placeholder="e.g. 19"
-                        className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                        className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                       />
                       <select
                         name="unit"
                         value={formData.unit}
                         onChange={handleChange}
-                        className="bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-3 py-3 text-xs font-bold text-[#0C2422] shrink-0"
+                        className="bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-3 py-3 text-xs font-bold text-[#122414] shrink-0"
                       >
                         <option value="Metric Ton (MT)">MT</option>
                         <option value="20ft Container (FCL)">20ft FCL</option>
@@ -290,14 +290,14 @@ export default function Rfq() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Packaging Preference
                     </label>
                     <select
                       name="packaging_preference"
                       value={formData.packaging_preference}
                       onChange={handleChange}
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#0C2422] focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-xs sm:text-sm text-[#122414] focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     >
                       <option value="25 Kg PP Bags">25 Kg PP Bags (Virgin Polypropylene)</option>
                       <option value="50 Kg PP Bags (Standard)">50 Kg PP Bags (Standard)</option>
@@ -312,28 +312,28 @@ export default function Rfq() {
 
               {/* Stage 2: Logistics & Incoterms */}
               <div>
-                <div className="flex items-center gap-3 border-b border-[#D4ECE9] pb-3 mb-5">
-                  <div className="w-8 h-8 rounded-xl bg-[#E6F7F5] border border-[#BBE5E1] text-[#00A79D] font-mono font-bold text-xs flex items-center justify-center">
+                <div className="flex items-center gap-3 border-b border-[#D4E4C5] pb-3 mb-5">
+                  <div className="w-8 h-8 rounded-xl bg-[#EAF4DF] border border-[#BED9A7] text-[#1E6B2B] font-mono font-bold text-xs flex items-center justify-center">
                     2
                   </div>
                   <div>
-                    <h2 className="font-display font-extrabold text-base text-[#0C2422]">
+                    <h2 className="font-display font-extrabold text-base text-[#122414]">
                       Incoterms &amp; Discharge Seaport
                     </h2>
-                    <span className="text-[11px] text-[#4D6765] font-sans">Pricing structure and destination coordinates</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">Pricing structure and destination coordinates</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Incoterm *
                     </label>
                     <select
                       name="incoterm"
                       value={formData.incoterm}
                       onChange={handleChange}
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#00A79D] font-bold text-[#002B26]"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] font-bold text-[#113318]"
                     >
                       <option value="FOB">FOB (Mundra / Hazira)</option>
                       <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
@@ -343,7 +343,7 @@ export default function Rfq() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Discharge Seaport
                     </label>
                     <input
@@ -352,12 +352,12 @@ export default function Rfq() {
                       value={formData.destination_port}
                       onChange={handleChange}
                       placeholder="e.g. Jebel Ali, Rotterdam, Haiphong"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Target Price (USD / MT)
                     </label>
                     <input
@@ -367,7 +367,7 @@ export default function Rfq() {
                       value={formData.target_price}
                       onChange={handleChange}
                       placeholder="Optional target budget"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
                 </div>
@@ -375,21 +375,21 @@ export default function Rfq() {
 
               {/* Stage 3: Buyer Details */}
               <div>
-                <div className="flex items-center gap-3 border-b border-[#D4ECE9] pb-3 mb-5">
-                  <div className="w-8 h-8 rounded-xl bg-[#E6F7F5] border border-[#BBE5E1] text-[#00A79D] font-mono font-bold text-xs flex items-center justify-center">
+                <div className="flex items-center gap-3 border-b border-[#D4E4C5] pb-3 mb-5">
+                  <div className="w-8 h-8 rounded-xl bg-[#EAF4DF] border border-[#BED9A7] text-[#1E6B2B] font-mono font-bold text-xs flex items-center justify-center">
                     3
                   </div>
                   <div>
-                    <h2 className="font-display font-extrabold text-base text-[#0C2422]">
+                    <h2 className="font-display font-extrabold text-base text-[#122414]">
                       Buyer Credentials &amp; Delivery Requirements
                     </h2>
-                    <span className="text-[11px] text-[#4D6765] font-sans">Official communication and trade documentation contact</span>
+                    <span className="text-[11px] text-[#4B614D] font-sans">Official communication and trade documentation contact</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Contact Person Name *
                     </label>
                     <input
@@ -399,12 +399,12 @@ export default function Rfq() {
                       onChange={handleChange}
                       required
                       placeholder="Full Name"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Company Legal Name *
                     </label>
                     <input
@@ -414,12 +414,12 @@ export default function Rfq() {
                       onChange={handleChange}
                       required
                       placeholder="Importer / Food Processing Co."
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Corporate Email *
                     </label>
                     <input
@@ -429,12 +429,12 @@ export default function Rfq() {
                       onChange={handleChange}
                       required
                       placeholder="trade@yourcompany.com"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Phone Number *
                     </label>
                     <input
@@ -444,12 +444,12 @@ export default function Rfq() {
                       onChange={handleChange}
                       required
                       placeholder="+1 555 1234567"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       Destination Country *
                     </label>
                     <input
@@ -459,12 +459,12 @@ export default function Rfq() {
                       onChange={handleChange}
                       required
                       placeholder="e.g. UAE, Saudi Arabia, Netherlands"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                    <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                       WhatsApp Number (For Instant Quoting)
                     </label>
                     <input
@@ -473,13 +473,13 @@ export default function Rfq() {
                       value={formData.whatsapp}
                       onChange={handleChange}
                       placeholder="+971 50 1234567"
-                      className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition"
+                      className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0C2422] mb-1.5 font-mono uppercase tracking-wide">
+                  <label className="block text-xs font-bold text-[#122414] mb-1.5 font-mono uppercase tracking-wide">
                     Quality, Moisture, Aflatoxin or Third-Party Inspection Specifications *
                   </label>
                   <textarea
@@ -489,7 +489,7 @@ export default function Rfq() {
                     onChange={handleChange}
                     required
                     placeholder="Describe required aflatoxin limits (e.g. < 4ppb total), maximum moisture (e.g. < 7%), independent inspection (SGS/Bureau Veritas), or target shipping window..."
-                    className="w-full bg-[#FAFCFB] border border-[#D4ECE9] rounded-xl px-4 py-3 text-sm text-[#0C2422] placeholder:text-[#4D6765]/50 focus:outline-none focus:ring-2 focus:ring-[#00A79D] focus:bg-white focus:border-[#00A79D] transition resize-none"
+                    className="w-full bg-[#FAFBF6] border border-[#D4E4C5] rounded-xl px-4 py-3 text-sm text-[#122414] placeholder:text-[#4B614D]/50 focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] focus:bg-white focus:border-[#1E6B2B] transition resize-none"
                   />
                 </div>
 
@@ -500,9 +500,9 @@ export default function Rfq() {
                     name="subscribe_newsletter"
                     checked={formData.subscribe_newsletter}
                     onChange={handleChange}
-                    className="w-4 h-4 rounded text-[#00A79D] focus:ring-[#00A79D]"
+                    className="w-4 h-4 rounded text-[#1E6B2B] focus:ring-[#1E6B2B]"
                   />
-                  <label htmlFor="subscribe_newsletter" className="text-xs text-[#4D6765] font-sans cursor-pointer">
+                  <label htmlFor="subscribe_newsletter" className="text-xs text-[#4B614D] font-sans cursor-pointer">
                     Receive weekly Indian mandi arrivals, FOB Mundra price indications, and export policy notifications.
                   </label>
                 </div>
@@ -512,7 +512,7 @@ export default function Rfq() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-[#002B26] via-[#003732] to-[#00A79D] hover:from-[#041D18] hover:to-[#008f86] text-white font-ui font-black text-sm py-4 rounded-2xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
+                className="w-full bg-gradient-to-r from-[#113318] via-[#143A1C] to-[#1E6B2B] hover:from-[#041D18] hover:to-[#008f86] text-white font-ui font-black text-sm py-4 rounded-2xl shadow-lg transition-all duration-200 flex items-center justify-center gap-2 group disabled:opacity-60"
               >
                 {loading ? (
                   <span>Formulating Container RFQ...</span>
@@ -532,34 +532,34 @@ export default function Rfq() {
           <div className="lg:col-span-4 space-y-6">
 
             {/* Guidance Card: Container Stuffing Parameters */}
-            <div className="bg-gradient-to-br from-[#021814] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 space-y-5 shadow-sm border border-[#00A79D]/30 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#0D2812] via-[#041F1A] to-[#010D0B] text-white rounded-3xl p-6 space-y-5 shadow-sm border border-[#1E6B2B]/30 relative overflow-hidden">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-[#F5B800] uppercase tracking-wider">
+                  <span className="text-[10px] font-mono font-bold text-[#E8A300] uppercase tracking-wider">
                     EXPORT PARAMETERS
                   </span>
                   <h3 className="font-display font-extrabold text-base text-white mt-0.5">
                     Container Capacity Guide
                   </h3>
                 </div>
-                <Package className="w-5 h-5 text-[#5EEAD4]" />
+                <Package className="w-5 h-5 text-[#9AE66E]" />
               </div>
 
               <div className="space-y-3 text-xs font-mono">
                 <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#5EEAD4] font-bold block mb-0.5">20ft Heavy Container (FCL)</span>
+                  <span className="text-[#9AE66E] font-bold block mb-0.5">20ft Heavy Container (FCL)</span>
                   <span className="text-slate-300">Peanuts / Grains: ~19 to 20 Metric Tons</span>
                   <span className="block text-[11px] text-slate-400 mt-0.5">380 to 400 Bags (50 Kg PP)</span>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#5EEAD4] font-bold block mb-0.5">40ft High Cube Container (FCL)</span>
+                  <span className="text-[#9AE66E] font-bold block mb-0.5">40ft High Cube Container (FCL)</span>
                   <span className="text-slate-300">Pulses / Chickpeas: ~26 to 27 Metric Tons</span>
                   <span className="block text-[11px] text-slate-400 mt-0.5">520 to 540 Bags (50 Kg PP)</span>
                 </div>
 
                 <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#F5B800] font-bold block mb-0.5">Desiccant &amp; Ventilation Protocol</span>
+                  <span className="text-[#E8A300] font-bold block mb-0.5">Desiccant &amp; Ventilation Protocol</span>
                   <span className="text-slate-300">12x Dry-Bags (Calcium Chloride) hung per container for ocean moisture protection.</span>
                 </div>
               </div>
@@ -573,50 +573,50 @@ export default function Rfq() {
             </div>
 
             {/* Incoterms Cheat Sheet */}
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#D4ECE9]">
-                <h4 className="font-display font-extrabold text-sm text-[#0C2422]">
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4E4C5] space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#D4E4C5]">
+                <h4 className="font-display font-extrabold text-sm text-[#122414]">
                   Incoterms Supported
                 </h4>
-                <Anchor className="w-4 h-4 text-[#00A79D]" />
+                <Anchor className="w-4 h-4 text-[#1E6B2B]" />
               </div>
 
               <div className="space-y-2.5 text-xs font-sans">
                 <div className="flex items-start gap-2">
-                  <span className="font-mono font-bold text-[#00A79D] px-1.5 py-0.5 bg-[#E6F7F5] border border-[#BBE5E1] rounded shrink-0">FOB</span>
-                  <span className="text-[#4D6765]">Free On Board (Mundra / Hazira) — Seller covers all origin inland transport, custom clearance &amp; port loading.</span>
+                  <span className="font-mono font-bold text-[#1E6B2B] px-1.5 py-0.5 bg-[#EAF4DF] border border-[#BED9A7] rounded shrink-0">FOB</span>
+                  <span className="text-[#4B614D]">Free On Board (Mundra / Hazira) — Seller covers all origin inland transport, custom clearance &amp; port loading.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="font-mono font-bold text-[#00A79D] px-1.5 py-0.5 bg-[#E6F7F5] border border-[#BBE5E1] rounded shrink-0">CIF</span>
-                  <span className="text-[#4D6765]">Cost, Insurance &amp; Freight — Seller pays ocean vessel freight and marine insurance to buyer's discharge port.</span>
+                  <span className="font-mono font-bold text-[#1E6B2B] px-1.5 py-0.5 bg-[#EAF4DF] border border-[#BED9A7] rounded shrink-0">CIF</span>
+                  <span className="text-[#4B614D]">Cost, Insurance &amp; Freight — Seller pays ocean vessel freight and marine insurance to buyer's discharge port.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="font-mono font-bold text-[#00A79D] px-1.5 py-0.5 bg-[#E6F7F5] border border-[#BBE5E1] rounded shrink-0">CFR</span>
-                  <span className="text-[#4D6765]">Cost &amp; Freight — Seller arranges and pays ocean freight to destination seaport; insurance by buyer.</span>
+                  <span className="font-mono font-bold text-[#1E6B2B] px-1.5 py-0.5 bg-[#EAF4DF] border border-[#BED9A7] rounded shrink-0">CFR</span>
+                  <span className="text-[#4B614D]">Cost &amp; Freight — Seller arranges and pays ocean freight to destination seaport; insurance by buyer.</span>
                 </div>
               </div>
             </div>
 
             {/* Statutory Registrations */}
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4ECE9] space-y-3 font-mono text-xs">
-              <span className="text-[10px] uppercase font-bold text-[#00A79D] block tracking-wider">
+            <div className="bg-white rounded-3xl p-6 shadow-sm border border-[#D4E4C5] space-y-3 font-mono text-xs">
+              <span className="text-[10px] uppercase font-bold text-[#1E6B2B] block tracking-wider">
                 COMMERCIAL REGISTRATION
               </span>
-              <a href="/certificates/dgft-iec-ACPFA9664H.pdf" target="_blank" rel="noopener noreferrer" className="flex justify-between py-1 border-b border-[#D4ECE9] hover:text-brand-primary transition-colors" title="Click to open DGFT IEC Certificate (PDF)">
-                <span className="text-[#4D6765]">DGFT IEC:</span>
-                <span className="font-bold text-[#0C2422] underline decoration-brand-primary/40">ACPFA9664H</span>
+              <a href="/certificates/dgft-iec-ACPFA9664H.pdf" target="_blank" rel="noopener noreferrer" className="flex justify-between py-1 border-b border-[#D4E4C5] hover:text-brand-primary transition-colors" title="Click to open DGFT IEC Certificate (PDF)">
+                <span className="text-[#4B614D]">DGFT IEC:</span>
+                <span className="font-bold text-[#122414] underline decoration-brand-primary/40">ACPFA9664H</span>
               </a>
-              <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
-                <span className="text-[#4D6765]">GSTIN:</span>
-                <span className="font-bold text-[#0C2422]">24AAHFA3928L1Z9</span>
+              <div className="flex justify-between py-1 border-b border-[#D4E4C5]">
+                <span className="text-[#4B614D]">GSTIN:</span>
+                <span className="font-bold text-[#122414]">24AAHFA3928L1Z9</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#D4ECE9]">
-                <span className="text-[#4D6765]">FSSAI License:</span>
-                <span className="font-bold text-[#0C2422]">10722026000148</span>
+              <div className="flex justify-between py-1 border-b border-[#D4E4C5]">
+                <span className="text-[#4B614D]">FSSAI License:</span>
+                <span className="font-bold text-[#122414]">10722026000148</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-[#4D6765]">APEDA RCMC:</span>
-                <span className="font-bold text-[#0C2422]">RCMC/AGRO/2026/0892</span>
+                <span className="text-[#4B614D]">APEDA RCMC:</span>
+                <span className="font-bold text-[#122414]">RCMC/AGRO/2026/0892</span>
               </div>
             </div>
 

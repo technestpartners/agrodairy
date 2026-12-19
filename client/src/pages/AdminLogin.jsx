@@ -40,18 +40,18 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#001814] via-[#002824] to-[#001512] flex items-center justify-center px-4 py-12 relative overflow-hidden font-sans">
       {/* Ambient Halos */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00A79D]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#F5B800]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#1E6B2B]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#E8A300]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Decorative Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#00A79D_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#1E6B2B_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
 
       <div className="max-w-md w-full relative z-10 space-y-6">
         
         {/* Brand Header */}
         <div className="text-center space-y-3">
           <Link to="/" className="inline-flex items-center gap-2 group" title="Return to Website Home">
-            <div className="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-xl shadow-[#00A79D]/30 ring-2 ring-emerald-400/40 group-hover:scale-105 group-hover:ring-emerald-400 transition-all duration-300">
+            <div className="w-14 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-xl shadow-[#1E6B2B]/30 ring-2 ring-emerald-400/40 group-hover:scale-105 group-hover:ring-emerald-400 transition-all duration-300">
               <img 
                 src="/images/logo.png" 
                 alt="Agro Dairy Export Logo" 
@@ -88,7 +88,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#0C2422] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[#122414] uppercase tracking-wider mb-1.5">
                 Staff Email Address
               </label>
               <div className="relative">
@@ -99,13 +99,13 @@ export default function AdminLogin() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="admin@agrodairy.com"
-                  className="w-full bg-[#F4F9F8] border border-[#D4ECE9] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0C2422] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A79D] transition"
+                  className="w-full bg-[#F4F8EC] border border-[#D4E4C5] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#122414] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#0C2422] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-bold text-[#122414] uppercase tracking-wider mb-1.5">
                 Portal Password
               </label>
               <div className="relative">
@@ -116,7 +116,7 @@ export default function AdminLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="••••••••••••"
-                  className="w-full bg-[#F4F9F8] border border-[#D4ECE9] rounded-xl pl-10 pr-10 py-2.5 text-xs text-[#0C2422] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A79D] transition"
+                  className="w-full bg-[#F4F8EC] border border-[#D4E4C5] rounded-xl pl-10 pr-10 py-2.5 text-xs text-[#122414] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E6B2B] transition"
                 />
                 <button
                   type="button"
@@ -129,22 +129,22 @@ export default function AdminLogin() {
             </div>
 
             {/* Quick Demo Credentials Switcher */}
-            <div className="bg-[#F4F9F8] p-3 rounded-2xl border border-[#D4ECE9] text-[11px] space-y-1.5">
-              <span className="font-bold text-[#0C2422] block text-[10px] uppercase tracking-wider text-slate-500">
+            <div className="bg-[#F4F8EC] p-3 rounded-2xl border border-[#D4E4C5] text-[11px] space-y-1.5">
+              <span className="font-bold text-[#122414] block text-[10px] uppercase tracking-wider text-slate-500">
                 Quick Demo Access:
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => fillCredentials('admin@agrodairy.com', 'password123')}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-[#D4ECE9] text-[10px] font-mono font-bold text-[#00A79D] hover:bg-[#E6F7F5] transition shadow-2xs"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-[#D4E4C5] text-[10px] font-mono font-bold text-[#1E6B2B] hover:bg-[#EAF4DF] transition shadow-2xs"
                 >
                   Super Admin
                 </button>
                 <button
                   type="button"
                   onClick={() => fillCredentials('sales@agrodairy.com', 'password123')}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-[#D4ECE9] text-[10px] font-mono font-bold text-slate-700 hover:bg-[#E6F7F5] transition shadow-2xs"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-[#D4E4C5] text-[10px] font-mono font-bold text-slate-700 hover:bg-[#EAF4DF] transition shadow-2xs"
                 >
                   Sales Desk
                 </button>
@@ -154,21 +154,21 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-[#002824] via-[#053833] to-[#00A79D] hover:from-[#001F1C] hover:to-[#008f86] text-white font-ui font-extrabold text-xs py-3.5 rounded-xl transition-all shadow-md shadow-[#002824]/20 flex items-center justify-center gap-2 group disabled:opacity-60"
+              className="w-full bg-gradient-to-r from-[#002824] via-[#053833] to-[#1E6B2B] hover:from-[#001F1C] hover:to-[#008f86] text-white font-ui font-extrabold text-xs py-3.5 rounded-xl transition-all shadow-md shadow-[#002824]/20 flex items-center justify-center gap-2 group disabled:opacity-60"
             >
               {loading ? (
                 <span>Authenticating Credentials...</span>
               ) : (
                 <>
                   <span>Sign In to Executive Desk</span>
-                  <ArrowRight className="w-4 h-4 text-[#F5B800] group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 text-[#E8A300] group-hover:translate-x-1 transition-transform" />
                 </>
               )}
             </button>
           </form>
 
           <div className="pt-2 text-center border-t border-slate-100">
-            <Link to="/" className="text-xs text-slate-500 hover:text-[#00A79D] font-semibold transition">
+            <Link to="/" className="text-xs text-slate-500 hover:text-[#1E6B2B] font-semibold transition">
               &larr; Return to Public Website
             </Link>
           </div>
